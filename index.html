@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Mohamed Bouchalgua | Portfolio</title>
+	<link rel="stylesheet" href="style.css">
+	<script src="script.js" defer></script>
+</head>
+
+<body>
+
+	<!-- Mobile menu -->
+	<button class="sidebar-menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="portfolio-sidebar"
+		hidden>
+		Menu
+	</button>
+
+	<!-- Left sidebar -->
+	<aside class="portfolio-sidebar" id="portfolio-sidebar">
+
+		<button class="sidebar-item sidebar-pin" id="sidebar-pin" type="button" aria-pressed="false" hidden>
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path d="m15 3 6 6M16 4l-4 4-4 1-2 2 7 7 2-2 1-4 4-4M9.5 14.5 3 21" />
+			</svg>
+			<span class="sidebar-label">Pin sidebar</span>
+		</button>
+
+		<nav class="sidebar-nav" aria-label="Main navigation">
+
+			<a class="sidebar-item" href="#home" aria-current="location">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6" />
+				</svg>
+				<span class="sidebar-label">Home</span>
+			</a>
+
+			<a class="sidebar-item" href="#about">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<circle cx="12" cy="7" r="4" />
+					<path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2" />
+				</svg>
+				<span class="sidebar-label">About Me</span>
+			</a>
+
+			<a class="sidebar-item" href="#education">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="m2 9 10-5 10 5-10 5zM6 11v6c3 3 9 3 12 0v-6M22 9v6" />
+				</svg>
+				<span class="sidebar-label">Education</span>
+			</a>
+
+			<a class="sidebar-item" href="#skills">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<rect x="3" y="5" width="18" height="14" rx="2" />
+					<path d="m7 9 3 3-3 3m6 0h4" />
+				</svg>
+				<span class="sidebar-label">Technical Skills</span>
+			</a>
+
+			<a class="sidebar-item" href="#experience">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<rect x="3" y="7" width="18" height="13" rx="2" />
+					<path d="M8 7V4h8v3M3 12h18m-11 0v2h4v-2" />
+				</svg>
+				<span class="sidebar-label">Experience</span>
+			</a>
+
+			<a class="sidebar-item" href="#projects">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M3 6h7l2 3h9v10H3z" />
+				</svg>
+				<span class="sidebar-label">Projects</span>
+			</a>
+
+			<a class="sidebar-item" href="#certifications">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<circle cx="12" cy="9" r="6" />
+					<path d="m8 14-2 7 6-3 6 3-2-7" />
+				</svg>
+				<span class="sidebar-label">Certifications</span>
+			</a>
+
+			<a class="sidebar-item" href="#contact">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<rect x="3" y="5" width="18" height="14" rx="2" />
+					<path d="m4 7 8 6 8-6" />
+				</svg>
+				<span class="sidebar-label">Contact</span>
+			</a>
+
+		</nav>
+
+		<!-- Sidebar actions -->
+		<div class="sidebar-actions">
+
+			<button class="sidebar-item" id="theme-toggle" type="button" hidden>
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" />
+				</svg>
+				<span class="sidebar-label">Switch to light mode</span>
+			</button>
+
+			<button class="sidebar-item" id="settings-toggle" type="button" hidden>
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-6 0v6" />
+				</svg>
+				<span class="sidebar-label">Settings</span>
+			</button>
+
+		</div>
+	</aside>
+
+	<div class="sidebar-tooltip" id="sidebar-tooltip" aria-hidden="true" hidden></div>
+
+	<!-- Hero section -->
+	<header id="home" class="site-header">
+		<div class="hero">
+			<div class="hero-copy">
+				<div class="hero-context">
+					<p class="hero-location">
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+							<circle cx="12" cy="10" r="2.5" />
+						</svg>
+						<span id="hero-location">Morocco</span>
+					</p>
+					<p class="hero-availability" id="hero-availability" hidden>Open to IT opportunities</p>
+				</div>
+
+				<h1>Mohamed Bouchalgua</h1>
+				<p class="hero-role" id="hero-role">IT Infrastructure | Systems &amp; Network Technician</p>
+				<p class="hero-intro" id="hero-intro">I build hands-on infrastructure labs, from segmented networks and virtualized servers to self-hosted services.</p>
+
+				<p class="hero-status">
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<rect x="3" y="7" width="18" height="13" rx="2" />
+						<path d="M8 7V4h8v3M3 12h18" />
+					</svg>
+					<span id="hero-status">IT Network and Infrastructure Intern at LPN — Librairie Papeterie Nationale</span>
+				</p>
+
+				<div class="hero-actions">
+					<a class="hero-button" href="#projects">View Projects</a>
+					<a class="hero-button hero-button-secondary" id="download-cv" download="mohamed-bouchalgua-cv.pdf" hidden>Download CV</a>
+					<a class="hero-button hero-button-secondary" href="#contact">Contact Me</a>
+				</div>
+
+				<div class="hero-socials">
+					<a class="hero-social" id="hero-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)" hidden>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path fill="currentColor" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.25.77-.54l-.02-2.1c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.03-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.4-1.22.71-1.5-2.5-.3-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.97 0 0 .94-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.54.23 2.69.11 2.97.72.79 1.16 1.8 1.16 3.03 0 4.33-2.64 5.27-5.15 5.56.4.35.76 1.03.76 2.08l-.02 3.11c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z" />
+						</svg>
+						GitHub
+					</a>
+					<a class="hero-social" id="hero-linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)" hidden>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path fill="currentColor" d="M5.3 3a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6ZM3.3 9H7v12H3.3V9Zm6.1 0H13v1.6h.1a4 4 0 0 1 3.6-1.9c3.8 0 4.5 2.5 4.5 5.7V21h-3.7v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v6H9.4V9Z" />
+						</svg>
+						LinkedIn
+					</a>
+				</div>
+
+				<p class="hero-terminal" aria-hidden="true">
+					<span class="terminal-prompt">&gt;_</span>
+					<span id="typed-role">Virtualization / Networking / Systems / Containers</span>
+				</p>
+			</div>
+
+			<figure class="hero-profile" data-photo-slot="profile">
+				<div class="profile-placeholder" data-photo-placeholder aria-hidden="true">MB</div>
+				<figcaption>Profile photo placeholder</figcaption>
+			</figure>
+		</div>
+	</header>
+
+	<main>
+
+		<section class="home-expertise" aria-labelledby="expertise-title">
+			<h2 id="expertise-title">Technical Expertise</h2>
+			<div class="expertise-grid">
+				<article class="expertise-card">
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<rect x="3" y="4" width="18" height="7" rx="2" />
+						<rect x="3" y="13" width="18" height="7" rx="2" />
+						<path d="M7 7.5h.01M7 16.5h.01M12 7.5h5m-5 9h5" />
+					</svg>
+					<h3>Virtualization</h3>
+					<p>Proxmox VE and VMware</p>
+				</article>
+				<article class="expertise-card">
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<rect x="9" y="3" width="6" height="5" rx="1" />
+						<rect x="3" y="16" width="6" height="5" rx="1" />
+						<rect x="15" y="16" width="6" height="5" rx="1" />
+						<path d="M12 8v4m-6 4v-4h12v4" />
+					</svg>
+					<h3>Networking</h3>
+					<p>VLANs, routing, switching, and pfSense</p>
+				</article>
+				<article class="expertise-card">
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<path d="M12 22c4-2 7-5 7-10V5l-7-3-7 3v7c0 5 3 8 7 10Z" />
+						<path d="m9 12 2 2 4-4" />
+					</svg>
+					<h3>Systems and Security</h3>
+					<p>Windows Server, Active Directory, and Linux</p>
+				</article>
+				<article class="expertise-card">
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5m8 4.5v9M8 5.25l8 4.5" />
+					</svg>
+					<h3>Containers</h3>
+					<p>Docker and Portainer</p>
+				</article>
+			</div>
+		</section>
+
+		<!-- About Me -->
+		<section id="about">
+
+			<h2>About Me</h2>
+
+			<p>
+				I hold a diploma in
+				<span lang="fr">
+					Technicien Spécialisé en Infrastructure Digitale,
+					option Systèmes et Réseaux
+				</span>
+				from OFPPT — ISTA Zenata.
+				I am currently an IT Network and Infrastructure Intern
+				at LPN — Librairie Papeterie Nationale.
+			</p>
+
+			<p>
+				I develop my technical skills through hands-on
+				infrastructure projects, with a focus on networking,
+				server administration, virtualization, cybersecurity,
+				and automation.
+			</p>
+
+		</section>
+
+		<!-- Education -->
+		<section id="education">
+
+			<h2>Education</h2>
+
+			<ol class="timeline">
+				<li class="timeline-entry">
+					<h3>OFPPT — ISTA Zenata</h3>
+					<p lang="fr">
+						Technicien Spécialisé en Infrastructure Digitale,
+						option Systèmes et Réseaux.
+					</p>
+				</li>
+			</ol>
+
+		</section>
+
+		<!-- Technical skills -->
+		<section id="skills">
+
+			<h2>Technical Skills</h2>
+
+			<div class="skills-grid">
+
+				<article class="skill-card">
+					<h3>Networking</h3>
+					<ul class="skill-tags">
+						<li>TCP/IP</li>
+						<li>VLANs and trunking</li>
+						<li>Routing and switching</li>
+						<li>Subnetting</li>
+						<li>ACLs</li>
+						<li>pfSense</li>
+						<li>DNS and DHCP</li>
+					</ul>
+				</article>
+
+				<article class="skill-card">
+					<h3>Systems Administration</h3>
+					<ul class="skill-tags">
+						<li>Windows Server 2019</li>
+						<li>Active Directory</li>
+						<li>Group Policy</li>
+						<li>Linux</li>
+						<li>Debian and Ubuntu</li>
+					</ul>
+				</article>
+
+				<article class="skill-card">
+					<h3>Virtualization and Containers</h3>
+					<ul class="skill-tags">
+						<li>Proxmox VE</li>
+						<li>VMware</li>
+						<li>Docker</li>
+						<li>Portainer</li>
+						<li>LXC</li>
+					</ul>
+				</article>
+
+				<article class="skill-card">
+					<h3>Monitoring and Infrastructure</h3>
+					<ul class="skill-tags">
+						<li>Pi-hole</li>
+						<li>Beszel</li>
+						<li translate="no">Homepage</li>
+						<li>Tailscale</li>
+					</ul>
+				</article>
+
+				<article class="skill-card">
+					<h3>Programming and Automation</h3>
+					<ul class="skill-tags">
+						<li>Python basics</li>
+						<li>PowerShell</li>
+						<li>Bash</li>
+						<li>HTML, CSS, and JavaScript (currently learning)</li>
+					</ul>
+				</article>
+
+			</div>
+
+		</section>
+
+		<!-- Professional experience -->
+		<section id="experience">
+
+			<h2>Experience</h2>
+
+			<ol class="timeline">
+
+				<li class="timeline-entry">
+
+					<p class="experience-period">
+						<time datetime="2026-11">November 2026</time>
+						– Present
+					</p>
+
+					<h3>IT Network and Infrastructure Intern</h3>
+
+					<p>LPN — Librairie Papeterie Nationale · Morocco</p>
+
+					<p>
+						IT Department
+						(<span lang="fr">Service Informatique</span>)
+					</p>
+
+					<p>
+						LPN specializes in book distribution, publishing,
+						stationery, and office supplies. A subsidiary of
+						Hachette Livre, it has been active in Morocco
+						since 1951.
+					</p>
+
+					<h4>Technical learning</h4>
+
+					<ul>
+						<li>Enterprise IT infrastructure management</li>
+						<li>Technical support and troubleshooting</li>
+						<li>Network and server administration</li>
+						<li>Data security, cybersecurity, and endpoint management</li>
+						<li>Exposure to CrowdStrike, Wazuh, and Microsoft Intune</li>
+					</ul>
+
+					<h4>Business process learning</h4>
+
+					<ul>
+						<li>Commercial department operations and customer and supplier orders</li>
+						<li>Stock management, logistics, and warehouse operations</li>
+						<li>Incoming and outgoing delivery notes (BL Entrée and BL Sortie)</li>
+						<li>Customer and supplier invoices</li>
+						<li>How enterprise information systems support business operations</li>
+					</ul>
+
+				</li>
+
+			</ol>
+
+		</section>
+
+		<!-- Projects -->
+		<section id="projects">
+
+			<h2>Projects</h2>
+
+			<div class="projects-grid">
+
+				<!-- Project 1 -->
+				<article class="project-card" data-project="proxmox">
+
+					<div class="project-preview">
+						<span data-photo-placeholder>
+							Screenshot placeholder
+						</span>
+					</div>
+					<div data-project-gallery></div>
+
+					<div class="project-content">
+
+						<p class="project-status">VoIP extension in progress</p>
+
+						<h3 data-project-title>Proxmox IT Infrastructure</h3>
+
+						<p data-project-description>
+							A virtualized infrastructure lab with segmented
+							networks, directory services, and self-hosted tools.
+						</p>
+
+						<ul class="skill-tags">
+							<li>Proxmox VE</li>
+							<li>pfSense</li>
+							<li>Windows Server 2019</li>
+							<li>Docker</li>
+							<li>Tailscale</li>
+						</ul>
+
+						<div class="project-links">
+							<a data-project-repository
+								href="https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab">GitHub
+								repository</a>
+							<a data-project-demo hidden>Live demo</a>
+						</div>
+
+						<details>
+							<summary>View Details</summary>
+							<ul>
+								<li>Proxmox VE virtualization, pfSense firewall, and VLAN segmentation.</li>
+								<li>Windows Server 2019, Active Directory integration, DNS, and DHCP.</li>
+								<li>Linux administration and Docker services managed with Portainer.</li>
+								<li>Pi-hole, Homepage, and Beszel for DNS filtering, service navigation, and monitoring.
+								</li>
+								<li>Remote access through Tailscale.</li>
+								<li>FreePBX and VoIP infrastructure as an ongoing extension.</li>
+							</ul>
+						</details>
+
+					</div>
+
+				</article>
+
+				<!-- Project 2 -->
+				<article class="project-card" data-project="network">
+
+					<div class="project-preview">
+						<span data-photo-placeholder>
+							Screenshot placeholder
+						</span>
+					</div>
+					<div data-project-gallery></div>
+
+					<div class="project-content">
+
+						<p class="project-status">Status pending</p>
+
+						<h3 data-project-title>Enterprise Network Simulation</h3>
+
+						<p data-project-description>
+							A Cisco Packet Tracer simulation of a segmented
+							enterprise network with shared services.
+						</p>
+
+						<ul class="skill-tags">
+							<li>Cisco Packet Tracer</li>
+							<li>VLANs</li>
+							<li>ACLs</li>
+						</ul>
+
+						<div class="project-links">
+							<a data-project-repository hidden>GitHub repository</a>
+							<a data-project-demo hidden>Live demo</a>
+						</div>
+
+						<details>
+							<summary>View Details</summary>
+							<ul>
+								<li>VLAN configuration, trunking, and inter-VLAN routing.</li>
+								<li>Access control lists for filtering traffic between networks.</li>
+								<li>DHCP, DNS, and web server configuration.</li>
+							</ul>
+						</details>
+
+					</div>
+
+				</article>
+
+				<!-- Project 3 -->
+				<article class="project-card" data-project="portfolio">
+
+					<div class="project-preview">
+						<span data-photo-placeholder>
+							Screenshot placeholder
+						</span>
+					</div>
+					<div data-project-gallery></div>
+
+					<div class="project-content">
+
+						<p class="project-status">In development</p>
+
+						<h3 data-project-title>Personal Portfolio Website</h3>
+
+						<p data-project-description>
+							A responsive website showcasing my technical
+							skills, experience, and infrastructure projects.
+						</p>
+
+						<ul class="skill-tags">
+							<li>HTML5</li>
+							<li>CSS3</li>
+							<li>JavaScript</li>
+						</ul>
+
+						<div class="project-links">
+							<a data-project-repository hidden>GitHub repository</a>
+							<a data-project-demo hidden>Live demo</a>
+						</div>
+
+						<details>
+							<summary>View Details</summary>
+							<ul>
+								<li>Responsive layouts using CSS Grid and Flexbox.</li>
+								<li>Vanilla JavaScript for the typing animation and copyright year.</li>
+								<li>AI-assisted development using Codex.</li>
+							</ul>
+						</details>
+
+					</div>
+
+				</article>
+
+			</div>
+
+		</section>
+
+		<!-- Certifications -->
+		<section id="certifications">
+
+			<h2>Certifications</h2>
+
+			<p>Certifications will be listed here when available.</p>
+
+		</section>
+
+		<!-- Contact -->
+		<section id="contact">
+
+			<h2>Contact</h2>
+
+			<dl class="contact-details">
+
+				<dt>Email</dt>
+				<dd>
+					<span id="public-email">you@example.com</span>
+					<small id="email-placeholder">(placeholder)</small>
+				</dd>
+
+				<dt>LinkedIn</dt>
+				<dd>
+					<a id="public-linkedin" hidden>LinkedIn profile</a>
+					<span id="linkedin-placeholder">Profile link pending</span>
+				</dd>
+
+				<dt>GitHub</dt>
+				<dd>
+					<a id="public-github" hidden>GitHub profile</a>
+					<span id="github-placeholder">Profile link pending</span>
+				</dd>
+
+			</dl>
+
+			<button id="copy-email" class="hero-button" type="button" hidden>
+				Copy email
+			</button>
+
+			<p id="copy-feedback" role="status"></p>
+
+			<form id="contact-form" class="contact-form" action="https://formspree.io/f/xbgonzza" method="POST"
+				aria-describedby="contact-note">
+
+				<p id="contact-note">
+					Send a message about a project, an opportunity, or a question. I’ll reply to the email you provide.
+				</p>
+
+				<label for="contact-name">Full name</label>
+				<input id="contact-name" name="name" autocomplete="name" maxlength="120" required>
+
+				<label for="contact-email">Email</label>
+				<input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+
+				<label for="contact-subject">Subject</label>
+				<input id="contact-subject" name="subject" maxlength="150" required>
+
+				<label for="contact-message">Message</label>
+				<textarea id="contact-message" name="message" rows="5" maxlength="5000" required></textarea>
+
+				<input type="text" name="_gotcha" autocomplete="off" tabindex="-1" hidden>
+
+				<button id="contact-submit" class="hero-button" type="submit" disabled>
+					Send Message
+				</button>
+
+				<p id="contact-feedback" role="status" aria-atomic="true"></p>
+				<noscript>
+					<p>Enable JavaScript to send a message from this form.</p>
+				</noscript>
+
+			</form>
+
+		</section>
+
+	</main>
+
+	<!-- Footer -->
+	<footer>
+
+		<p>
+			&copy; <span id="copyright-year">2026</span>
+			Mohamed Bouchalgua
+		</p>
+
+		<a href="#home">Back to top</a>
+
+	</footer>
+
+	<!-- ========================================
+         STEP 17: PORTFOLIO SETTINGS PANEL
+    ========================================= -->
+
+	<dialog id="portfolio-settings" class="settings-dialog" aria-labelledby="settings-title">
+
+		<div class="settings-heading">
+
+			<h2 id="settings-title">Portfolio Settings</h2>
+
+			<button class="settings-button" id="close-settings" type="button" autofocus>
+				Close
+			</button>
+
+		</div>
+
+		<div class="visitor-settings">
+			<label class="settings-language">
+				<span>Display language</span>
+				<select id="portfolio-language-select">
+					<option value="en" lang="en">English</option>
+					<option value="fr" lang="fr">Français</option>
+				</select>
+			</label>
+
+			<label class="settings-language">
+				<span>Theme</span>
+				<select id="visitor-theme">
+					<option value="dark">Dark</option>
+					<option value="light">Light</option>
+				</select>
+			</label>
+		</div>
+
+		<p id="settings-feedback" class="settings-feedback" role="status"></p>
+
+	</dialog>
+
+
+	<dialog id="gallery-viewer" class="gallery-viewer" aria-labelledby="gallery-viewer-title"
+		aria-describedby="gallery-viewer-description">
+		<div class="gallery-viewer-layout">
+			<div class="settings-heading">
+				<h2 id="gallery-viewer-title">Screenshot preview</h2>
+				<button class="settings-button" type="button" data-viewer-close autofocus>Close preview</button>
+			</div>
+			<img class="gallery-viewer-image" alt="" data-viewer-image>
+			<p id="gallery-viewer-description"></p>
+			<div class="gallery-controls">
+				<button class="settings-button" type="button" data-viewer-previous>Previous</button>
+				<span data-viewer-count role="status"></span>
+				<button class="settings-button" type="button" data-viewer-next>Next</button>
+			</div>
+		</div>
+	</dialog>
+
+	<template id="project-gallery-template">
+		<div class="project-gallery" role="group">
+			<button class="gallery-stage" type="button" aria-label="Open fullscreen preview">
+				<img alt="" decoding="async">
+			</button>
+			<div class="gallery-caption" aria-live="polite" aria-atomic="true">
+				<strong data-image-title></strong>
+				<p data-image-description></p>
+			</div>
+			<div class="gallery-controls">
+				<button class="settings-button" type="button" data-gallery-previous>Previous</button>
+				<span data-gallery-count role="status"></span>
+				<button class="settings-button" type="button" data-gallery-next>Next</button>
+			</div>
+			<div class="gallery-thumbnails" role="group" aria-label="Screenshot thumbnails"></div>
+		</div>
+	</template>
+
+
+</body>
+
+</html>

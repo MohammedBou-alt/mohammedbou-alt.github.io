@@ -1,0 +1,115 @@
+{
+  "format": "public-portfolio-v1",
+  "content": {
+    "email": "mohalaarossie@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/mohamed-bouchalgua-aa5b9a386",
+    "github": "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab",
+    "homepage": {
+      "title": "IT Infrastructure | Systems & Network Technician",
+      "intro": "I build hands-on infrastructure labs, from segmented networks and\n\t\t\t\t\tvirtualized servers to self-hosted services.",
+      "location": "Morocco",
+      "status": "IT Network and Infrastructure Intern at LPN — Librairie Papeterie\n\t\t\t\t\t\tNationale",
+      "available": false
+    },
+    "french": {
+      "homepage": {
+        "title": "Technicien systèmes et réseaux · Infrastructure informatique",
+        "intro": "I build hands-on infrastructure labs, from segmented networks and\n\t\t\t\t\tvirtualized servers to self-hosted services.",
+        "location": "Maroc",
+        "status": "IT Network and Infrastructure Intern at LPN — Librairie Papeterie\n\t\t\t\t\t\tNationale"
+      },
+      "projects": {
+        "proxmox": {
+          "title": "Infrastructure informatique sous Proxmox",
+          "description": "Un environnement de test virtualisé avec des réseaux segmentés, des services d’annuaire et des outils auto-hébergés.",
+          "status": "Extension VoIP en cours",
+          "images": [
+            {
+              "title": "",
+              "description": ""
+            }
+          ]
+        },
+        "network": {
+          "title": "Simulation d’un réseau d’entreprise",
+          "description": "Simulation d’un réseau d’entreprise segmenté avec des services partagés, réalisée dans Cisco Packet Tracer.",
+          "status": "Statut à préciser",
+          "images": [
+            {
+              "title": "",
+              "description": ""
+            }
+          ]
+        },
+        "portfolio": {
+          "title": "Site portfolio personnel",
+          "description": "Un site adapté à différentes tailles d’écran pour présenter mes compétences, mon parcours et mes projets d’infrastructure.",
+          "status": "En cours de développement",
+          "images": [
+            {
+              "title": "",
+              "description": ""
+            }
+          ]
+        }
+      }
+    },
+    "projects": {
+      "proxmox": {
+        "title": "Proxmox IT Infrastructure",
+        "description": "A virtualized infrastructure lab with segmented networks, directory services, and self-hosted tools.",
+        "status": "VoIP extension in progress",
+        "images": [
+          {
+            "title": "proxmox",
+            "description": ""
+          }
+        ],
+        "repository": "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab",
+        "demo": "",
+        "cover": 0
+      },
+      "network": {
+        "title": "Enterprise Network Simulation",
+        "description": "A Cisco Packet Tracer simulation of a segmented enterprise network with shared services.",
+        "status": "Status pending",
+        "images": [
+          {
+            "title": "cisco packet tracer",
+            "description": ""
+          }
+        ],
+        "repository": "",
+        "demo": "",
+        "cover": 0
+      },
+      "portfolio": {
+        "title": "Personal Portfolio Website",
+        "description": "A responsive website showcasing my technical skills, experience, and infrastructure projects.",
+        "status": "In development",
+        "images": [
+          {
+            "title": "Portfolio",
+            "description": ""
+          }
+        ],
+        "repository": "",
+        "demo": "",
+        "cover": 0
+      }
+    }
+  },
+  "assets": {
+    "profile": "assets/profile.webp",
+    "cv": "assets/cv.pdf",
+    "proxmox": [
+      "assets/projects/proxmox/screenshot-01.webp"
+    ],
+    "network": [
+      "assets/projects/network/screenshot-01.webp"
+    ],
+    "portfolio": [
+      "assets/projects/portfolio/screenshot-01.png"
+    ]
+  }
+}

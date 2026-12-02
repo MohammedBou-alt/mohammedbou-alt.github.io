@@ -1,0 +1,1235 @@
+/* ========================================
+   1. COLOR PALETTES
+======================================== */
+
+:root {
+  color-scheme: dark;
+  --page-bg: #0b1224;
+  --header-bg: #080f20;
+  --panel-bg: #101d35;
+  --hover-bg: #142544;
+  --glow: #19476d;
+  --text: #edf3ff;
+  --muted-text: #c7d5eb;
+  --accent: #67e8f9;
+  --button-hover: #a5f3fc;
+  --border-soft: #243756;
+  --border: #2b4567;
+  --input-border: #6783a6;
+  --button-text: #080f20;
+  --sidebar-width: 4.25rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page-bg: #f5f9ff;
+  --header-bg: #eaf2fd;
+  --panel-bg: #ffffff;
+  --hover-bg: #dfedfa;
+  --glow: #c6e5f6;
+  --text: #102039;
+  --muted-text: #334c67;
+  --accent: #006475;
+  --button-hover: #004b59;
+  --border-soft: #c1d2e6;
+  --border: #a7bdd6;
+  --input-border: #607a98;
+  --button-text: #ffffff;
+}
+
+:root[data-sidebar="expanded"] {
+  --sidebar-width: 15rem;
+}
+
+
+/* ========================================
+   2. GENERAL PAGE STYLING
+======================================== */
+
+body {
+  margin: 0;
+  padding-inline-start: var(--sidebar-width);
+  background-color: var(--page-bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+header,
+main,
+footer {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: 1.5rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+
+/* ========================================
+   3. HOMEPAGE
+======================================== */
+
+.site-header {
+  max-width: none;
+  padding: 1.5rem 0 2rem;
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--border-soft);
+  container-type: inline-size;
+}
+
+.hero {
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  width: min(60rem, calc(100% - 3rem));
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 3.25rem);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(ellipse at top right, var(--glow), transparent 65%),
+    var(--panel-bg);
+}
+
+.hero-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hero-context,
+.hero-actions,
+.hero-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+}
+
+.hero-context {
+  margin-bottom: 1rem;
+}
+
+.hero-location,
+.hero-availability,
+.hero-status {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.hero-location {
+  font: 600 0.9rem/1.5 monospace;
+  color: var(--accent);
+}
+
+.hero-availability {
+  padding: 0.22rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  background: var(--page-bg);
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.hero-availability::before {
+  content: "";
+  flex: 0 0 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero h1 {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 4.25rem);
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+}
+
+.hero-role {
+  margin: 0.8rem 0 0;
+  color: var(--accent);
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  font-weight: 650;
+}
+
+.hero-intro {
+  max-width: 53ch;
+  margin: 0.65rem 0 0;
+  color: var(--muted-text);
+}
+
+.hero-status {
+  align-items: flex-start;
+  margin-block: 1rem 1.35rem;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.hero-status svg {
+  margin-block-start: 0.17rem;
+  color: var(--accent);
+}
+
+.hero-location svg,
+.hero-status svg,
+.expertise-card svg {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 0.7rem 1.1rem;
+  border-radius: 0.5rem;
+  background-color: var(--accent);
+  color: var(--button-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero-button:hover {
+  background-color: var(--button-hover);
+}
+
+.hero .hero-button {
+  border: 1px solid transparent;
+}
+
+.hero .hero-button-secondary {
+  border-color: var(--border);
+  background: var(--page-bg);
+  color: var(--text);
+}
+
+.hero .hero-button-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero-socials:has(a:not([hidden])) {
+  margin-block-start: 0.9rem;
+}
+
+.hero-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  color: var(--muted-text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero-social:hover {
+  border-color: var(--border);
+  color: var(--accent);
+}
+
+.hero-social svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.hero-button[hidden],
+.hero-availability[hidden],
+.hero-social[hidden] {
+  display: none;
+}
+
+.hero-profile {
+  box-sizing: border-box;
+  align-self: start;
+  width: min(100%, 16rem);
+  margin: 0;
+  padding: 0.4rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--page-bg);
+}
+
+.hero-profile .published-image,
+.profile-placeholder {
+  border-radius: 0.65rem;
+}
+
+.profile-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, var(--glow), var(--panel-bg) 75%);
+  color: var(--accent);
+  font: 700 3rem/1 monospace;
+}
+
+.hero-profile figcaption {
+  padding: 0.6rem 0.25rem 0.25rem;
+  color: var(--muted-text);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+@container (min-width: 43rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+  }
+
+  .hero-profile {
+    align-self: center;
+    justify-self: end;
+  }
+}
+
+.hero-terminal {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  min-height: 2.9em;
+  max-width: 36rem;
+  margin: 1rem 0 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 0.5rem;
+  background-color: var(--page-bg);
+  color: var(--muted-text);
+  font: 0.88rem/1.55 monospace;
+}
+
+.terminal-prompt {
+  flex: none;
+  color: var(--accent);
+}
+
+.hero-terminal.is-typing #typed-role::after {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.85em;
+  margin-inline-start: 0.2em;
+  vertical-align: -0.06em;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-terminal.is-typing #typed-role::after {
+    animation: terminal-caret 750ms step-end infinite;
+  }
+
+  .hero .hero-button,
+  .hero-social,
+  .expertise-card {
+    transition: transform 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  .hero .hero-button:hover,
+  .hero-social:hover,
+  .expertise-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes terminal-caret {
+  50% { opacity: 0; }
+}
+
+
+/* ========================================
+   4. TECHNICAL EXPERTISE OVERVIEW
+======================================== */
+
+.home-expertise {
+  margin-block-end: clamp(2rem, 5vw, 3.5rem);
+}
+
+.home-expertise h2 {
+  margin-block: 0 1rem;
+  font-size: clamp(1.35rem, 3.5vw, 1.8rem);
+  letter-spacing: -0.025em;
+}
+
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+  gap: 0.75rem;
+}
+
+.expertise-card {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--panel-bg);
+}
+
+.expertise-card:hover {
+  border-color: var(--accent);
+}
+
+.expertise-card svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--accent);
+}
+
+.expertise-card h3 {
+  margin: 0.35rem 0;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.expertise-card p {
+  margin: 0;
+  color: var(--muted-text);
+  font-size: 0.92rem;
+}
+
+
+/* ========================================
+   6. EDUCATION AND EXPERIENCE TIMELINES
+======================================== */
+
+.timeline {
+  margin: 1rem 0 0 0.4rem;
+  padding: 0 0 0 1.25rem;
+  border-left: 2px solid var(--border);
+  list-style: none;
+}
+
+.timeline-entry {
+  position: relative;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background-color: var(--panel-bg);
+}
+
+.timeline-entry+.timeline-entry {
+  margin-top: 1rem;
+}
+
+.timeline-entry::before {
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  left: -1.25rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  transform: translateX(-70%);
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+.timeline-entry h3 {
+  margin: 0;
+}
+
+.timeline-entry p {
+  margin: 0.35rem 0 0;
+  color: var(--muted-text);
+}
+
+.timeline-entry time {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--accent);
+  font-family: monospace;
+}
+
+.timeline-entry .experience-period {
+  color: var(--accent);
+  font-family: monospace;
+  margin: 0 0 0.35rem;
+}
+
+.timeline-entry .experience-period time {
+  display: inline;
+  margin: 0;
+}
+
+
+/* ========================================
+   7. TECHNICAL SKILLS
+======================================== */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+
+.skill-card {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background-color: var(--panel-bg);
+}
+
+.skill-card h3 {
+  margin: 0 0 0.75rem;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-tags li {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+
+/* ========================================
+   8. PROJECT CARDS
+======================================== */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.project-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background-color: var(--panel-bg);
+}
+
+.project-card:focus-within,
+.project-card:hover {
+  border-color: var(--accent);
+}
+
+.project-preview {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  padding: 0.75rem;
+  background: radial-gradient(ellipse at top right,
+      var(--glow),
+      var(--page-bg) 75%);
+  color: var(--muted-text);
+  font-family: monospace;
+  text-align: center;
+}
+
+.project-content {
+  padding: 1rem;
+}
+
+.project-content h3 {
+  margin: 0.35rem 0 0;
+}
+
+.project-status {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.project-content details {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-content summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.project-content summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+
+/* ========================================
+   9. CONTACT FORM
+======================================== */
+
+.contact-form {
+  max-width: 36rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background-color: var(--panel-bg);
+}
+
+.contact-form label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.65rem;
+  border: 1px solid var(--input-border);
+  border-radius: 0.4rem;
+  background-color: var(--page-bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form button {
+  margin-top: 1rem;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-form :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.contact-form button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+#contact-feedback {
+  color: var(--accent);
+}
+
+#contact-feedback:empty {
+  margin: 0;
+}
+
+#contact-feedback[data-state="sending"] {
+  color: var(--muted-text);
+}
+
+#contact-feedback[data-state="success"] {
+  padding-inline-start: 0.75rem;
+  border-inline-start: 3px solid var(--accent);
+}
+
+#contact-feedback[data-state="error"] {
+  padding-inline-start: 0.75rem;
+  border-inline-start: 3px solid currentColor;
+  color: var(--text);
+}
+
+
+/* ========================================
+   10. CONTACT DETAILS
+======================================== */
+
+.contact-details dt {
+  font-weight: 600;
+}
+
+.contact-details dd {
+  margin: 0 0 0.75rem;
+  color: var(--muted-text);
+  overflow-wrap: anywhere;
+}
+
+#copy-email {
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#copy-email:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+#copy-feedback {
+  margin: 0.5rem 0 1rem;
+  color: var(--accent);
+}
+
+
+/* ========================================
+   11. SMOOTH SCROLLING AND ANIMATIONS
+======================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .section-reveal {
+    animation: section-reveal 400ms ease-out;
+  }
+}
+
+@keyframes section-reveal {
+
+  from {
+    opacity: 0.75;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================================
+   12. PORTFOLIO SIDEBAR
+======================================== */
+
+.sidebar-menu {
+  display: none;
+}
+
+.portfolio-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  width: var(--sidebar-width);
+  padding: 0.5rem;
+  overflow: auto;
+  border-right: 1px solid var(--border);
+  background-color: var(--header-bg);
+}
+
+.sidebar-nav,
+.sidebar-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 0.25rem;
+}
+
+.sidebar-actions {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.sidebar-item {
+  box-sizing: border-box;
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.65rem;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--muted-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sidebar-item[hidden] {
+  display: none;
+}
+
+.sidebar-item svg {
+  flex: 0 0 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sidebar-label {
+  min-width: 0;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+:root[data-sidebar="expanded"] .sidebar-label {
+  opacity: 1;
+}
+
+.sidebar-item:hover,
+.sidebar-item[aria-current="location"],
+.sidebar-item[aria-pressed="true"] {
+  background-color: var(--hover-bg);
+  color: var(--accent);
+}
+
+.sidebar-item[aria-current="location"],
+.sidebar-item[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.sidebar-item[aria-disabled="true"] {
+  cursor: default;
+}
+
+.sidebar-item:focus-visible,
+.sidebar-menu:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+
+/* ========================================
+   13. SIDEBAR TOOLTIPS
+======================================== */
+
+.sidebar-tooltip {
+  position: fixed;
+  z-index: 11;
+  padding: 0.25rem 0.65rem;
+  transform: translateY(-50%);
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background-color: var(--panel-bg);
+  color: var(--text);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+
+/* ========================================
+   14. SIDEBAR ANIMATIONS
+======================================== */
+
+@media (min-width: 48.01rem) and (prefers-reduced-motion: no-preference) {
+
+  body {
+    transition: padding-inline-start 180ms ease;
+  }
+
+  .portfolio-sidebar {
+    transition: width 180ms ease;
+  }
+
+  .sidebar-label {
+    transition: opacity 120ms ease;
+  }
+}
+
+
+/* ========================================
+   15. MOBILE RESPONSIVE SIDEBAR
+======================================== */
+
+@media (max-width: 48rem) {
+
+  body {
+    padding-inline-start: 0;
+  }
+
+  .sidebar-menu:not([hidden]) {
+    display: block;
+    margin: 0.75rem 1rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 0.5rem;
+    background-color: var(--panel-bg);
+    color: var(--accent);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .portfolio-sidebar {
+    position: static;
+    width: min(100%, 22rem);
+    max-height: 65vh;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-menu:not([hidden])[aria-expanded="false"]+.portfolio-sidebar,
+  .portfolio-sidebar .sidebar-pin {
+    display: none;
+  }
+
+  .portfolio-sidebar .sidebar-label {
+    opacity: 1;
+  }
+}
+
+
+/* ========================================
+   16. PORTFOLIO SETTINGS DIALOG
+   STEP 17
+======================================== */
+
+.settings-dialog {
+  box-sizing: border-box;
+  width: min(46rem, calc(100% - 2rem));
+  max-height: 90vh;
+  padding: clamp(1rem, 4vw, 2rem);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--panel-bg);
+  color: var(--text);
+}
+
+.settings-dialog::backdrop {
+  background: rgb(3 10 25 / 72%);
+}
+
+.settings-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.settings-heading {
+  justify-content: space-between;
+}
+
+.settings-heading h2 {
+  margin: 0;
+}
+
+.settings-dialog label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.settings-dialog select {
+  padding: 0.55rem;
+  border: 1px solid var(--input-border);
+  border-radius: 0.4rem;
+  background: var(--page-bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.settings-dialog select {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   18. SETTINGS BUTTONS
+======================================== */
+
+.settings-button {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--page-bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.settings-button:hover {
+  border-color: var(--accent);
+}
+
+.settings-dialog :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.settings-dialog .settings-feedback {
+  color: var(--accent);
+}
+
+
+/* ========================================
+   19. PUBLIC PHOTO AND CV
+======================================== */
+
+.settings-dialog [hidden],
+#download-cv[hidden],
+[data-photo-placeholder][hidden] {
+  display: none;
+}
+
+.published-image {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.hero-profile .published-image {
+  aspect-ratio: 1;
+}
+
+/* Project galleries */
+.project-card [hidden] {
+  display: none;
+}
+
+.project-content,
+.gallery-caption {
+  overflow-wrap: anywhere;
+}
+
+.project-links,
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.project-links {
+  margin-top: 0.8rem;
+}
+
+.project-links:has(> a:not([hidden])) {
+  gap: 0.65rem 1rem;
+}
+
+.project-links:not(:has(> a:not([hidden]))) {
+  display: none;
+}
+
+.project-gallery {
+  background: var(--page-bg);
+  padding-bottom: 0.6rem;
+}
+
+.gallery-stage,
+.gallery-thumbnail {
+  padding: 0;
+  overflow: hidden;
+  background: var(--header-bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.gallery-stage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.gallery-stage img,
+.gallery-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gallery-caption {
+  padding: 0.65rem 0.75rem 0.35rem;
+}
+
+.gallery-caption p,
+.gallery-viewer p {
+  margin: 0.25rem 0;
+  color: var(--muted-text);
+  white-space: pre-line;
+}
+
+.gallery-caption p:empty,
+.gallery-viewer p:empty {
+  display: none;
+}
+
+.gallery-controls {
+  justify-content: center;
+  padding-inline: 0.6rem;
+}
+
+.gallery-controls span {
+  min-width: 3rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery-controls button:disabled,
+.settings-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.gallery-thumbnails {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.45rem 0.6rem;
+  overflow-x: auto;
+}
+
+.gallery-thumbnail {
+  flex: 0 0 3.35rem;
+  height: 2.5rem;
+  border: 1px solid var(--input-border);
+  border-radius: 0.35rem;
+}
+
+.gallery-thumbnail[aria-current="true"] {
+  border: 2px solid var(--accent);
+}
+
+.project-gallery button:focus-visible,
+.gallery-viewer button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.gallery-viewer {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  border: 0;
+  background: var(--header-bg);
+  color: var(--text);
+}
+
+.gallery-viewer::backdrop {
+  background: var(--header-bg);
+}
+
+.gallery-viewer-layout {
+  display: grid;
+  grid-template-rows: auto minmax(6rem, 1fr) auto auto;
+  gap: 0.65rem;
+  min-height: 100%;
+  height: 100%;
+  width: min(100%, 80rem);
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.gallery-viewer-image {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  background: var(--page-bg);
+}
+
+/* ========================================
+   20. EQUAL PROJECT CARD SIZES
+======================================== */
+
+.projects-grid {
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.project-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.project-content .skill-tags {
+  margin-bottom: 1rem;
+}
+
+.project-content .project-links {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.project-content details {
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+/* ========================================
+   21. FULL WIDTH CONTACT FORM
+======================================== */
+
+#contact .contact-form {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.contact-form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+/* Language preferences */
+.settings-language {
+  max-width: 18rem;
+  margin-block: 1rem;
+  font-weight: 600;
+}
+
+#contact-feedback,
+.settings-feedback,
+.hero-social,
+.gallery-controls button {
+  overflow-wrap: anywhere;
+}
+
+
+/* Public language and appearance controls */
+.visitor-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem 1.25rem;
+}
+
+.visitor-settings .settings-language {
+  margin-block: 0.85rem 0.15rem;
+}
