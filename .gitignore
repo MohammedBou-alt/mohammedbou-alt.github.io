@@ -1,0 +1,33 @@
+# Private portfolio exports and local drafts
+portfolio-backup*.json
+*backup*.json
+*.bak
+*.backup
+/private/
+/drafts/
+/backups/
+/.local/
+
+# Credentials and local browser data
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+.credentials*
+credentials*.json
+secrets*.json
+*service-account*.json
+*.sqlite
+*.sqlite3
+*.db
+/browser-profile/
+
+# Editor, system and temporary files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
