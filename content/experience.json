@@ -18,13 +18,11 @@
       "fr": "Département informatique (Service Informatique)"
     },
     "start": "2026-11",
-    "end": "",
     "current": true,
     "description": {
       "en": "LPN specializes in book distribution, publishing, stationery, and office supplies. A subsidiary of Hachette Livre, it has been active in Morocco since 1951.",
       "fr": "LPN est spécialisée dans la distribution de livres, l’édition, la papeterie et les fournitures de bureau. Filiale de Hachette Livre, elle est présente au Maroc depuis 1951."
     },
-    "responsibilities": [],
     "learning": [
       {
         "title": {
@@ -83,5 +81,26 @@
         ]
       }
     ]
+  },
+  {
+    "company": "CMS Test",
+    "position": {
+      "en": "Test Experience",
+      "fr": "Expérience de test"
+    },
+    "employmentType": {
+      "en": "Internship",
+      "fr": "Stage"
+    },
+    "location": {
+      "en": "Morocco",
+      "fr": "Maroc"
+    },
+    "start": "2026-12",
+    "current": true,
+    "description": {
+      "en": "Testing portfolio content management.",
+      "fr": "Test de la gestion du contenu du portfolio."
+    }
   }
 ]
