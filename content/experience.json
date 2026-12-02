@@ -1,0 +1,87 @@
+[
+  {
+    "company": "LPN — Librairie Papeterie Nationale",
+    "position": {
+      "en": "IT Network and Infrastructure Intern",
+      "fr": "Stagiaire en réseaux et infrastructure informatique"
+    },
+    "employmentType": {
+      "en": "Internship",
+      "fr": "Stage"
+    },
+    "location": {
+      "en": "Morocco",
+      "fr": "Maroc"
+    },
+    "department": {
+      "en": "IT Department (Service Informatique)",
+      "fr": "Département informatique (Service Informatique)"
+    },
+    "start": "2026-11",
+    "end": "",
+    "current": true,
+    "description": {
+      "en": "LPN specializes in book distribution, publishing, stationery, and office supplies. A subsidiary of Hachette Livre, it has been active in Morocco since 1951.",
+      "fr": "LPN est spécialisée dans la distribution de livres, l’édition, la papeterie et les fournitures de bureau. Filiale de Hachette Livre, elle est présente au Maroc depuis 1951."
+    },
+    "responsibilities": [],
+    "learning": [
+      {
+        "title": {
+          "en": "Technical learning",
+          "fr": "Apprentissages techniques"
+        },
+        "items": [
+          {
+            "en": "Enterprise IT infrastructure management",
+            "fr": "Gestion d’infrastructures informatiques d’entreprise"
+          },
+          {
+            "en": "Technical support and troubleshooting",
+            "fr": "Assistance technique et dépannage"
+          },
+          {
+            "en": "Network and server administration",
+            "fr": "Administration des réseaux et des serveurs"
+          },
+          {
+            "en": "Data security, cybersecurity, and endpoint management",
+            "fr": "Sécurité des données, cybersécurité et gestion des terminaux"
+          },
+          {
+            "en": "Exposure to CrowdStrike, Wazuh, and Microsoft Intune",
+            "fr": "Découverte de CrowdStrike, Wazuh et Microsoft Intune"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Business process learning",
+          "fr": "Apprentissages métier"
+        },
+        "items": [
+          {
+            "en": "Commercial department operations and customer and supplier orders",
+            "fr": "Fonctionnement du service commercial et gestion des commandes clients et fournisseurs"
+          },
+          {
+            "en": "Stock management, logistics, and warehouse operations",
+            "fr": "Gestion des stocks, logistique et opérations d’entrepôt"
+          },
+          {
+            "en": "Incoming and outgoing delivery notes (BL Entrée and BL Sortie)",
+            "fr": "Bons de livraison entrants et sortants (BL Entrée et BL Sortie)"
+          },
+          {
+            "en": "Customer and supplier invoices",
+            "fr": "Facturation clients et fournisseurs"
+          },
+          {
+            "en": "How enterprise information systems support business operations",
+            "fr": "Rôle des systèmes d’information dans les activités de l’entreprise"
+          }
+        ]
+      }
+    ]
+  }
+]

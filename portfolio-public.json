@@ -1,115 +1,89 @@
 {
-  "format": "public-portfolio-v1",
-  "content": {
-    "email": "mohalaarossie@gmail.com",
-    "linkedin": "https://www.linkedin.com/in/mohamed-bouchalgua-aa5b9a386",
-    "github": "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab",
-    "homepage": {
-      "title": "IT Infrastructure | Systems & Network Technician",
-      "intro": "I build hands-on infrastructure labs, from segmented networks and\n\t\t\t\t\tvirtualized servers to self-hosted services.",
-      "location": "Morocco",
-      "status": "IT Network and Infrastructure Intern at LPN — Librairie Papeterie\n\t\t\t\t\t\tNationale",
-      "available": false
+  "name": "Mohamed Bouchalgua",
+  "homepage": {
+    "available": false,
+    "title": {
+      "en": "IT Infrastructure | Systems & Network Technician",
+      "fr": "Technicien systèmes et réseaux · Infrastructure informatique"
     },
-    "french": {
-      "homepage": {
-        "title": "Technicien systèmes et réseaux · Infrastructure informatique",
-        "intro": "I build hands-on infrastructure labs, from segmented networks and\n\t\t\t\t\tvirtualized servers to self-hosted services.",
-        "location": "Maroc",
-        "status": "IT Network and Infrastructure Intern at LPN — Librairie Papeterie\n\t\t\t\t\t\tNationale"
-      },
-      "projects": {
-        "proxmox": {
-          "title": "Infrastructure informatique sous Proxmox",
-          "description": "Un environnement de test virtualisé avec des réseaux segmentés, des services d’annuaire et des outils auto-hébergés.",
-          "status": "Extension VoIP en cours",
-          "images": [
-            {
-              "title": "",
-              "description": ""
-            }
-          ]
-        },
-        "network": {
-          "title": "Simulation d’un réseau d’entreprise",
-          "description": "Simulation d’un réseau d’entreprise segmenté avec des services partagés, réalisée dans Cisco Packet Tracer.",
-          "status": "Statut à préciser",
-          "images": [
-            {
-              "title": "",
-              "description": ""
-            }
-          ]
-        },
-        "portfolio": {
-          "title": "Site portfolio personnel",
-          "description": "Un site adapté à différentes tailles d’écran pour présenter mes compétences, mon parcours et mes projets d’infrastructure.",
-          "status": "En cours de développement",
-          "images": [
-            {
-              "title": "",
-              "description": ""
-            }
-          ]
-        }
-      }
+    "intro": {
+      "en": "I build hands-on infrastructure labs, from segmented networks and virtualized servers to self-hosted services.",
+      "fr": "Je conçois des environnements de test, des réseaux segmentés et serveurs virtualisés aux services auto-hébergés."
     },
-    "projects": {
-      "proxmox": {
-        "title": "Proxmox IT Infrastructure",
-        "description": "A virtualized infrastructure lab with segmented networks, directory services, and self-hosted tools.",
-        "status": "VoIP extension in progress",
-        "images": [
-          {
-            "title": "proxmox",
-            "description": ""
-          }
-        ],
-        "repository": "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab",
-        "demo": "",
-        "cover": 0
-      },
-      "network": {
-        "title": "Enterprise Network Simulation",
-        "description": "A Cisco Packet Tracer simulation of a segmented enterprise network with shared services.",
-        "status": "Status pending",
-        "images": [
-          {
-            "title": "cisco packet tracer",
-            "description": ""
-          }
-        ],
-        "repository": "",
-        "demo": "",
-        "cover": 0
-      },
-      "portfolio": {
-        "title": "Personal Portfolio Website",
-        "description": "A responsive website showcasing my technical skills, experience, and infrastructure projects.",
-        "status": "In development",
-        "images": [
-          {
-            "title": "Portfolio",
-            "description": ""
-          }
-        ],
-        "repository": "",
-        "demo": "",
-        "cover": 0
-      }
+    "location": {
+      "en": "Morocco",
+      "fr": "Maroc"
+    },
+    "status": {
+      "en": "IT Network and Infrastructure Intern at LPN — Librairie Papeterie Nationale",
+      "fr": "Stagiaire en réseaux et infrastructure informatique chez LPN — Librairie Papeterie Nationale"
+    },
+    "terminal": {
+      "en": "Virtualization / Networking / Systems / Containers",
+      "fr": "Virtualisation / Réseaux / Systèmes / Conteneurs"
     }
   },
-  "assets": {
-    "profile": "assets/profile.webp",
-    "cv": "assets/cv.pdf",
-    "proxmox": [
-      "assets/projects/proxmox/screenshot-01.webp"
-    ],
-    "network": [
-      "assets/projects/network/screenshot-01.webp"
-    ],
-    "portfolio": [
-      "assets/projects/portfolio/screenshot-01.png"
-    ]
-  }
+  "expertise": [
+    {
+      "icon": "virtualization",
+      "title": {
+        "en": "Virtualization",
+        "fr": "Virtualisation"
+      },
+      "description": {
+        "en": "Proxmox VE and VMware",
+        "fr": "Proxmox VE et VMware"
+      }
+    },
+    {
+      "icon": "networking",
+      "title": {
+        "en": "Networking",
+        "fr": "Réseaux"
+      },
+      "description": {
+        "en": "VLANs, routing, switching, and pfSense",
+        "fr": "VLAN, routage, commutation et pfSense"
+      }
+    },
+    {
+      "icon": "security",
+      "title": {
+        "en": "Systems and Security",
+        "fr": "Systèmes et sécurité"
+      },
+      "description": {
+        "en": "Windows Server, Active Directory, and Linux",
+        "fr": "Windows Server, Active Directory et Linux"
+      }
+    },
+    {
+      "icon": "containers",
+      "title": {
+        "en": "Containers",
+        "fr": "Conteneurs"
+      },
+      "description": {
+        "en": "Docker and Portainer",
+        "fr": "Docker et Portainer"
+      }
+    }
+  ],
+  "about": [
+    {
+      "en": "I hold a diploma in Technicien Spécialisé en Infrastructure Digitale, option Systèmes et Réseaux from OFPPT — ISTA Zenata. I am currently an IT Network and Infrastructure Intern at LPN — Librairie Papeterie Nationale.",
+      "fr": "Je suis titulaire du diplôme de Technicien Spécialisé en Infrastructure Digitale, option Systèmes et Réseaux délivré par l’OFPPT — ISTA Zenata. J’effectue actuellement un stage en réseaux et infrastructure informatique chez LPN — Librairie Papeterie Nationale."
+    },
+    {
+      "en": "I develop my technical skills through hands-on infrastructure projects, with a focus on networking, server administration, virtualization, cybersecurity, and automation.",
+      "fr": "Je développe mes compétences sur des projets pratiques d’infrastructure, notamment en réseaux, administration de serveurs, virtualisation, cybersécurité et automatisation."
+    }
+  ],
+  "contact": {
+    "email": "mohalaarossie@gmail.com",
+    "github": "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab",
+    "linkedin": "https://www.linkedin.com/in/mohamed-bouchalgua-aa5b9a386"
+  },
+  "profile": "/assets/profile.webp",
+  "cv": "/assets/cv.pdf"
 }

@@ -1,0 +1,420 @@
+# Pages CMS reads this configuration from the branch selected by the editor.
+components:
+  required_line:
+    type: object
+    required: true
+    fields:
+    - name: en
+      label: English
+      type: string
+      required: true
+      options:
+        maxlength: 300
+    - name: fr
+      label: Français
+      type: string
+      required: true
+      options:
+        maxlength: 300
+  required_text:
+    type: object
+    required: true
+    fields:
+    - name: en
+      label: English
+      type: text
+      required: true
+      options:
+        maxlength: 1600
+    - name: fr
+      label: Français
+      type: text
+      required: true
+      options:
+        maxlength: 1600
+  optional_line:
+    type: object
+    required: false
+    fields:
+    - name: en
+      label: English
+      type: string
+      required: false
+      options:
+        maxlength: 300
+    - name: fr
+      label: Français
+      type: string
+      required: false
+      options:
+        maxlength: 300
+  optional_text:
+    type: object
+    required: false
+    fields:
+    - name: en
+      label: English
+      type: text
+      required: false
+      options:
+        maxlength: 1600
+    - name: fr
+      label: Français
+      type: text
+      required: false
+      options:
+        maxlength: 1600
+media:
+- name: portfolio_media
+  label: Portfolio media
+  input: assets
+  output: /assets
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  - pdf
+  rename: safe
+content:
+- name: profile
+  label: Homepage, About and contact
+  type: file
+  path: portfolio-public.json
+  format: json
+  fields:
+  - name: name
+    label: Full name
+    type: string
+    required: true
+    options:
+      maxlength: 120
+  - name: homepage
+    label: Homepage
+    type: object
+    required: true
+    fields:
+    - name: title
+      label: Professional title
+      component: required_line
+    - name: intro
+      label: Introduction
+      component: required_text
+    - name: location
+      label: Location
+      component: required_line
+    - name: status
+      label: Current professional status
+      component: required_line
+    - name: terminal
+      label: Terminal animation text
+      component: optional_line
+    - name: available
+      label: Open to IT opportunities
+      type: boolean
+      default: false
+  - name: expertise
+    label: Homepage expertise cards
+    type: object
+    list: true
+    fields:
+    - name: icon
+      label: Icon
+      type: select
+      required: true
+      options:
+        values:
+        - virtualization
+        - networking
+        - security
+        - containers
+    - name: title
+      label: Title
+      component: required_line
+    - name: description
+      label: Description
+      component: required_line
+  - name: about
+    label: About Me paragraphs
+    component: required_text
+    list: true
+    required: false
+  - name: contact
+    label: Public contact details
+    type: object
+    fields:
+    - name: email
+      label: Public email
+      type: string
+      pattern:
+        regex: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+        message: Enter a valid email address.
+    - name: github
+      label: GitHub profile or repository
+      type: string
+      pattern:
+        regex: ^https://[^\s]+$
+        message: Enter a complete HTTPS URL.
+      options:
+        maxlength: 512
+    - name: linkedin
+      label: LinkedIn
+      type: string
+      pattern:
+        regex: ^https://[^\s]+$
+        message: Enter a complete HTTPS URL.
+      options:
+        maxlength: 512
+  - name: profile
+    label: Profile photo
+    type: image
+    required: false
+    description: JPEG, PNG or WebP, up to 2 MiB on the portfolio.
+    options:
+      media: portfolio_media
+      extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+  - name: cv
+    label: CV
+    type: file
+    required: false
+    description: PDF, up to 5 MiB on the portfolio.
+    options:
+      media: portfolio_media
+      extensions:
+      - pdf
+- name: education
+  label: Education
+  type: file
+  path: content/education.json
+  format: json
+  list: true
+  fields:
+  - name: school
+    label: School or institution
+    component: required_line
+  - name: qualification
+    label: Qualification
+    component: required_line
+  - name: location
+    label: Location
+    component: optional_line
+  - name: start
+    label: Start date
+    type: string
+    required: false
+    pattern:
+      regex: ^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$
+      message: Use YYYY, YYYY-MM or YYYY-MM-DD.
+    description: Use YYYY, YYYY-MM or YYYY-MM-DD. Enter only the precision you know.
+  - name: end
+    label: End date
+    type: string
+    required: false
+    pattern:
+      regex: ^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$
+      message: Use YYYY, YYYY-MM or YYYY-MM-DD.
+    description: Use YYYY, YYYY-MM or YYYY-MM-DD. Enter only the precision you know.
+- name: experience
+  label: Professional experience
+  type: file
+  path: content/experience.json
+  format: json
+  list: true
+  fields:
+  - name: company
+    label: Company
+    type: string
+    required: true
+    options:
+      maxlength: 180
+  - name: position
+    label: Position
+    component: required_line
+  - name: employmentType
+    label: Employment type
+    component: optional_line
+  - name: location
+    label: Location
+    component: optional_line
+  - name: department
+    label: Department
+    component: optional_line
+  - name: start
+    label: Start date
+    type: string
+    required: true
+    pattern:
+      regex: ^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$
+      message: Use YYYY, YYYY-MM or YYYY-MM-DD.
+    description: Use YYYY, YYYY-MM or YYYY-MM-DD. Enter only the precision you know.
+  - name: end
+    label: End date
+    type: string
+    required: false
+    pattern:
+      regex: ^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$
+      message: Use YYYY, YYYY-MM or YYYY-MM-DD.
+    description: Use YYYY, YYYY-MM or YYYY-MM-DD. Enter only the precision you know.
+  - name: current
+    label: Currently working here
+    type: boolean
+    default: false
+    description: The portfolio displays “Present” instead of the end date when checked.
+  - name: description
+    label: Description
+    component: optional_text
+  - name: responsibilities
+    label: Responsibilities
+    component: required_text
+    list: true
+    required: false
+  - name: learning
+    label: Learning groups
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Group title
+      component: required_line
+    - name: items
+      label: Learning items
+      component: required_text
+      list: true
+      required: false
+- name: skills
+  label: Technical skills
+  type: file
+  path: content/skills.json
+  format: json
+  list: true
+  fields:
+  - name: title
+    label: Category name
+    component: required_line
+  - name: technologies
+    label: Technologies
+    component: required_line
+    list: true
+    required: false
+- name: projects
+  label: Projects
+  type: file
+  path: content/projects.json
+  format: json
+  list: true
+  fields:
+  - name: title
+    label: Title
+    component: required_line
+  - name: status
+    label: Status
+    component: optional_line
+  - name: description
+    label: Description
+    component: required_text
+  - name: technologies
+    label: Technologies
+    component: required_line
+    list: true
+    required: false
+  - name: details
+    label: Details
+    component: required_text
+    list: true
+    required: false
+  - name: repository
+    label: Repository URL
+    type: string
+    pattern:
+      regex: ^https://[^\s]+$
+      message: Enter a complete HTTPS URL.
+    options:
+      maxlength: 512
+  - name: demo
+    label: Demo URL
+    type: string
+    pattern:
+      regex: ^https://[^\s]+$
+      message: Enter a complete HTTPS URL.
+    options:
+      maxlength: 512
+  - name: cover
+    label: Cover image
+    type: image
+    required: false
+    description: JPEG, PNG or WebP, up to 2 MiB on the portfolio.
+    options:
+      media: portfolio_media
+      extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+  - name: screenshots
+    label: Screenshots in display order
+    type: object
+    list: true
+    fields:
+    - name: image
+      label: Screenshot
+      type: image
+      required: true
+      description: JPEG, PNG or WebP, up to 2 MiB on the portfolio.
+      options:
+        media: portfolio_media
+        extensions:
+        - jpg
+        - jpeg
+        - png
+        - webp
+    - name: title
+      label: Caption title
+      component: optional_line
+    - name: description
+      label: Caption description
+      component: optional_text
+- name: certifications
+  label: Certifications
+  type: file
+  path: content/certifications.json
+  format: json
+  list: true
+  fields:
+  - name: title
+    label: Title
+    component: required_line
+  - name: issuer
+    label: Issuing organization
+    component: required_line
+  - name: date
+    label: Date issued
+    type: string
+    required: false
+    pattern:
+      regex: ^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$
+      message: Use YYYY, YYYY-MM or YYYY-MM-DD.
+    description: Use YYYY, YYYY-MM or YYYY-MM-DD. Enter only the precision you know.
+  - name: credential
+    label: Credential URL
+    type: string
+    pattern:
+      regex: ^https://[^\s]+$
+      message: Enter a complete HTTPS URL.
+    options:
+      maxlength: 512
+  - name: image
+    label: Certificate image
+    type: image
+    required: false
+    description: JPEG, PNG or WebP, up to 2 MiB on the portfolio.
+    options:
+      media: portfolio_media
+      extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp

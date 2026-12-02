@@ -25,74 +25,10 @@ const frenchDictionary = {
     "Virtualization / Networking / Systems / Containers": "Virtualisation / Réseaux / Systèmes / Conteneurs",
     "Profile photo placeholder": "Photo de profil non renseignée",
     "Technical Expertise": "Domaines d’expertise",
-    "Virtualization": "Virtualisation",
-    "Proxmox VE and VMware": "Proxmox VE et VMware",
-    "Networking": "Réseaux",
-    "VLANs, routing, switching, and pfSense": "VLAN, routage, commutation et pfSense",
-    "Systems and Security": "Systèmes et sécurité",
-    "Windows Server, Active Directory, and Linux": "Windows Server, Active Directory et Linux",
-    "Containers": "Conteneurs",
-    "Docker and Portainer": "Docker et Portainer",
-    "I hold a diploma in": "Je suis titulaire du diplôme de",
-    "from OFPPT — ISTA Zenata. I am currently an IT Network and Infrastructure Intern at LPN — Librairie Papeterie Nationale.": "délivré par l’OFPPT — ISTA Zenata. J’effectue actuellement un stage en réseaux et infrastructure informatique chez LPN — Librairie Papeterie Nationale.",
-    "I develop my technical skills through hands-on infrastructure projects, with a focus on networking, server administration, virtualization, cybersecurity, and automation.": "Je développe mes compétences sur des projets pratiques d’infrastructure, notamment en réseaux, administration de serveurs, virtualisation, cybersécurité et automatisation.",
-    "VLANs and trunking": "VLAN et liaisons trunk",
-    "Routing and switching": "Routage et commutation",
-    "Subnetting": "Découpage en sous-réseaux",
-    "ACLs": "ACL",
-    "DNS and DHCP": "DNS et DHCP",
-    "Systems Administration": "Administration des systèmes",
-    "Group Policy": "Stratégies de groupe",
-    "Debian and Ubuntu": "Debian et Ubuntu",
-    "Virtualization and Containers": "Virtualisation et conteneurs",
-    "Monitoring and Infrastructure": "Supervision et infrastructure",
-    "Programming and Automation": "Programmation et automatisation",
-    "Python basics": "Bases de Python",
-    "HTML, CSS, and JavaScript (currently learning)": "HTML, CSS et JavaScript (en cours d’apprentissage)",
-    "November 2026": "Novembre 2026",
-    "– Present": "– aujourd’hui",
-    "IT Network and Infrastructure Intern": "Stagiaire en réseaux et infrastructure informatique",
-    "LPN — Librairie Papeterie Nationale · Morocco": "LPN — Librairie Papeterie Nationale · Maroc",
-    "IT Department (": "Département informatique (",
-    "LPN specializes in book distribution, publishing, stationery, and office supplies. A subsidiary of Hachette Livre, it has been active in Morocco since 1951.": "LPN est spécialisée dans la distribution de livres, l’édition, la papeterie et les fournitures de bureau. Filiale de Hachette Livre, elle est présente au Maroc depuis 1951.",
-    "Technical learning": "Apprentissages techniques",
-    "Enterprise IT infrastructure management": "Gestion d’infrastructures informatiques d’entreprise",
-    "Technical support and troubleshooting": "Assistance technique et dépannage",
-    "Network and server administration": "Administration des réseaux et des serveurs",
-    "Data security, cybersecurity, and endpoint management": "Sécurité des données, cybersécurité et gestion des terminaux",
-    "Exposure to CrowdStrike, Wazuh, and Microsoft Intune": "Découverte de CrowdStrike, Wazuh et Microsoft Intune",
-    "Business process learning": "Apprentissages métier",
-    "Commercial department operations and customer and supplier orders": "Fonctionnement du service commercial et gestion des commandes clients et fournisseurs",
-    "Stock management, logistics, and warehouse operations": "Gestion des stocks, logistique et opérations d’entrepôt",
-    "Incoming and outgoing delivery notes (BL Entrée and BL Sortie)": "Bons de livraison entrants et sortants (BL Entrée et BL Sortie)",
-    "Customer and supplier invoices": "Facturation clients et fournisseurs",
-    "How enterprise information systems support business operations": "Rôle des systèmes d’information dans les activités de l’entreprise",
     "Screenshot placeholder": "Aucune capture d’écran",
-    "VoIP extension in progress": "Extension VoIP en cours",
-    "Proxmox IT Infrastructure": "Infrastructure informatique sous Proxmox",
-    "A virtualized infrastructure lab with segmented networks, directory services, and self-hosted tools.": "Un environnement de test virtualisé avec des réseaux segmentés, des services d’annuaire et des outils auto-hébergés.",
     "GitHub repository": "Dépôt GitHub",
     "Live demo": "Démo en ligne",
     "View Details": "Voir les détails",
-    "Proxmox VE virtualization, pfSense firewall, and VLAN segmentation.": "Virtualisation avec Proxmox VE, pare-feu pfSense et segmentation par VLAN.",
-    "Windows Server 2019, Active Directory integration, DNS, and DHCP.": "Windows Server 2019, intégration d’Active Directory, DNS et DHCP.",
-    "Linux administration and Docker services managed with Portainer.": "Administration de Linux et gestion des services Docker avec Portainer.",
-    "Pi-hole, Homepage, and Beszel for DNS filtering, service navigation, and monitoring.": "Pi-hole, Homepage et Beszel pour le filtrage DNS, l’accès aux services et la supervision.",
-    "Remote access through Tailscale.": "Accès à distance via Tailscale.",
-    "FreePBX and VoIP infrastructure as an ongoing extension.": "Extension en cours avec FreePBX et une infrastructure VoIP.",
-    "Status pending": "Statut à préciser",
-    "Enterprise Network Simulation": "Simulation d’un réseau d’entreprise",
-    "A Cisco Packet Tracer simulation of a segmented enterprise network with shared services.": "Simulation d’un réseau d’entreprise segmenté avec des services partagés, réalisée dans Cisco Packet Tracer.",
-    "VLANs": "VLAN",
-    "VLAN configuration, trunking, and inter-VLAN routing.": "Configuration des VLAN, des liaisons trunk et du routage inter-VLAN.",
-    "Access control lists for filtering traffic between networks.": "Listes de contrôle d’accès pour filtrer le trafic entre les réseaux.",
-    "DHCP, DNS, and web server configuration.": "Configuration des services DHCP, DNS et du serveur web.",
-    "In development": "En cours de développement",
-    "Personal Portfolio Website": "Site portfolio personnel",
-    "A responsive website showcasing my technical skills, experience, and infrastructure projects.": "Un site adapté à différentes tailles d’écran pour présenter mes compétences, mon parcours et mes projets d’infrastructure.",
-    "Responsive layouts using CSS Grid and Flexbox.": "Mise en page adaptative avec CSS Grid et Flexbox.",
-    "Vanilla JavaScript for the typing animation and copyright year.": "JavaScript sans bibliothèque pour l’animation de saisie et la mise à jour de l’année de copyright.",
-    "AI-assisted development using Codex.": "Développement assisté par l’IA avec Codex.",
     "Certifications will be listed here when available.": "Les certifications seront affichées ici lorsqu’elles seront disponibles.",
     "Email": "Adresse e-mail",
     "(placeholder)": "(exemple)",
@@ -131,7 +67,11 @@ const frenchDictionary = {
     "No public email has been configured yet.": "Aucune adresse e-mail publique n’a été renseignée.",
     "Email address copied.": "Adresse e-mail copiée.",
     "Email address selected. Press Ctrl+C to copy it.": "Adresse e-mail sélectionnée. Appuyez sur Ctrl+C pour la copier.",
-    "Portrait of Mohamed Bouchalgua": "Portrait de Mohamed Bouchalgua",
+    "Portrait of {name}": "Portrait de {name}",
+    "View credential": "Voir le justificatif",
+    "Responsibilities": "Responsabilités",
+    "Present": "Aujourd’hui",
+    "Portfolio content could not be loaded. Please refresh to try again.": "Le contenu du portfolio n’a pas pu être chargé. Actualisez la page pour réessayer.",
     "Language preference saved.": "Langue d’affichage enregistrée.",
     "The language was changed for this visit. Browser storage is unavailable.": "La langue a été modifiée pour cette visite. Le stockage du navigateur est indisponible.",
     "{title} screenshots": "Captures d’écran : {title}",
@@ -192,23 +132,6 @@ const homepageElements = {
     status: document.getElementById("hero-status"),
 };
 const homepageAvailability = document.getElementById("hero-availability");
-const homepageDefaults = {
-    ...Object.fromEntries(Object.entries(homepageElements).map(([key, element]) => [key, element.textContent.trim()])),
-    available: !homepageAvailability.hidden,
-};
-const frenchHomepageDefaults = Object.fromEntries(Object.keys(homepageElements).map(
-    (key) => [key, translate(homepageDefaults[key], {}, "fr")]
-));
-
-function renderHomepage(homepage, frenchHomepage) {
-    const content = { ...homepageDefaults, ...homepage };
-    if (pageLanguage === "fr") Object.assign(content, frenchHomepageDefaults, frenchHomepage);
-    for (const [key, element] of Object.entries(homepageElements)) {
-        element.textContent = content[key];
-    }
-    homepageAvailability.hidden = !content.available;
-}
-
 const typedRole = document.getElementById("typed-role");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -218,7 +141,8 @@ let stopTerminalTyping = null;
 function displayTerminal(animate) {
     stopTerminalTyping?.();
     const terminal = typedRole.closest(".hero-terminal");
-    const line = Array.from(translate(terminalText));
+    const text = localText(publishedPortfolio?.profile.homepage?.terminal) || translate(terminalText);
+    const line = Array.from(text);
     if (!animate || prefersReducedMotion.matches) {
         typedRole.textContent = line.join("");
         return;
@@ -597,58 +521,6 @@ if ("IntersectionObserver" in window) {
     for (const section of sections) sectionObserver.observe(section);
 }
 
-// Defaults come from the original public cards, so they also work without scripts.
-const projectCards = new Map(Array.from(document.querySelectorAll(".project-card[data-project]"), (card) => [
-    card.dataset.project, card,
-]));
-const projectDefaults = Object.fromEntries(Array.from(projectCards, ([key, card]) => [key, {
-    title: card.querySelector("[data-project-title]").textContent.trim(),
-    description: card.querySelector("[data-project-description]").textContent.trim().replace(/\s+/g, " "),
-    status: card.querySelector(".project-status").textContent.trim(),
-    repository: card.querySelector("[data-project-repository]").getAttribute("href") || "",
-    demo: "",
-    cover: 0,
-    images: [],
-}]));
-function projectWithScreenshots(key, projects, assets) {
-    const settings = { ...projectDefaults[key], ...projects?.[key] };
-    const files = assets[key] || [];
-    const cover = Number.isInteger(settings.cover) && settings.cover >= 0 && settings.cover < files.length
-        ? settings.cover : 0;
-    const images = files.map((file, index) => ({
-        file,
-        title: settings.images[index]?.title || "",
-        description: settings.images[index]?.description || "",
-    }));
-    return { ...settings, cover, images };
-}
-
-function frenchProjectDefaults(key) {
-    const project = projectDefaults[key];
-    return {
-        title: translate(project.title, {}, "fr"),
-        description: translate(project.description, {}, "fr"),
-        status: translate(project.status, {}, "fr"),
-        images: [],
-    };
-}
-
-function displayProjectLanguage(key, project, frenchProjects) {
-    if (pageLanguage === "en") return project;
-    const french = { ...frenchProjectDefaults(key), ...frenchProjects?.[key] };
-    return {
-        ...project,
-        title: french.title,
-        description: french.description,
-        status: french.status,
-        images: project.images.map((image, index) => ({
-            ...image,
-            title: french.images[index]?.title || image.title,
-            description: french.images[index]?.description || image.description,
-        })),
-    };
-}
-
 // One modal serves every card. Each card keeps its own selected image.
 const galleryViewer = document.getElementById("gallery-viewer");
 const viewerImage = galleryViewer.querySelector("[data-viewer-image]");
@@ -680,7 +552,9 @@ galleryViewer.addEventListener("close", () => {
 function renderProjectCard(card, project) {
     card.querySelector("[data-project-title]").textContent = project.title;
     card.querySelector("[data-project-description]").textContent = project.description;
-    card.querySelector(".project-status").textContent = project.status;
+    const status = card.querySelector(".project-status");
+    status.textContent = project.status;
+    status.hidden = !project.status;
     for (const field of ["repository", "demo"]) {
         const link = card.querySelector("[data-project-" + field + "]");
         link.hidden = !project[field];
@@ -771,22 +645,199 @@ function renderProjectCard(card, project) {
     mount.append(gallery);
 }
 
-// Apply saved settings to the public portfolio.
-let publishedSnapshot = null;
 const cvDownload = document.getElementById("download-cv");
 
-function renderPortfolioSettings(settings, assets) {
-    publishedSnapshot = { settings, assets };
-    renderHomepage(settings.homepage, settings.french?.homepage);
+const contentSections = ["education", "skills", "experience", "projects", "certifications"];
+const projectCardTemplate = document.getElementById("project-card-template");
+let publishedPortfolio;
 
-    publicEmail.textContent = settings.email || "you@example.com";
+function localText(value) {
+    const preferred = value?.[pageLanguage];
+    if (typeof preferred === "string" && preferred.trim()) return preferred.trim();
+    return typeof value?.en === "string" ? value.en.trim() : "";
+}
+
+function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+}
+
+function appendText(parent, tag, text) {
+    if (text) parent.append(element(tag, text));
+}
+
+function textList(parent, values) {
+    parent.replaceChildren(...(values || []).map(localText).filter(Boolean).map((text) => element("li", text)));
+}
+
+function httpsLink(value) {
+    try {
+        const url = new URL(value);
+        return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
+    } catch {
+        return "";
+    }
+}
+
+function timeElement(value) {
+    if (typeof value !== "string" || !/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(value)) return null;
+    const fullDate = value.length === 4 ? value + "-01-01" : value.length === 7 ? value + "-01" : value;
+    const date = new Date(fullDate + "T00:00:00Z");
+    if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== fullDate) return null;
+    const precision = value.length === 4 ? {} : value.length === 7 ? { month: "long" } : { month: "long", day: "numeric" };
+    const label = new Intl.DateTimeFormat(pageLanguage, { year: "numeric", timeZone: "UTC", ...precision }).format(date);
+    const time = element("time", label);
+    time.dateTime = value;
+    return time;
+}
+
+function renderPeriod(entry, start, end, current = false) {
+    const from = timeElement(start);
+    const to = current ? document.createTextNode(translate("Present")) : timeElement(end);
+    if (!from && !to) return;
+    const line = element("p", "", "experience-period");
+    if (from) line.append(from);
+    if (from && to) line.append(" – ");
+    if (to) line.append(to);
+    entry.append(line);
+}
+
+function renderSection(name, entries, renderEntry) {
+    document.getElementById("portfolio-" + name).replaceChildren(...entries.map(renderEntry));
+}
+
+function renderExpertise(item) {
+    const article = element("article", "", "expertise-card");
+    const icon = Array.from(document.querySelectorAll("[data-expertise-icon]"))
+        .find((template) => template.dataset.expertiseIcon === item.icon);
+    if (icon) article.append(icon.content.cloneNode(true));
+    appendText(article, "h3", localText(item.title));
+    appendText(article, "p", localText(item.description));
+    return article;
+}
+
+function renderEducation(item) {
+    const entry = element("li", "", "timeline-entry");
+    renderPeriod(entry, item.start, item.end);
+    appendText(entry, "h3", localText(item.school));
+    appendText(entry, "p", localText(item.qualification));
+    appendText(entry, "p", localText(item.location));
+    return entry;
+}
+
+function renderExperience(item) {
+    const entry = element("li", "", "timeline-entry");
+    renderPeriod(entry, item.start, item.end, item.current === true);
+    appendText(entry, "h3", localText(item.position));
+    appendText(entry, "p", [item.company, localText(item.location)].filter(Boolean).join(" · "));
+    appendText(entry, "p", [localText(item.employmentType), localText(item.department)].filter(Boolean).join(" · "));
+    appendText(entry, "p", localText(item.description));
+    const responsibilityList = element("ul");
+    textList(responsibilityList, item.responsibilities);
+    if (responsibilityList.childElementCount) {
+        entry.append(element("h4", translate("Responsibilities")), responsibilityList);
+    }
+    for (const group of item.learning || []) {
+        const items = element("ul");
+        textList(items, group.items);
+        if (items.childElementCount) {
+            appendText(entry, "h4", localText(group.title));
+            entry.append(items);
+        }
+    }
+    return entry;
+}
+
+function renderSkills(item) {
+    const card = element("article", "", "skill-card");
+    appendText(card, "h3", localText(item.title));
+    const tags = element("ul", "", "skill-tags");
+    textList(tags, item.technologies);
+    card.append(tags);
+    return card;
+}
+
+function renderProject(item) {
+    const card = projectCardTemplate.content.firstElementChild.cloneNode(true);
+    translateTree(card);
+    textList(card.querySelector(".skill-tags"), item.technologies);
+    textList(card.querySelector("details ul"), item.details);
+    card.querySelector("details").hidden = !card.querySelector("details li");
+    const slides = (item.screenshots || []).filter((shot) => shot.file);
+    const cover = slides.findIndex((shot) => shot.file === item.cover);
+    if (item.cover && cover < 0) slides.unshift({ file: item.cover });
+    renderProjectCard(card, {
+        title: localText(item.title),
+        description: localText(item.description),
+        status: localText(item.status),
+        repository: httpsLink(item.repository),
+        demo: httpsLink(item.demo),
+        cover: Math.max(0, cover),
+        images: slides.map((shot) => ({
+            file: shot.file,
+            title: localText(shot.title),
+            description: localText(shot.description),
+        })),
+    });
+    return card;
+}
+
+function renderCertification(item) {
+    const entry = element("li", "", "timeline-entry");
+    const date = timeElement(item.date);
+    if (date) entry.append(date);
+    const title = localText(item.title);
+    appendText(entry, "h3", title);
+    appendText(entry, "p", localText(item.issuer));
+    const credential = httpsLink(item.credential);
+    if (credential) {
+        const link = element("a", translate("View credential"));
+        link.href = credential;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        entry.append(link);
+    }
+    if (item.image) {
+        const image = element("img", "", "certificate-image");
+        image.src = item.image;
+        image.alt = title;
+        image.loading = "lazy";
+        image.decoding = "async";
+        entry.append(image);
+    }
+    return entry;
+}
+
+function renderPortfolio(portfolio) {
+    const { profile, education, skills, experience, projects, certifications } = portfolio;
+    const name = profile.name || document.getElementById("portfolio-name").textContent;
+    document.getElementById("portfolio-name").textContent = name;
+    document.getElementById("footer-name").textContent = name;
+    document.title = name + " | Portfolio";
+    for (const [key, node] of Object.entries(homepageElements)) {
+        node.textContent = localText(profile.homepage?.[key]);
+    }
+    homepageAvailability.hidden = profile.homepage?.available !== true;
+
+    renderSection("expertise", profile.expertise || [], renderExpertise);
+    renderSection("about", profile.about || [], (paragraph) => element("p", localText(paragraph)));
+    renderSection("education", education, renderEducation);
+    renderSection("skills", skills, renderSkills);
+    renderSection("experience", experience, renderExperience);
+    renderSection("projects", projects, renderProject);
+    renderSection("certifications", certifications, renderCertification);
+    document.getElementById("certifications-empty").hidden = certifications.length > 0;
+    document.getElementById("portfolio-certifications").hidden = certifications.length === 0;
+
+    const contact = profile.contact || {};
+    publicEmail.textContent = contact.email || "you@example.com";
     copyFeedback.textContent = "";
-    document.getElementById("email-placeholder").hidden = Boolean(settings.email);
-
+    document.getElementById("email-placeholder").hidden = Boolean(contact.email);
     for (const service of ["linkedin", "github"]) {
-        const address = settings[service];
+        const address = httpsLink(contact[service]);
         document.getElementById(service + "-placeholder").hidden = Boolean(address);
-
         for (const prefix of ["public-", "hero-"]) {
             const link = document.getElementById(prefix + service);
             link.hidden = !address;
@@ -795,36 +846,98 @@ function renderPortfolioSettings(settings, assets) {
         }
     }
 
-    for (const slot of document.querySelectorAll("[data-photo-slot]")) {
-        const key = slot.dataset.photoSlot;
-        const file = assets[key];
-        const placeholder = slot.querySelector("[data-photo-placeholder]");
-        slot.querySelector(".published-image")?.remove();
-        placeholder.hidden = Boolean(file);
-        slot.toggleAttribute("data-has-image", Boolean(file));
-
-        if (key === "profile") {
-            slot.querySelector("figcaption").textContent =
-                file ? "Mohamed Bouchalgua" : translate("Profile photo placeholder");
-        }
-
-        if (file) {
-            const image = document.createElement("img");
-            image.className = "published-image";
-            image.alt = translate("Portrait of Mohamed Bouchalgua");
-            image.src = file;
-            placeholder.after(image);
-        }
+    const slot = document.querySelector("[data-photo-slot]");
+    slot.querySelector(".published-image")?.remove();
+    const placeholder = slot.querySelector("[data-photo-placeholder]");
+    placeholder.hidden = Boolean(profile.profile);
+    slot.toggleAttribute("data-has-image", Boolean(profile.profile));
+    slot.querySelector("figcaption").textContent = profile.profile ? name : translate("Profile photo placeholder");
+    if (profile.profile) {
+        const image = element("img", "", "published-image");
+        image.alt = translate("Portrait of {name}", { name });
+        image.src = profile.profile;
+        placeholder.after(image);
     }
-
-    for (const [key, card] of projectCards) {
-        const project = projectWithScreenshots(key, settings.projects, assets);
-        renderProjectCard(card, displayProjectLanguage(key, project, settings.french?.projects));
-    }
-
-    cvDownload.hidden = !assets.cv;
-    if (assets.cv) cvDownload.href = assets.cv;
+    cvDownload.hidden = !profile.cv;
+    if (profile.cv) cvDownload.href = profile.cv;
     else cvDownload.removeAttribute("href");
+}
+
+// Pages CMS stores paths under /assets. Resolve them relative to this site.
+const mediaTypes = {
+    jpg: [0xff, 0xd8, 0xff], jpeg: [0xff, 0xd8, 0xff],
+    png: [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
+    webp: [0x52, 0x49, 0x46, 0x46, null, null, null, null, 0x57, 0x45, 0x42, 0x50],
+    pdf: [0x25, 0x50, 0x44, 0x46, 0x2d],
+};
+const checkedMedia = new Map();
+
+async function checkMedia(path, signature, maxBytes) {
+    try {
+        const response = await fetch(path, { redirect: "error" });
+        if (!response.ok || !response.body || Number(response.headers.get("Content-Length")) > maxBytes) {
+            await response.body?.cancel();
+            return "";
+        }
+        const reader = response.body.getReader();
+        const header = new Uint8Array(signature.length);
+        let size = 0;
+        for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            if (size < header.length) header.set(value.subarray(0, header.length - size), size);
+            size += value.length;
+            if (size > maxBytes || (size >= header.length && !signature.every((byte, i) => byte === null || header[i] === byte))) {
+                await reader.cancel();
+                return "";
+            }
+        }
+        return size >= header.length ? path : "";
+    } catch {
+        return "";
+    }
+}
+
+function publicMedia(value, kind = "image") {
+    if (typeof value !== "string") return "";
+    const match = /^\/?(assets\/(?:[a-z0-9_-]+\/)*[a-z0-9_-][a-z0-9._-]*\.(jpe?g|png|webp|pdf))$/i.exec(value);
+    if (!match) return "";
+    const [, path, suffix] = match;
+    const extension = suffix.toLowerCase();
+    const pdf = kind === "pdf";
+    if ((extension === "pdf") !== pdf) return "";
+    if (!checkedMedia.has(path)) {
+        checkedMedia.set(path, checkMedia(path, mediaTypes[extension], (pdf ? 5 : 2) * 1024 * 1024));
+    }
+    return checkedMedia.get(path);
+}
+
+async function loadPortfolioData() {
+    const files = ["portfolio-public.json", ...contentSections.map((name) => "content/" + name + ".json")];
+    const [profile, education, skills, experience, projects, certifications] = await Promise.all(files.map(async (path) => {
+        const response = await fetch(path, { cache: "no-cache" });
+        if (!response.ok) throw new Error("Could not load " + path);
+        return response.json();
+    }));
+    if (!profile || typeof profile !== "object" || Array.isArray(profile) ||
+        ![education, skills, experience, projects, certifications].every(Array.isArray)) {
+        throw new Error("Unexpected portfolio data format.");
+    }
+
+    await Promise.all([
+        Promise.resolve(publicMedia(profile.profile)).then((path) => { profile.profile = path; }),
+        Promise.resolve(publicMedia(profile.cv, "pdf")).then((path) => { profile.cv = path; }),
+        ...projects.map(async (project) => {
+            const cover = publicMedia(project.cover);
+            const screenshots = (project.screenshots || []).map(async (shot) => ({
+                ...shot, file: await publicMedia(shot.image),
+            }));
+            project.cover = await cover;
+            project.screenshots = await Promise.all(screenshots);
+        }),
+        ...certifications.map(async (item) => { item.image = await publicMedia(item.image); }),
+    ]);
+    return { profile, education, skills, experience, projects, certifications };
 }
 
 // The public Settings panel contains display preferences only.
@@ -848,7 +961,7 @@ settingsDialog.addEventListener("close", function () {
 
 const languageSelect = document.getElementById("portfolio-language-select");
 
-function applyPageLanguage(animateTerminal = false) {
+function applyPageLanguage() {
     document.documentElement.lang = pageLanguage;
     languageSelect.value = pageLanguage;
     translateTree(document.body);
@@ -860,9 +973,8 @@ function applyPageLanguage(animateTerminal = false) {
         showContactFeedback(currentContactFeedback, contactFeedback.dataset.state, contactServiceDetails);
     }
 
-    if (publishedSnapshot) renderPortfolioSettings(publishedSnapshot.settings, publishedSnapshot.assets);
-    else renderHomepage();
-    displayTerminal(animateTerminal);
+    if (publishedPortfolio) renderPortfolio(publishedPortfolio);
+    displayTerminal(false);
 }
 
 languageSelect.addEventListener("change", function () {
@@ -877,34 +989,13 @@ languageSelect.addEventListener("change", function () {
     }
 });
 
-function getPublicAsset(value) {
-    if (typeof value !== "string" || !/^assets\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:jpe?g|png|webp|pdf)$/i.test(value)) {
-        return "";
-    }
-    return value;
-}
-
-async function loadPublicPortfolio() {
-    const response = await fetch("portfolio-public.json", { cache: "no-cache" });
-    if (!response.ok) throw new Error("Could not load the public portfolio configuration.");
-    const configuration = await response.json();
-    if (configuration.format !== "public-portfolio-v1") throw new Error("Invalid public portfolio configuration.");
-
-    const assets = {};
-    for (const key of ["profile", "cv"]) {
-        assets[key] = getPublicAsset(configuration.assets?.[key]);
-    }
-    for (const key of projectCards.keys()) {
-        const paths = configuration.assets?.[key];
-        if (Array.isArray(paths)) assets[key] = paths.map(getPublicAsset).filter(Boolean);
-    }
-
-    renderPortfolioSettings(configuration.content, assets);
-}
-
-applyPageLanguage(true);
-loadPublicPortfolio().catch((error) => {
-    renderPortfolioSettings({}, {});
+applyPageLanguage();
+loadPortfolioData().then((portfolio) => {
+    publishedPortfolio = portfolio;
+    renderPortfolio(portfolio);
+    displayTerminal(true);
+}).catch((error) => {
+    document.getElementById("portfolio-load-error").hidden = false;
     console.warn("Public portfolio content could not be loaded:", error);
 });
 settingsToggle.hidden = false;

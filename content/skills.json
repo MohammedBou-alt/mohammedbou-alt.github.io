@@ -1,0 +1,142 @@
+[
+  {
+    "title": {
+      "en": "Networking",
+      "fr": "Réseaux"
+    },
+    "technologies": [
+      {
+        "en": "TCP/IP",
+        "fr": "TCP/IP"
+      },
+      {
+        "en": "VLANs and trunking",
+        "fr": "VLAN et liaisons trunk"
+      },
+      {
+        "en": "Routing and switching",
+        "fr": "Routage et commutation"
+      },
+      {
+        "en": "Subnetting",
+        "fr": "Découpage en sous-réseaux"
+      },
+      {
+        "en": "ACLs",
+        "fr": "ACL"
+      },
+      {
+        "en": "pfSense",
+        "fr": "pfSense"
+      },
+      {
+        "en": "DNS and DHCP",
+        "fr": "DNS et DHCP"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Systems Administration",
+      "fr": "Administration des systèmes"
+    },
+    "technologies": [
+      {
+        "en": "Windows Server 2019",
+        "fr": "Windows Server 2019"
+      },
+      {
+        "en": "Active Directory",
+        "fr": "Active Directory"
+      },
+      {
+        "en": "Group Policy",
+        "fr": "Stratégies de groupe"
+      },
+      {
+        "en": "Linux",
+        "fr": "Linux"
+      },
+      {
+        "en": "Debian and Ubuntu",
+        "fr": "Debian et Ubuntu"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Virtualization and Containers",
+      "fr": "Virtualisation et conteneurs"
+    },
+    "technologies": [
+      {
+        "en": "Proxmox VE",
+        "fr": "Proxmox VE"
+      },
+      {
+        "en": "VMware",
+        "fr": "VMware"
+      },
+      {
+        "en": "Docker",
+        "fr": "Docker"
+      },
+      {
+        "en": "Portainer",
+        "fr": "Portainer"
+      },
+      {
+        "en": "LXC",
+        "fr": "LXC"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Monitoring and Infrastructure",
+      "fr": "Supervision et infrastructure"
+    },
+    "technologies": [
+      {
+        "en": "Pi-hole",
+        "fr": "Pi-hole"
+      },
+      {
+        "en": "Beszel",
+        "fr": "Beszel"
+      },
+      {
+        "en": "Homepage",
+        "fr": "Homepage"
+      },
+      {
+        "en": "Tailscale",
+        "fr": "Tailscale"
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Programming and Automation",
+      "fr": "Programmation et automatisation"
+    },
+    "technologies": [
+      {
+        "en": "Python basics",
+        "fr": "Bases de Python"
+      },
+      {
+        "en": "PowerShell",
+        "fr": "PowerShell"
+      },
+      {
+        "en": "Bash",
+        "fr": "Bash"
+      },
+      {
+        "en": "HTML, CSS, and JavaScript (currently learning)",
+        "fr": "HTML, CSS et JavaScript (en cours d’apprentissage)"
+      }
+    ]
+  }
+]

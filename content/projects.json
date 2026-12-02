@@ -1,0 +1,196 @@
+[
+  {
+    "title": {
+      "en": "Proxmox IT Infrastructure",
+      "fr": "Infrastructure informatique sous Proxmox"
+    },
+    "description": {
+      "en": "A virtualized infrastructure lab with segmented networks, directory services, and self-hosted tools.",
+      "fr": "Un environnement de test virtualisé avec des réseaux segmentés, des services d’annuaire et des outils auto-hébergés."
+    },
+    "status": {
+      "en": "VoIP extension in progress",
+      "fr": "Extension VoIP en cours"
+    },
+    "technologies": [
+      {
+        "en": "Proxmox VE",
+        "fr": "Proxmox VE"
+      },
+      {
+        "en": "pfSense",
+        "fr": "pfSense"
+      },
+      {
+        "en": "Windows Server 2019",
+        "fr": "Windows Server 2019"
+      },
+      {
+        "en": "Docker",
+        "fr": "Docker"
+      },
+      {
+        "en": "Tailscale",
+        "fr": "Tailscale"
+      }
+    ],
+    "details": [
+      {
+        "en": "Proxmox VE virtualization, pfSense firewall, and VLAN segmentation.",
+        "fr": "Virtualisation avec Proxmox VE, pare-feu pfSense et segmentation par VLAN."
+      },
+      {
+        "en": "Windows Server 2019, Active Directory integration, DNS, and DHCP.",
+        "fr": "Windows Server 2019, intégration d’Active Directory, DNS et DHCP."
+      },
+      {
+        "en": "Linux administration and Docker services managed with Portainer.",
+        "fr": "Administration de Linux et gestion des services Docker avec Portainer."
+      },
+      {
+        "en": "Pi-hole, Homepage, and Beszel for DNS filtering, service navigation, and monitoring.",
+        "fr": "Pi-hole, Homepage et Beszel pour le filtrage DNS, l’accès aux services et la supervision."
+      },
+      {
+        "en": "Remote access through Tailscale.",
+        "fr": "Accès à distance via Tailscale."
+      },
+      {
+        "en": "FreePBX and VoIP infrastructure as an ongoing extension.",
+        "fr": "Extension en cours avec FreePBX et une infrastructure VoIP."
+      }
+    ],
+    "repository": "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab",
+    "demo": "",
+    "cover": "/assets/projects/proxmox/screenshot-01.webp",
+    "screenshots": [
+      {
+        "image": "/assets/projects/proxmox/screenshot-01.webp",
+        "title": {
+          "en": "proxmox",
+          "fr": "proxmox"
+        },
+        "description": {
+          "en": "",
+          "fr": ""
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Enterprise Network Simulation",
+      "fr": "Simulation d’un réseau d’entreprise"
+    },
+    "description": {
+      "en": "A Cisco Packet Tracer simulation of a segmented enterprise network with shared services.",
+      "fr": "Simulation d’un réseau d’entreprise segmenté avec des services partagés, réalisée dans Cisco Packet Tracer."
+    },
+    "status": {
+      "en": "Status pending",
+      "fr": "Statut à préciser"
+    },
+    "technologies": [
+      {
+        "en": "Cisco Packet Tracer",
+        "fr": "Cisco Packet Tracer"
+      },
+      {
+        "en": "VLANs",
+        "fr": "VLAN"
+      },
+      {
+        "en": "ACLs",
+        "fr": "ACL"
+      }
+    ],
+    "details": [
+      {
+        "en": "VLAN configuration, trunking, and inter-VLAN routing.",
+        "fr": "Configuration des VLAN, des liaisons trunk et du routage inter-VLAN."
+      },
+      {
+        "en": "Access control lists for filtering traffic between networks.",
+        "fr": "Listes de contrôle d’accès pour filtrer le trafic entre les réseaux."
+      },
+      {
+        "en": "DHCP, DNS, and web server configuration.",
+        "fr": "Configuration des services DHCP, DNS et du serveur web."
+      }
+    ],
+    "repository": "",
+    "demo": "",
+    "cover": "/assets/projects/network/screenshot-01.webp",
+    "screenshots": [
+      {
+        "image": "/assets/projects/network/screenshot-01.webp",
+        "title": {
+          "en": "cisco packet tracer",
+          "fr": "cisco packet tracer"
+        },
+        "description": {
+          "en": "",
+          "fr": ""
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Personal Portfolio Website",
+      "fr": "Site portfolio personnel"
+    },
+    "description": {
+      "en": "A responsive website showcasing my technical skills, experience, and infrastructure projects.",
+      "fr": "Un site adapté à différentes tailles d’écran pour présenter mes compétences, mon parcours et mes projets d’infrastructure."
+    },
+    "status": {
+      "en": "In development",
+      "fr": "En cours de développement"
+    },
+    "technologies": [
+      {
+        "en": "HTML5",
+        "fr": "HTML5"
+      },
+      {
+        "en": "CSS3",
+        "fr": "CSS3"
+      },
+      {
+        "en": "JavaScript",
+        "fr": "JavaScript"
+      }
+    ],
+    "details": [
+      {
+        "en": "Responsive layouts using CSS Grid and Flexbox.",
+        "fr": "Mise en page adaptative avec CSS Grid et Flexbox."
+      },
+      {
+        "en": "Vanilla JavaScript for the typing animation and copyright year.",
+        "fr": "JavaScript sans bibliothèque pour l’animation de saisie et la mise à jour de l’année de copyright."
+      },
+      {
+        "en": "AI-assisted development using Codex.",
+        "fr": "Développement assisté par l’IA avec Codex."
+      }
+    ],
+    "repository": "",
+    "demo": "",
+    "cover": "/assets/projects/portfolio/screenshot-01.png",
+    "screenshots": [
+      {
+        "image": "/assets/projects/portfolio/screenshot-01.png",
+        "title": {
+          "en": "Portfolio",
+          "fr": "Portfolio"
+        },
+        "description": {
+          "en": "",
+          "fr": ""
+        }
+      }
+    ]
+  }
+]
