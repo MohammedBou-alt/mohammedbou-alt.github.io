@@ -1,5 +1,6 @@
 // English source strings and their French translations.
 const frenchDictionary = {
+    "Skip to main content": "Aller au contenu principal",
     "Pin sidebar": "Épingler la barre latérale",
     "Main navigation": "Navigation principale",
     "Home": "Accueil",
@@ -20,7 +21,7 @@ const frenchDictionary = {
     "View Projects": "Voir les projets",
     "Download CV": "Télécharger le CV",
     "Contact Me": "Me contacter",
-    "GitHub profile (opens in a new tab)": "Profil GitHub (s’ouvre dans un nouvel onglet)",
+    "GitHub link (opens in a new tab)": "Lien GitHub (s’ouvre dans un nouvel onglet)",
     "LinkedIn profile (opens in a new tab)": "Profil LinkedIn (s’ouvre dans un nouvel onglet)",
     "Virtualization / Networking / Systems / Containers": "Virtualisation / Réseaux / Systèmes / Conteneurs",
     "Profile photo placeholder": "Photo de profil non renseignée",
@@ -34,7 +35,7 @@ const frenchDictionary = {
     "(placeholder)": "(exemple)",
     "LinkedIn profile": "Profil LinkedIn",
     "Profile link pending": "Lien du profil non renseigné",
-    "GitHub profile": "Profil GitHub",
+    "GitHub link": "Lien GitHub",
     "Copy email": "Copier l’adresse e-mail",
     "Send a message about a project, an opportunity, or a question. I’ll reply to the email you provide.": "Contactez-moi pour discuter d’un projet, d’une opportunité ou poser une question. Je vous répondrai à l’adresse indiquée.",
     "Full name": "Nom complet",
@@ -136,43 +137,8 @@ const typedRole = document.getElementById("typed-role");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const terminalText = typedRole.textContent.trim();
-let stopTerminalTyping = null;
-
-function displayTerminal(animate) {
-    stopTerminalTyping?.();
-    const terminal = typedRole.closest(".hero-terminal");
-    const text = localText(publishedPortfolio?.profile.homepage?.terminal) || translate(terminalText);
-    const line = Array.from(text);
-    if (!animate || prefersReducedMotion.matches) {
-        typedRole.textContent = line.join("");
-        return;
-    }
-    let visible = 0;
-    let timer;
-
-    function finishTyping() {
-        clearTimeout(timer);
-        typedRole.textContent = line.join("");
-        terminal.classList.remove("is-typing");
-        prefersReducedMotion.removeEventListener("change", finishTyping);
-        stopTerminalTyping = null;
-    }
-
-    function typeNextCharacter() {
-        visible += 1;
-        typedRole.textContent = line.slice(0, visible).join("");
-        if (visible >= line.length) {
-            finishTyping();
-            return;
-        }
-        timer = setTimeout(typeNextCharacter, line[visible - 1] === "/" ? 125 : 28);
-    }
-
-    stopTerminalTyping = finishTyping;
-    typedRole.textContent = "";
-    terminal.classList.add("is-typing");
-    prefersReducedMotion.addEventListener("change", finishTyping);
-    timer = setTimeout(typeNextCharacter, 180);
+function displayTerminal() {
+    typedRole.textContent = localText(publishedPortfolio?.profile.homepage?.terminal) || translate(terminalText);
 }
 
 // Send contact messages through Formspree without leaving the page.
@@ -192,6 +158,8 @@ contactForm.addEventListener("invalid", function (event) {
     if (contactForm.querySelector(":invalid") !== event.target) return;
     const message = event.target.validity.typeMismatch
         ? "Enter a valid email address." : "Please complete all four fields before sending.";
+    event.target.setAttribute("aria-invalid", "true");
+    event.target.setAttribute("aria-describedby", "contact-feedback");
     showContactFeedback(message, "error");
     event.target.focus();
 }, true);
@@ -212,6 +180,8 @@ contactForm.addEventListener("submit", async function (event) {
         const value = field.value.trim();
         if (!value) {
             showContactFeedback("Please complete all four fields before sending.", "error");
+            field.setAttribute("aria-invalid", "true");
+            field.setAttribute("aria-describedby", "contact-feedback");
             field.focus();
             return;
         }
@@ -271,7 +241,12 @@ contactForm.addEventListener("submit", async function (event) {
 });
 
 contactForm.addEventListener("input", function () {
-    if (!contactSending) showContactFeedback("", "");
+    if (contactSending) return;
+    for (const field of contactFields) {
+        field.removeAttribute("aria-invalid");
+        field.removeAttribute("aria-describedby");
+    }
+    showContactFeedback("", "");
 });
 contactSubmit.disabled = false;
 
@@ -440,7 +415,11 @@ sidebarLinks.forEach(function (link, index) {
     });
 });
 
+let activeSidebarIndex = -1;
+let sidebarFrame = 0;
+
 function updateSidebarActiveLink() {
+    sidebarFrame = 0;
     const readingLine = Math.min(window.innerHeight * 0.25, 160);
     let activeIndex = 0;
 
@@ -455,6 +434,8 @@ function updateSidebarActiveLink() {
 
     if (atBottom) activeIndex = sidebarLinks.length - 1;
 
+    if (activeIndex === activeSidebarIndex) return;
+    activeSidebarIndex = activeIndex;
     sidebarLinks.forEach(function (link, index) {
         if (index === activeIndex) {
             link.setAttribute("aria-current", "location");
@@ -471,10 +452,14 @@ sidebarMobile.addEventListener("change", function () {
     renderSidebar();
 });
 
-window.addEventListener("scroll", updateSidebarActiveLink, { passive: true });
-window.addEventListener("resize", updateSidebarActiveLink);
+function scheduleSidebarUpdate() {
+    if (!sidebarFrame) sidebarFrame = requestAnimationFrame(updateSidebarActiveLink);
+}
+
+window.addEventListener("scroll", scheduleSidebarUpdate, { passive: true });
+window.addEventListener("resize", scheduleSidebarUpdate);
 document.body.addEventListener("transitionend", function (event) {
-    if (event.target === document.body) updateSidebarActiveLink();
+    if (event.target === document.body) scheduleSidebarUpdate();
 });
 
 sidebarPin.hidden = false;
@@ -508,7 +493,7 @@ themeToggle.addEventListener("click", function () {
 themeToggle.hidden = false;
 
 // Section reveal animations
-if ("IntersectionObserver" in window) {
+if (!prefersReducedMotion.matches && "IntersectionObserver" in window) {
     const sections = document.querySelectorAll("main > section");
     const sectionObserver = new IntersectionObserver(function (entries) {
         for (const entry of entries) {
@@ -557,9 +542,8 @@ function renderProjectCard(card, project) {
     status.hidden = !project.status;
     for (const field of ["repository", "demo"]) {
         const link = card.querySelector("[data-project-" + field + "]");
-        link.hidden = !project[field];
         if (project[field]) link.href = project[field];
-        else link.removeAttribute("href");
+        else link.remove();
     }
 
     const mount = card.querySelector("[data-project-gallery]");
@@ -587,19 +571,21 @@ function renderProjectCard(card, project) {
     previous.disabled = next.disabled = !hasMultiple;
     thumbnailList.hidden = !hasMultiple;
 
-    const thumbnails = slides.map((slide, index) => {
+    const thumbnails = hasMultiple ? slides.map((slide, index) => {
         const button = document.createElement("button");
         const image = document.createElement("img");
         button.className = "gallery-thumbnail";
         button.type = "button";
         button.setAttribute("aria-label", (index + 1) + ". " + slide.title);
         image.alt = "";
+        image.loading = "lazy";
+        image.decoding = "async";
         image.src = slide.url;
         button.append(image);
         button.addEventListener("click", () => select(index));
         thumbnailList.append(button);
         return button;
-    });
+    }) : [];
 
     function select(index) {
         selected = (index + slides.length) % slides.length;
@@ -649,6 +635,7 @@ const cvDownload = document.getElementById("download-cv");
 
 const contentSections = ["education", "skills", "experience", "projects", "certifications"];
 const projectCardTemplate = document.getElementById("project-card-template");
+const expertiseIcons = new Map(Array.from(document.querySelectorAll("[data-expertise-icon]"), template => [template.dataset.expertiseIcon, template]));
 let publishedPortfolio;
 
 function localText(value) {
@@ -669,10 +656,15 @@ function appendText(parent, tag, text) {
 }
 
 function textList(parent, values) {
-    parent.replaceChildren(...(values || []).map(localText).filter(Boolean).map((text) => element("li", text)));
+    parent.replaceChildren(...records(values).map(localText).filter(Boolean).map((text) => element("li", text)));
+}
+
+function records(value) {
+    return Array.isArray(value) ? value.filter(item => item && typeof item === "object" && !Array.isArray(item)) : [];
 }
 
 function httpsLink(value) {
+    if (typeof value !== "string" || !/^https:\/\//i.test(value.trim()) || /[\u0000-\u0020\u007f\\]/.test(value.trim())) return "";
     try {
         const url = new URL(value);
         return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
@@ -710,8 +702,7 @@ function renderSection(name, entries, renderEntry) {
 
 function renderExpertise(item) {
     const article = element("article", "", "expertise-card");
-    const icon = Array.from(document.querySelectorAll("[data-expertise-icon]"))
-        .find((template) => template.dataset.expertiseIcon === item.icon);
+    const icon = expertiseIcons.get(item.icon);
     if (icon) article.append(icon.content.cloneNode(true));
     appendText(article, "h3", localText(item.title));
     appendText(article, "p", localText(item.description));
@@ -739,7 +730,7 @@ function renderExperience(item) {
     if (responsibilityList.childElementCount) {
         entry.append(element("h4", translate("Responsibilities")), responsibilityList);
     }
-    for (const group of item.learning || []) {
+    for (const group of records(item.learning)) {
         const items = element("ul");
         textList(items, group.items);
         if (items.childElementCount) {
@@ -815,14 +806,16 @@ function renderPortfolio(portfolio) {
     const name = profile.name || document.getElementById("portfolio-name").textContent;
     document.getElementById("portfolio-name").textContent = name;
     document.getElementById("footer-name").textContent = name;
-    document.title = name + " | Portfolio";
+    const role = localText(profile.homepage?.title).split(" | ")[0];
+    document.title = [name, [role, translate("Portfolio")].filter(Boolean).join(" ")].join(" | ");
+    document.querySelector('meta[name="description"]').content = localText(profile.homepage?.intro);
     for (const [key, node] of Object.entries(homepageElements)) {
         node.textContent = localText(profile.homepage?.[key]);
     }
     homepageAvailability.hidden = profile.homepage?.available !== true;
 
-    renderSection("expertise", profile.expertise || [], renderExpertise);
-    renderSection("about", profile.about || [], (paragraph) => element("p", localText(paragraph)));
+    renderSection("expertise", records(profile.expertise), renderExpertise);
+    renderSection("about", records(profile.about), (paragraph) => element("p", localText(paragraph)));
     renderSection("education", education, renderEducation);
     renderSection("skills", skills, renderSkills);
     renderSection("experience", experience, renderExperience);
@@ -847,16 +840,28 @@ function renderPortfolio(portfolio) {
     }
 
     const slot = document.querySelector("[data-photo-slot]");
-    slot.querySelector(".published-image")?.remove();
+    const existingImage = slot.querySelector(".published-image");
     const placeholder = slot.querySelector("[data-photo-placeholder]");
+    const caption = slot.querySelector("figcaption");
     placeholder.hidden = Boolean(profile.profile);
     slot.toggleAttribute("data-has-image", Boolean(profile.profile));
-    slot.querySelector("figcaption").textContent = profile.profile ? name : translate("Profile photo placeholder");
+    caption.textContent = profile.profile ? name : translate("Profile photo placeholder");
     if (profile.profile) {
-        const image = element("img", "", "published-image");
+        const image = existingImage || element("img", "", "published-image");
         image.alt = translate("Portrait of {name}", { name });
-        image.src = profile.profile;
-        placeholder.after(image);
+        image.width = image.height = 320;
+        image.fetchPriority = "high";
+        image.decoding = "async";
+        image.onerror = () => {
+            image.remove();
+            placeholder.hidden = false;
+            slot.removeAttribute("data-has-image");
+            caption.textContent = translate("Profile photo placeholder");
+        };
+        if (image.getAttribute("src") !== profile.profile) image.src = profile.profile;
+        if (!existingImage) placeholder.after(image);
+    } else {
+        existingImage?.remove();
     }
     cvDownload.hidden = !profile.cv;
     if (profile.cv) cvDownload.href = profile.cv;
@@ -864,58 +869,21 @@ function renderPortfolio(portfolio) {
 }
 
 // Pages CMS stores paths under /assets. Resolve them relative to this site.
-const mediaTypes = {
-    jpg: [0xff, 0xd8, 0xff], jpeg: [0xff, 0xd8, 0xff],
-    png: [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
-    webp: [0x52, 0x49, 0x46, 0x46, null, null, null, null, 0x57, 0x45, 0x42, 0x50],
-    pdf: [0x25, 0x50, 0x44, 0x46, 0x2d],
-};
-const checkedMedia = new Map();
-
-async function checkMedia(path, signature, maxBytes) {
-    try {
-        const response = await fetch(path, { redirect: "error" });
-        if (!response.ok || !response.body || Number(response.headers.get("Content-Length")) > maxBytes) {
-            await response.body?.cancel();
-            return "";
-        }
-        const reader = response.body.getReader();
-        const header = new Uint8Array(signature.length);
-        let size = 0;
-        for (;;) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            if (size < header.length) header.set(value.subarray(0, header.length - size), size);
-            size += value.length;
-            if (size > maxBytes || (size >= header.length && !signature.every((byte, i) => byte === null || header[i] === byte))) {
-                await reader.cancel();
-                return "";
-            }
-        }
-        return size >= header.length ? path : "";
-    } catch {
-        return "";
-    }
-}
+const publicAsset = /^\/?(assets\/(?:[a-z0-9][a-z0-9_-]*\/)*[a-z0-9][a-z0-9._-]*\.(jpe?g|png|webp|pdf))$/i;
+const privateAsset = /(?:^|[/._-])(?:backups?|private|drafts?|secrets?|credentials?|tokens?|local)(?:[/._-]|$)/i;
 
 function publicMedia(value, kind = "image") {
-    if (typeof value !== "string") return "";
-    const match = /^\/?(assets\/(?:[a-z0-9_-]+\/)*[a-z0-9_-][a-z0-9._-]*\.(jpe?g|png|webp|pdf))$/i.exec(value);
+    const match = typeof value === "string" && publicAsset.exec(value);
     if (!match) return "";
     const [, path, suffix] = match;
-    const extension = suffix.toLowerCase();
-    const pdf = kind === "pdf";
-    if ((extension === "pdf") !== pdf) return "";
-    if (!checkedMedia.has(path)) {
-        checkedMedia.set(path, checkMedia(path, mediaTypes[extension], (pdf ? 5 : 2) * 1024 * 1024));
-    }
-    return checkedMedia.get(path);
+    if (privateAsset.test(path) || (suffix.toLowerCase() === "pdf") !== (kind === "pdf")) return "";
+    return path;
 }
 
 async function loadPortfolioData() {
     const files = ["portfolio-public.json", ...contentSections.map((name) => "content/" + name + ".json")];
     const [profile, education, skills, experience, projects, certifications] = await Promise.all(files.map(async (path) => {
-        const response = await fetch(path, { cache: "no-cache" });
+        const response = await fetch(path, { cache: "no-cache", redirect: "error" });
         if (!response.ok) throw new Error("Could not load " + path);
         return response.json();
     }));
@@ -924,20 +892,16 @@ async function loadPortfolioData() {
         throw new Error("Unexpected portfolio data format.");
     }
 
-    await Promise.all([
-        Promise.resolve(publicMedia(profile.profile)).then((path) => { profile.profile = path; }),
-        Promise.resolve(publicMedia(profile.cv, "pdf")).then((path) => { profile.cv = path; }),
-        ...projects.map(async (project) => {
-            const cover = publicMedia(project.cover);
-            const screenshots = (project.screenshots || []).map(async (shot) => ({
-                ...shot, file: await publicMedia(shot.image),
-            }));
-            project.cover = await cover;
-            project.screenshots = await Promise.all(screenshots);
-        }),
-        ...certifications.map(async (item) => { item.image = await publicMedia(item.image); }),
-    ]);
-    return { profile, education, skills, experience, projects, certifications };
+    profile.profile = publicMedia(profile.profile);
+    profile.cv = publicMedia(profile.cv, "pdf");
+    const publicProjects = records(projects).map(project => ({
+        ...project,
+        cover: publicMedia(project.cover),
+        screenshots: records(project.screenshots).map(shot => ({ ...shot, file: publicMedia(shot.image) })),
+    }));
+    const publicCertifications = records(certifications).map(item => ({ ...item, image: publicMedia(item.image) }));
+    return { profile, education: records(education), skills: records(skills), experience: records(experience),
+        projects: publicProjects, certifications: publicCertifications };
 }
 
 // The public Settings panel contains display preferences only.
@@ -974,7 +938,7 @@ function applyPageLanguage() {
     }
 
     if (publishedPortfolio) renderPortfolio(publishedPortfolio);
-    displayTerminal(false);
+    displayTerminal();
 }
 
 languageSelect.addEventListener("change", function () {
@@ -993,7 +957,7 @@ applyPageLanguage();
 loadPortfolioData().then((portfolio) => {
     publishedPortfolio = portfolio;
     renderPortfolio(portfolio);
-    displayTerminal(true);
+    displayTerminal();
 }).catch((error) => {
     document.getElementById("portfolio-load-error").hidden = false;
     console.warn("Public portfolio content could not be loaded:", error);

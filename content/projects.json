@@ -178,10 +178,10 @@
     ],
     "repository": "",
     "demo": "",
-    "cover": "/assets/projects/portfolio/screenshot-01.png",
+    "cover": "/assets/projects/portfolio/screenshot-01.webp",
     "screenshots": [
       {
-        "image": "/assets/projects/portfolio/screenshot-01.png",
+        "image": "/assets/projects/portfolio/screenshot-01.webp",
         "title": {
           "en": "Portfolio",
           "fr": "Portfolio"

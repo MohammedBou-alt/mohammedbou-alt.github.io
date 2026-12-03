@@ -67,7 +67,7 @@ a {
   color: var(--accent);
 }
 
-a:focus-visible {
+:is(a, button, input, textarea, select, summary):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
@@ -321,21 +321,7 @@ a:focus-visible {
   color: var(--accent);
 }
 
-.hero-terminal.is-typing #typed-role::after {
-  content: "";
-  display: inline-block;
-  width: 0.45em;
-  height: 0.85em;
-  margin-inline-start: 0.2em;
-  vertical-align: -0.06em;
-  background: var(--accent);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .hero-terminal.is-typing #typed-role::after {
-    animation: terminal-caret 750ms step-end infinite;
-  }
-
   .hero .hero-button,
   .hero-social,
   .expertise-card {
@@ -349,9 +335,6 @@ a:focus-visible {
   }
 }
 
-@keyframes terminal-caret {
-  50% { opacity: 0; }
-}
 
 
 /* ========================================
@@ -998,6 +981,7 @@ a:focus-visible {
 
 .hero-profile .published-image {
   aspect-ratio: 1;
+  height: auto;
 }
 
 /* Project galleries */
@@ -1240,4 +1224,30 @@ a:focus-visible {
   height: auto;
   margin-top: 0.75rem;
   border-radius: 0.5rem;
+}
+
+/* Bypass the fixed navigation without changing the resting layout. */
+.skip-link {
+  position: fixed;
+  inset: 0.75rem auto auto 0.75rem;
+  z-index: 30;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.35rem;
+  background: var(--panel-bg);
+  color: var(--accent);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: none; }
+
+#main-content { scroll-margin-block-start: 4rem; }
+
+.contact-form [aria-invalid="true"] { border-color: var(--accent); }
+
+.static-gallery {
+  margin: 0;
+}
+
+.static-gallery .gallery-stage {
+  cursor: auto;
 }
