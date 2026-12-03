@@ -81,26 +81,5 @@
         ]
       }
     ]
-  },
-  {
-    "company": "CMS Test",
-    "position": {
-      "en": "Test Experience",
-      "fr": "Expérience de test"
-    },
-    "employmentType": {
-      "en": "Internship",
-      "fr": "Stage"
-    },
-    "location": {
-      "en": "Morocco",
-      "fr": "Maroc"
-    },
-    "start": "2026-12",
-    "current": true,
-    "description": {
-      "en": "Testing portfolio content management.",
-      "fr": "Test de la gestion du contenu du portfolio."
-    }
   }
 ]
