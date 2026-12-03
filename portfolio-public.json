@@ -1,7 +1,6 @@
 {
   "name": "Mohamed Bouchalgua",
   "homepage": {
-    "available": false,
     "title": {
       "en": "IT Infrastructure | Systems & Network Technician",
       "fr": "Technicien systèmes et réseaux · Infrastructure informatique"
@@ -21,7 +20,8 @@
     "terminal": {
       "en": "Virtualization / Networking / Systems / Containers",
       "fr": "Virtualisation / Réseaux / Systèmes / Conteneurs"
-    }
+    },
+    "available": false
   },
   "expertise": [
     {
@@ -84,6 +84,6 @@
     "github": "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab",
     "linkedin": "https://www.linkedin.com/in/mohamed-bouchalgua-aa5b9a386"
   },
-  "profile": "/assets/profile.webp",
+  "profile": "/assets/1788697899056.jpg",
   "cv": "/assets/cv.pdf"
 }
