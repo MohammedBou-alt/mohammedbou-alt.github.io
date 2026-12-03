@@ -34,3 +34,5 @@ Thumbs.db
 
 # Generated site
 /dist/
+
+/node_modules/

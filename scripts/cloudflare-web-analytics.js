@@ -1,7 +1,8 @@
 (() => {
     const publicOrigin = "https://mohammedbou-alt.github.io";
     const home = location.pathname === "/" || location.pathname === "/index.html";
-    if (location.origin !== publicOrigin || !home || window.top !== window.self) return;
+    const blog = /^\/blog(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?\/$/.test(location.pathname);
+    if (location.origin !== publicOrigin || !(home || blog) || window.top !== window.self) return;
 
     const beaconUrl = "https://static.cloudflareinsights.com/beacon.min.js";
     if (document.querySelector('script[data-cf-beacon], script[src="' + beaconUrl + '"]')) return;

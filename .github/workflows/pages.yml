@@ -24,6 +24,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
+      - run: npm ci --ignore-scripts
       - run: node scripts/build-site.mjs
       - name: Add Cloudflare Web Analytics to the public build
         run: node scripts/add-web-analytics.mjs
