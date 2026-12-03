@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile, copyFile, lstat, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { prepareBlog } from './build-blog.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.resolve(process.argv[2] ?? root);
@@ -126,6 +127,11 @@ function verifyMedia(file, buffer) {
 
 const portrait = media(profile.profile);
 const cv = media(profile.cv, true);
+const blog = await prepareBlog(source, profile, media);
+const portfolioAssets = new Set([portrait, cv, ...projects.flatMap(project =>
+    [media(project.cover), ...(Array.isArray(project.screenshots) ? project.screenshots.map(shot => media(shot?.image)) : [])]),
+    ...certs.map(item => media(item.image))]);
+const publishedAssets = assets.filter(file => !file.startsWith('assets/blog/') || blog.usedMedia.has(file) || portfolioAssets.has(file));
 const name = text(profile.name);
 const headline = english(profile.homepage.title);
 const title = name + ' | ' + headline.split(' | ')[0] + ' Portfolio';
@@ -213,7 +219,7 @@ if (portrait) {
 }
 
 await mkdir(output, { recursive: true });
-for (const file of [...files, ...assets, 'style.css', 'script.js', 'admin/index.html', 'robots.txt', 'sitemap.xml']) {
+for (const file of [...files, ...publishedAssets, 'style.css', 'script.js', 'admin/index.html', 'robots.txt']) {
     const input = path.join(source, file);
     if (!(await lstat(input)).isFile()) throw new Error('Not a regular file: ' + file);
     const target = path.join(output, file);
@@ -227,4 +233,5 @@ for (const file of [...files, ...assets, 'style.css', 'script.js', 'admin/index.
     }
 }
 await writeFile(path.join(output, 'index.html'), html);
+await blog.write(output);
 console.log('Built public portfolio in ' + output);

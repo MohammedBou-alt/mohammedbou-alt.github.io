@@ -9,6 +9,7 @@ const frenchDictionary = {
     "Technical Skills": "Compétences techniques",
     "Experience": "Expérience",
     "Projects": "Projets",
+    "Technical Blog": "Blog technique",
     "Switch to light mode": "Passer au thème clair",
     "Switch to dark mode": "Passer au thème sombre",
     "Settings": "Paramètres",
@@ -300,7 +301,7 @@ const sidebarTooltip = document.getElementById("sidebar-tooltip");
 const sidebarRoot = document.documentElement;
 const sidebarMobile = window.matchMedia("(max-width: 48rem)");
 
-const sidebarLinks = Array.from(sidebar.querySelectorAll("nav a"));
+const sidebarLinks = Array.from(sidebar.querySelectorAll('nav a[href^="#"]'));
 const sidebarSections = sidebarLinks.map(function (link) {
     return document.getElementById(link.hash.slice(1));
 });

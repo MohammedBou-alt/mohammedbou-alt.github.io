@@ -76,6 +76,12 @@ media:
   - webp
   - pdf
   rename: safe
+- name: blog_media
+  label: Blog images
+  input: assets/blog
+  output: /assets/blog
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
 content:
 - name: profile
   label: Homepage, About and contact
@@ -418,3 +424,121 @@ content:
       - jpeg
       - png
       - webp
+
+- name: technical_blog
+  label: Technical Blog
+  type: collection
+  path: content/blog
+  format: json
+  filename: "{fields.slug}.json"
+  view:
+    primary: slug
+    fields: [slug, category, published, status]
+  fields:
+  - name: title
+    label: Title
+    component: required_line
+  - name: slug
+    label: Permanent URL slug
+    type: string
+    required: true
+    description: Use lowercase letters, numbers and hyphens. Keep this value after publication so the article URL stays permanent.
+    pattern:
+      regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+      message: Use lowercase letters, numbers and single hyphens between words.
+    options:
+      maxlength: 96
+  - name: summary
+    label: Summary
+    type: object
+    required: true
+    fields:
+    - name: en
+      label: English
+      type: text
+      required: true
+      options:
+        maxlength: 500
+    - name: fr
+      label: Français
+      type: text
+      required: true
+      options:
+        maxlength: 500
+  - name: body
+    label: Markdown article body
+    type: object
+    required: true
+    fields:
+    - name: en
+      label: English
+      type: rich-text
+      required: true
+      options:
+        format: markdown
+        media: blog_media
+    - name: fr
+      label: Français
+      type: rich-text
+      required: true
+      options:
+        format: markdown
+        media: blog_media
+  - name: category
+    label: Category
+    type: select
+    required: true
+    options:
+      values:
+      - value: networking
+        label: Networking / Réseaux
+      - value: systems
+        label: Systems administration / Administration système
+      - value: virtualization
+        label: Virtualization and containers / Virtualisation et conteneurs
+      - value: security
+        label: Security / Sécurité
+      - value: troubleshooting
+        label: Troubleshooting / Dépannage
+      - value: automation
+        label: Automation / Automatisation
+  - name: tags
+    label: Tags
+    type: string
+    list: true
+    description: Use up to 12 short technical tags.
+    options:
+      maxlength: 50
+  - name: cover
+    label: Cover image
+    type: image
+    description: Use a public JPEG, PNG or WebP image up to 2 MiB.
+    options:
+      media: blog_media
+  - name: coverAlt
+    label: Cover alternative text in both languages
+    component: optional_line
+  - name: published
+    label: Publication date
+    type: date
+    required: true
+    options:
+      format: yyyy-MM-dd
+  - name: updated
+    label: Last updated
+    type: date
+    default: ""
+    options:
+      format: yyyy-MM-dd
+  - name: status
+    label: Publication status
+    type: select
+    required: true
+    default: draft
+    description: Unpublished entries committed to this public repository are publicly readable on GitHub. Keep confidential drafts and screenshots outside this repository.
+    options:
+      values:
+      - value: draft
+        label: Draft
+      - value: published
+        label: Published
