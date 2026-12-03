@@ -1251,3 +1251,14 @@ a {
 .static-gallery .gallery-stage {
   cursor: auto;
 }
+
+/* Keep the navigation available when scripting is disabled. */
+@media (max-width: 48rem) and (scripting: none) {
+  .sidebar-menu:not([hidden]) {
+    display: none;
+  }
+
+  .sidebar-menu:not([hidden])[aria-expanded="false"] + .portfolio-sidebar {
+    display: flex;
+  }
+}

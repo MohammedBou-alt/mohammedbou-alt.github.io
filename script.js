@@ -463,7 +463,7 @@ document.body.addEventListener("transitionend", function (event) {
 });
 
 sidebarPin.hidden = false;
-menuToggle.hidden = false;
+menuToggle.disabled = false;
 renderSidebar();
 updateSidebarActiveLink();
 
