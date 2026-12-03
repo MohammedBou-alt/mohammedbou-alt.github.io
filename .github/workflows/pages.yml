@@ -25,6 +25,8 @@ jobs:
         with:
           node-version: '24'
       - run: node scripts/build-site.mjs
+      - name: Preserve Google Search Console verification
+        run: cp -- googlec68e0ef706be46c5.html dist/googlec68e0ef706be46c5.html
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main'
         with:
