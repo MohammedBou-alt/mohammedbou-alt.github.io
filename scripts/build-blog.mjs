@@ -73,10 +73,16 @@ function safeLink(value) {
     }
     try {
         const url = new URL(value);
-        return /^https:\/\//i.test(value) && !url.username && !url.password;
+        return /^https?:\/\//i.test(value) && !url.username && !url.password;
     } catch {
         return false;
     }
+}
+
+export function opensInNewTab(href) {
+    if (!/^https?:\/\//i.test(href)) return false;
+    const url = new URL(href);
+    return url.hostname !== new URL(canonical).hostname || Boolean(url.port);
 }
 
 function anchor(text) {
@@ -91,6 +97,14 @@ function textContent(tokens) {
 
 const parser = new MarkdownIt({ html: false, linkify: false, typographer: false });
 parser.validateLink = safeLink;
+parser.renderer.rules.link_open = (tokens, index, options, _env, renderer) => {
+    const token = tokens[index];
+    if (opensInNewTab(token.attrGet("href"))) {
+        token.attrSet("target", "_blank");
+        token.attrSet("rel", "noopener noreferrer");
+    }
+    return renderer.renderToken(tokens, index, options);
+};
 parser.renderer.rules.image = (tokens, index, _settings, env) => {
     const token = tokens[index];
     const src = imagePath(token.attrGet('src'), env.media, env.publicMedia);

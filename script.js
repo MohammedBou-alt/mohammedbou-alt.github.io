@@ -543,7 +543,7 @@ function renderProjectCard(card, project) {
     status.hidden = !project.status;
     for (const field of ["repository", "demo"]) {
         const link = card.querySelector("[data-project-" + field + "]");
-        if (project[field]) link.href = project[field];
+        if (project[field]) setPortfolioLink(link, project[field]);
         else link.remove();
     }
 
@@ -674,6 +674,20 @@ function httpsLink(value) {
     }
 }
 
+function setPortfolioLink(link, address) {
+    link.href = address;
+    const url = new URL(address);
+    const internal = url.origin === location.origin ||
+        (url.hostname === "mohammedbou-alt.github.io" && !url.port);
+    if (internal) {
+        link.removeAttribute("target");
+        link.removeAttribute("rel");
+    } else {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+    }
+}
+
 function timeElement(value) {
     if (typeof value !== "string" || !/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(value)) return null;
     const fullDate = value.length === 4 ? value + "-01-01" : value.length === 7 ? value + "-01" : value;
@@ -786,9 +800,7 @@ function renderCertification(item) {
     const credential = httpsLink(item.credential);
     if (credential) {
         const link = element("a", translate("View credential"));
-        link.href = credential;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
+        setPortfolioLink(link, credential);
         entry.append(link);
     }
     if (item.image) {
@@ -835,7 +847,7 @@ function renderPortfolio(portfolio) {
         for (const prefix of ["public-", "hero-"]) {
             const link = document.getElementById(prefix + service);
             link.hidden = !address;
-            if (address) link.href = address;
+            if (address) setPortfolioLink(link, address);
             else link.removeAttribute("href");
         }
     }
@@ -965,20 +977,7 @@ loadPortfolioData().then((portfolio) => {
 });
 settingsToggle.hidden = false;
 
-/* ========================================
-OPEN EXTERNAL LINKS IN A NEW TAB
-======================================== */
-
-const externalPortfolioLinks = document.querySelectorAll(
-    'a[href^="https://"], ' +
-    'a[href^="http://"], ' +
-    '#public-linkedin, ' +
-    '#public-github, ' +
-    '[data-project-repository], ' +
-    '[data-project-demo]'
-);
-
-externalPortfolioLinks.forEach(function (link) {
-    link.setAttribute("target", "_blank");
-    link.setAttribute("rel", "noopener noreferrer");
-});
+// Static absolute web links use the same rule as links created from CMS data.
+for (const link of document.querySelectorAll('a[href^="https://" i], a[href^="http://" i]')) {
+    setPortfolioLink(link, link.href);
+}
