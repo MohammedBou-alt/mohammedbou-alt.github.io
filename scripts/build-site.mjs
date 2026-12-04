@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile, copyFile, lstat, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { prepareBlog } from './build-blog.mjs';
+import { opensInNewTab, prepareBlog } from './build-blog.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.resolve(process.argv[2] ?? root);
@@ -67,10 +67,14 @@ function experience(item) {
         items(item.learning).map(group => tag('h4', english(group.title)) + list(group.items)).join('');
 }
 
+function linkNavigation(url) {
+    return opensInNewTab(url) ? ' target="_blank" rel="noopener noreferrer"' : '';
+}
+
 function project(item) {
     const repository = https(item.repository);
     const demo = https(item.demo);
-    const link = (url, label) => url ? '<a href="' + escape(url) + '">' + label + '</a>' : '';
+    const link = (url, label) => url ? '<a href="' + escape(url) + '"' + linkNavigation(url) + '>' + label + '</a>' : '';
     const details = list(item.details);
     const shots = items(item.screenshots).filter(shot => media(shot.image));
     const cover = media(item.cover);
@@ -208,7 +212,7 @@ if (cv) html = html.replace(/(id="download-cv"[^>]+) hidden>/, (_all, opening) =
 for (const [service, url] of Object.entries({ github, linkedin: linkedIn })) {
     if (!url) continue;
     const link = new RegExp('(id="(?:public|hero)-' + service + '"[^>]*?) hidden>', 'g');
-    html = html.replace(link, (_all, opening) => opening + ' href="' + escape(url) + '">');
+    html = html.replace(link, (_all, opening) => opening + ' href="' + escape(url) + '"' + linkNavigation(url) + '>');
     html = html.replace('id="' + service + '-placeholder">', 'id="' + service + '-placeholder" hidden>');
 }
 if (portrait) {
