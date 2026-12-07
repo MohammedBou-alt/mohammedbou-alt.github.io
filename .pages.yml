@@ -425,6 +425,16 @@ content:
       message: Enter an HTTPS LinkedIn post or LinkedIn short link.
     options:
       maxlength: 512
+  - name: article
+    label: Technical article URL
+    type: string
+    required: false
+    description: Use a published /blog/article-slug/ path or an HTTPS article URL.
+    pattern:
+      regex: '^(?:/blog/[a-z0-9]+(?:-[a-z0-9]+)*/|https://[^\s]+)$'
+      message: Enter a /blog/article-slug/ path or an HTTPS URL.
+    options:
+      maxlength: 512
   - name: cover
     label: Cover image
     type: image

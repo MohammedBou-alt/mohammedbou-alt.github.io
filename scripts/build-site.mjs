@@ -113,6 +113,11 @@ function linkNavigation(url) {
     return opensInNewTab(url) ? ' target="_blank" rel="noopener noreferrer"' : '';
 }
 
+function projectArticleLink(value) {
+    const address = text(value);
+    return /^\/blog\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(address) ? address : https(address);
+}
+
 function linkedinPost(value) {
     const address = https(value);
     return /^https:\/\/(?:www\.linkedin\.com|linkedin\.com|lnkd\.in)\/[^/?#]/.test(address) ? address : '';
@@ -133,6 +138,7 @@ function project(item) {
     const cover = logoCover || media(item.cover);
     const position = shots.findIndex(shot => media(shot.image) === cover);
     const featured = repository === featuredRepository;
+    const article = projectArticleLink(item.article) || (featured && infrastructureArticle ? '/blog/' + infrastructureArticle.slug + '/' : '');
     const shot = position >= 0 ? shots[position] : logoCover ? { image: logoCover, title: { en: "Portfolio logo" } } : cover ? { image: cover } : shots[0];
     const imageSet = imagePreviews[media(shot?.image)];
     const responsive = imageSet?.srcset ? ' srcset="' + escape(imageSet.srcset) + '" sizes="' + escape(imageSet.sizes) + '"' : '';
@@ -149,7 +155,7 @@ function project(item) {
         (featured && explorerRoute ? '<a class="hero-button project-architecture-link" href="' + explorerRoute + '">Explore Interactive Architecture</a>' : '') +
         '<div class="project-links">' + link(repository, featured ? 'GitHub documentation' : 'GitHub repository') + link(demo, 'Live demo') +
         (linkedin ? '<a class="project-linkedin" href="' + escape(linkedin) + '"' + linkNavigation(linkedin) + '>' + linkedinIcon + '<span>View LinkedIn post</span></a>' : '') +
-        (featured && infrastructureArticle ? '<a href="/blog/' + infrastructureArticle.slug + '/">Read the technical article</a>' : '') + '</div>' +
+        link(article, 'Read the technical article') + '</div>' +
         (details ? '<details><summary>' + (featured ? 'View project' : 'View Details') + '</summary>' + details + '</details>' : '') + '</div>';
 }
 

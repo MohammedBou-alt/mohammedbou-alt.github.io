@@ -79,7 +79,7 @@
       "fr": "Simulation d’un réseau d’entreprise"
     },
     "status": {
-      "en": "completed",
+      "en": "Completed",
       "fr": "Terminé"
     },
     "description": {
@@ -115,6 +115,7 @@
       }
     ],
     "linkedin": "https://lnkd.in/p/esSRz3mn",
+    "article": "/blog/enterprise-network-cisco-packet-tracer/",
     "cover": "/assets/projects/network/screenshot-01.webp",
     "usePersonalLogo": false,
     "screenshots": [

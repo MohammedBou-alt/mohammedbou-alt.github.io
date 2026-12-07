@@ -565,7 +565,7 @@ function renderProjectCard(card, project, retainedImage) {
     const status = card.querySelector(".project-status");
     status.textContent = project.status;
     status.hidden = !project.status;
-    for (const field of ["repository", "demo", "linkedin"]) {
+    for (const field of ["repository", "demo", "linkedin", "article"]) {
         const link = card.querySelector("[data-project-" + field + "]");
         if (project[field]) {
             setPortfolioLink(link, project[field]);
@@ -720,7 +720,7 @@ function httpsLink(value) {
 
 function setPortfolioLink(link, address) {
     link.href = address;
-    const url = new URL(address);
+    const url = new URL(address, location.origin);
     const internal = url.origin === location.origin ||
         (url.hostname === "mohammedbou-alt.github.io" && !url.port);
     if (internal) {
@@ -887,6 +887,11 @@ const featuredRepository = "https://github.com/MohammedBou-alt/virtualized-it-in
 const featuredProject = document.querySelector("[data-featured-project]")?.dataset;
 const imagePreviews = JSON.parse(featuredProject?.imagePreviews || "{}");
 
+function projectArticleLink(value) {
+    const address = typeof value === "string" ? value.trim() : "";
+    return /^\/blog\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(address) ? address : httpsLink(address);
+}
+
 function linkedinPost(value) {
     const address = httpsLink(value);
     return /^https:\/\/(?:www\.linkedin\.com|linkedin\.com|lnkd\.in)\/[^/?#]/.test(address) ? address : "";
@@ -915,11 +920,6 @@ function renderProject(item, retainedImage) {
             explorer.href = featuredProject.explorer;
             explorer.hidden = false;
         }
-        if (featuredProject?.article) {
-            const article = card.querySelector("[data-project-article]");
-            article.href = featuredProject.article;
-            article.hidden = false;
-        }
     }
     renderProjectCard(card, {
         title: localText(item.title),
@@ -928,6 +928,7 @@ function renderProject(item, retainedImage) {
         repository: httpsLink(item.repository),
         demo: httpsLink(item.demo),
         linkedin: linkedinPost(item.linkedin),
+        article: projectArticleLink(item.article) || (featured ? featuredProject?.article : ""),
         cover: Math.max(0, cover),
         images: slides.map((shot) => ({
             file: shot.file,
