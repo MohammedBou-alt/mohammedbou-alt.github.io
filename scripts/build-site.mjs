@@ -293,13 +293,15 @@ const name = text(profile.name);
 const headline = english(profile.homepage.title);
 const title = name + ' | ' + headline.split(' | ')[0] + ' Portfolio';
 const description = english(profile.homepage.intro);
-const image = portrait ? new URL(portrait, canonical).href : '';
+const portraitUrl = portrait ? new URL(portrait, canonical).href : '';
+const sharingImage = personalLogo ? new URL(personalLogo, canonical).href : portraitUrl;
+const sharingImageAlt = (personalLogo ? 'Personal logo of ' : 'Portrait of ') + name;
 const linkedIn = https(profile.contact?.linkedin);
 const github = https(profile.contact?.github);
 const sameAs = [linkedIn, github && /^https:\/\/github\.com\/[^/]+\/?$/i.test(github) ? github : ''].filter(Boolean);
 const person = {
     '@type': 'Person', '@id': canonical + '#person', name, description, url: canonical,
-    ...(image ? { image } : {}), ...(sameAs.length ? { sameAs } : {}),
+    ...(portraitUrl ? { image: portraitUrl } : {}), ...(sameAs.length ? { sameAs } : {}),
 };
 const schema = {
     '@context': 'https://schema.org', '@type': 'ProfilePage',
@@ -312,6 +314,7 @@ const seo = [
     meta('name', 'description', description),
     '<link rel="canonical" href="' + canonical + '">',
     meta('property', 'og:type', 'profile'),
+    meta('property', 'og:site_name', name + ' Portfolio'),
     meta('property', 'og:url', canonical),
     meta('property', 'og:locale', 'en_US'),
     meta('property', 'og:title', title),
@@ -319,11 +322,11 @@ const seo = [
     meta('name', 'twitter:card', 'summary'),
     meta('name', 'twitter:title', title),
     meta('name', 'twitter:description', description),
-    ...(image ? [
-        meta('property', 'og:image', image),
-        meta('property', 'og:image:alt', 'Portrait of ' + name),
-        meta('name', 'twitter:image', image),
-        meta('name', 'twitter:image:alt', 'Portrait of ' + name),
+    ...(sharingImage ? [
+        meta('property', 'og:image', sharingImage),
+        meta('property', 'og:image:alt', sharingImageAlt),
+        meta('name', 'twitter:image', sharingImage),
+        meta('name', 'twitter:image:alt', sharingImageAlt),
     ] : []),
     '<script type="application/ld+json">' + json(schema) + '</script>',
 ].join('\n\t');
