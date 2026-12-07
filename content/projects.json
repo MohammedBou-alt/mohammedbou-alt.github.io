@@ -4,13 +4,13 @@
       "en": "Proxmox IT Infrastructure",
       "fr": "Infrastructure informatique sous Proxmox"
     },
-    "description": {
-      "en": "A virtualized infrastructure lab with segmented networks, directory services, and self-hosted tools.",
-      "fr": "Un environnement de test virtualisé avec des réseaux segmentés, des services d’annuaire et des outils auto-hébergés."
-    },
     "status": {
       "en": "VoIP extension in progress",
       "fr": "Extension VoIP en cours"
+    },
+    "description": {
+      "en": "A virtualized infrastructure lab with segmented networks, directory services, and self-hosted tools.",
+      "fr": "Un environnement de test virtualisé avec des réseaux segmentés, des services d’annuaire et des outils auto-hébergés."
     },
     "technologies": [
       {
@@ -61,18 +61,14 @@
       }
     ],
     "repository": "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab",
-    "demo": "",
     "cover": "/assets/projects/proxmox/screenshot-01.webp",
+    "usePersonalLogo": false,
     "screenshots": [
       {
         "image": "/assets/projects/proxmox/screenshot-01.webp",
         "title": {
           "en": "proxmox",
           "fr": "proxmox"
-        },
-        "description": {
-          "en": "",
-          "fr": ""
         }
       }
     ]
@@ -82,13 +78,13 @@
       "en": "Enterprise Network Simulation",
       "fr": "Simulation d’un réseau d’entreprise"
     },
+    "status": {
+      "en": "completed",
+      "fr": "Terminé"
+    },
     "description": {
       "en": "A Cisco Packet Tracer simulation of a segmented enterprise network with shared services.",
       "fr": "Simulation d’un réseau d’entreprise segmenté avec des services partagés, réalisée dans Cisco Packet Tracer."
-    },
-    "status": {
-      "en": "Status pending",
-      "fr": "Statut à préciser"
     },
     "technologies": [
       {
@@ -118,20 +114,15 @@
         "fr": "Configuration des services DHCP, DNS et du serveur web."
       }
     ],
-    "repository": "",
-    "demo": "",
     "linkedin": "https://lnkd.in/p/esSRz3mn",
     "cover": "/assets/projects/network/screenshot-01.webp",
+    "usePersonalLogo": false,
     "screenshots": [
       {
         "image": "/assets/projects/network/screenshot-01.webp",
         "title": {
           "en": "cisco packet tracer",
           "fr": "cisco packet tracer"
-        },
-        "description": {
-          "en": "",
-          "fr": ""
         }
       }
     ]
@@ -141,13 +132,13 @@
       "en": "Personal Portfolio Website",
       "fr": "Site portfolio personnel"
     },
+    "status": {
+      "en": "Live — continuously improving",
+      "fr": "En ligne — en amélioration continue"
+    },
     "description": {
       "en": "A responsive website showcasing my technical skills, experience, and infrastructure projects.",
       "fr": "Un site adapté à différentes tailles d’écran pour présenter mes compétences, mon parcours et mes projets d’infrastructure."
-    },
-    "status": {
-      "en": "In development",
-      "fr": "En cours de développement"
     },
     "technologies": [
       {
@@ -177,8 +168,6 @@
         "fr": "Développement assisté par l’IA avec Codex."
       }
     ],
-    "repository": "",
-    "demo": "",
     "cover": "/assets/projects/portfolio/screenshot-01.webp",
     "usePersonalLogo": true,
     "screenshots": [
@@ -187,10 +176,6 @@
         "title": {
           "en": "Portfolio",
           "fr": "Portfolio"
-        },
-        "description": {
-          "en": "",
-          "fr": ""
         }
       }
     ]
