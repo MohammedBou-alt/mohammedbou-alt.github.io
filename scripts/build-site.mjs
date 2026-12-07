@@ -443,6 +443,6 @@ for (const [icon, optimized] of [['favicon.png', 'personal-favicon.png'], ['appl
 }
 await writeFile(path.join(output, 'index.html'), html);
 const brandLogo = personalLogo ? '/' + previewFor(personalLogo) : '';
-await writeArchitecture(source, output, topology, { name, logo: brandLogo }, canonical + (previewFor(architecture) || 'assets/favicon.png'));
+await writeArchitecture(source, output, topology, { name, logo: brandLogo }, canonical + (brandLogo.slice(1) || 'assets/favicon.png'));
 await blog.write(output, file => '/' + previewFor(file).replace(/^\//, ''), { brandLogo, explorerRoute });
 console.log('Built public portfolio in ' + output);
