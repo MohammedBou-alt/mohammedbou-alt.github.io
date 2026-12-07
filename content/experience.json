@@ -49,8 +49,8 @@
             "fr": "Sécurité des données, cybersécurité et gestion des terminaux"
           },
           {
-            "en": "Exposure to CrowdStrike, Wazuh, and Microsoft Intune",
-            "fr": "Découverte de CrowdStrike, Wazuh et Microsoft Intune"
+            "en": "Exposure to Pi-hole, Beszel, and Portainer",
+            "fr": "Découverte de Pi-hole, Beszel et Portainer"
           }
         ]
       },
