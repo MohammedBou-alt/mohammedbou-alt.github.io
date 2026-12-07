@@ -166,8 +166,8 @@ function markdown(body, lang, media, publicMedia) {
     return { content: parser.renderer.render(tokens, parser.options, env), headings, minutes };
 }
 
-function cover(article, lang, eager = false) {
-    return article.cover ? '<img class="blog-cover" src="' + esc(article.cover) +
+function cover(article, lang, eager = false, displayImage = article.cover) {
+    return article.cover ? '<img class="blog-cover" src="' + esc(displayImage) +
         '" alt="' + esc(article.coverAlt[lang]) + '" width="800" height="450" decoding="async"' +
         (eager ? ' fetchpriority="high"' : ' loading="lazy"') + '>' : '';
 }
@@ -187,12 +187,13 @@ function document(profile, { url, name, description, image, schema, body, articl
         [['og:type', article ? 'article' : 'website'], ['og:title', pageTitle], ['og:description', description.en],
             ['og:url', url], ['og:image', image ?? defaultImage]].map(([key, value]) => meta(key, value, 'property')).join('\n') + '\n' +
         (schema ? '<script type="application/ld+json">' + safeJSON(schema) + '</script>\n' : '') +
-        '<link rel="icon" href="/assets/favicon.png" type="image/png">\n' +
+        '<link rel="icon" href="/assets/favicon.png" type="image/png">\n<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">\n' +
         '<link rel="stylesheet" href="/style.css">\n<link rel="stylesheet" href="/blog/blog.css">\n' +
         '<script src="/blog/blog.js" defer></script>\n</head>\n<body class="blog-page" data-portfolio-name="' + esc(profile.name) + '">\n' +
         '<a class="skip-link" href="#main-content">' + translated(label('Skip to main content', 'Aller au contenu principal')) + '</a>\n' +
         '<header class="blog-header"><nav aria-label="Portfolio and blog" data-label-fr="Portfolio et blog">' +
-        '<a class="blog-brand" href="/">' + esc(profile.name) + '</a>' +
+        '<a class="blog-brand" href="/">' + (profile.brandLogo ?
+            '<img src="' + esc(profile.brandLogo) + '" width="48" height="48" alt="">' : '') + esc(profile.name) + '</a>' +
         '<div class="blog-nav-links"><a href="/">' + translated(home) + '</a><a href="/blog/"' +
         (article ? '' : ' aria-current="page"') + '>' + translated(label('Blog', 'Blog')) + '</a></div></nav>' +
         '<div class="blog-preferences" data-blog-controls hidden>' +
@@ -213,14 +214,14 @@ function summaryInfo(article, lang) {
         (lang === 'fr' ? article.body[lang].minutes + ' min de lecture' : article.body[lang].minutes + ' min read') + '</span></p>';
 }
 
-function listing(profile, articles) {
+function listing(profile, articles, listingCover) {
     const categoryOptions = [...new Set(articles.map(article => article.category))].map(key => {
         const [en, fr] = categories.get(key);
         return '<option value="' + key + '" data-en="' + esc(en) + '" data-fr="' + esc(fr) + '">' + esc(en) + '</option>';
     }).join('');
     const card = article => '<article class="blog-card" data-article data-date="' + article.published + '" data-category="' + article.category + '">' +
         langs.map(lang => '<div lang="' + lang + '" data-blog-lang="' + lang + '"' + (lang === 'fr' ? ' hidden' : '') + '>' +
-            cover(article, lang) + '<div class="blog-card-copy">' + summaryInfo(article, lang) +
+            cover(article, lang, false, listingCover(article.cover)) + '<div class="blog-card-copy">' + summaryInfo(article, lang) +
             '<h2><a href="/blog/' + article.slug + '/">' + esc(article.title[lang]) + '</a></h2>' +
             '<p>' + esc(article.summary[lang]) + '</p>' + tagList(article.tags) + '</div></div>').join('') + '</article>';
     const filters = articles.length ? '<div class="blog-filters" data-blog-controls hidden>' +
@@ -333,18 +334,20 @@ export async function prepareBlog(source, profile, media) {
     const articles = await readArticles(source, media, usedMedia);
     return {
         usedMedia,
-        async write(output) {
+        articles,
+        async write(output, listingCover = file => file, brandLogo = '') {
+            const brandedProfile = { ...profile, brandLogo };
             const blog = path.join(output, 'blog');
             await mkdir(blog, { recursive: true });
             if (!(await lstat(blog)).isDirectory()) throw Error('Invalid generated blog directory');
             await prune(output, new Set(articles.map(article => article.slug)));
             for (const file of ['blog.css', 'blog.js']) await copyFile(path.join(source, 'blog', file), path.join(blog, file));
-            await writeFile(path.join(blog, 'index.html'), listing(profile, articles));
+            await writeFile(path.join(blog, 'index.html'), listing(brandedProfile, articles, listingCover));
             for (const article of articles) {
                 const folder = path.join(blog, article.slug);
                 await mkdir(folder, { recursive: true });
                 if (!(await lstat(folder)).isDirectory()) throw Error('Invalid article output directory');
-                await writeFile(path.join(folder, 'index.html'), articlePage(profile, article, articles) + marker + '\n');
+                await writeFile(path.join(folder, 'index.html'), articlePage(brandedProfile, article, articles) + marker + '\n');
             }
             const entries = [
                 { path: '/' }, { path: '/blog/' },

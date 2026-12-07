@@ -76,6 +76,12 @@ media:
   - webp
   - pdf
   rename: safe
+- name: certificate_media
+  label: Certificate files
+  input: assets/certificates
+  output: /assets/certificates
+  extensions: [jpg, jpeg, png, webp, pdf]
+  rename: safe
 - name: blog_media
   label: Blog images
   input: assets/blog
@@ -183,6 +189,15 @@ content:
       - jpeg
       - png
       - webp
+  - name: logo
+    label: Personal logo
+    type: image
+    required: false
+    description: Public PNG up to 2 MiB. Used for site branding, browser icons, and projects that use the personal logo as their cover.
+    options:
+      media: portfolio_media
+      extensions:
+      - png
   - name: cv
     label: CV
     type: file
@@ -205,6 +220,15 @@ content:
   - name: qualification
     label: Qualification
     component: required_line
+  - name: logo
+    label: Institution logo
+    type: image
+    required: false
+    description: Optional approved logo. Clear this field to hide the logo.
+    options:
+      media: portfolio_media
+      path: assets/organizations
+      extensions: [jpg, jpeg, png, webp]
   - name: location
     label: Location
     component: optional_line
@@ -237,6 +261,15 @@ content:
     required: true
     options:
       maxlength: 180
+  - name: logo
+    label: Company logo
+    type: image
+    required: false
+    description: Optional approved logo. Clear this field to hide the logo.
+    options:
+      media: portfolio_media
+      path: assets/organizations
+      extensions: [jpg, jpeg, png, webp]
   - name: position
     label: Position
     component: required_line
@@ -269,7 +302,7 @@ content:
     label: Currently working here
     type: boolean
     default: false
-    description: The portfolio displays “Present” instead of the end date when checked.
+    description: Ongoing entries display “Present” during their recorded date range.
   - name: description
     label: Description
     component: optional_text
@@ -286,6 +319,16 @@ content:
     - name: title
       label: Group title
       component: required_line
+    - name: tone
+      label: Panel accent
+      type: select
+      required: false
+      options:
+        values:
+        - value: technical
+          label: Teal / Technique
+        - value: business
+          label: Amber / Métier
     - name: items
       label: Learning items
       component: required_text
@@ -301,11 +344,36 @@ content:
   - name: title
     label: Category name
     component: required_line
+  - name: style
+    label: Card appearance
+    type: select
+    required: false
+    description: Select an icon and accent for this category. Programming and automation spans both columns.
+    options:
+      values:
+      - value: networking
+        label: Networking / Réseaux
+      - value: systems
+        label: Systems administration / Administration des systèmes
+      - value: virtualization
+        label: Virtualization and containers / Virtualisation et conteneurs
+      - value: monitoring
+        label: Monitoring and infrastructure / Supervision et infrastructure
+      - value: programming
+        label: Programming and automation / Programmation et automatisation
+      - value: neutral
+        label: Neutral / Neutre
   - name: technologies
     label: Technologies
     component: required_line
     list: true
     required: false
+  - name: learning
+    label: Currently learning
+    component: required_line
+    list: true
+    required: false
+
 - name: projects
   label: Projects
   type: file
@@ -348,6 +416,15 @@ content:
       message: Enter a complete HTTPS URL.
     options:
       maxlength: 512
+  - name: linkedin
+    label: LinkedIn post URL
+    type: string
+    required: false
+    pattern:
+      regex: ^https://(?:(?:www\.)?linkedin\.com|lnkd\.in)/[^\s]+$
+      message: Enter an HTTPS LinkedIn post or LinkedIn short link.
+    options:
+      maxlength: 512
   - name: cover
     label: Cover image
     type: image
@@ -360,6 +437,11 @@ content:
       - jpeg
       - png
       - webp
+  - name: usePersonalLogo
+    label: Use personal logo as project cover
+    type: boolean
+    required: false
+    description: Uses the logo from the Homepage, About and contact settings. Existing cover and gallery images are kept.
   - name: screenshots
     label: Screenshots in display order
     type: object
@@ -384,7 +466,7 @@ content:
       label: Caption description
       component: optional_text
 - name: certifications
-  label: Certifications
+  label: Certifications & Training
   type: file
   path: content/certifications.json
   format: json
@@ -396,8 +478,11 @@ content:
   - name: issuer
     label: Issuing organization
     component: required_line
+  - name: category
+    label: Category
+    component: optional_line
   - name: date
-    label: Date issued
+    label: Completion date
     type: string
     required: false
     pattern:
@@ -405,8 +490,9 @@ content:
       message: Use YYYY, YYYY-MM or YYYY-MM-DD.
     description: Use YYYY, YYYY-MM or YYYY-MM-DD. Enter only the precision you know.
   - name: credential
-    label: Credential URL
+    label: Credential verification URL
     type: string
+    required: false
     pattern:
       regex: ^https://[^\s]+$
       message: Enter a complete HTTPS URL.
@@ -419,11 +505,20 @@ content:
     description: JPEG, PNG or WebP, up to 2 MiB on the portfolio.
     options:
       media: portfolio_media
+      path: assets/certificates
       extensions:
       - jpg
       - jpeg
       - png
       - webp
+  - name: pdf
+    label: Certificate PDF
+    type: file
+    required: false
+    description: Public PDF, up to 5 MiB. Attach files you are comfortable sharing on the portfolio.
+    options:
+      media: certificate_media
+      extensions: [pdf]
 
 - name: technical_blog
   label: Technical Blog

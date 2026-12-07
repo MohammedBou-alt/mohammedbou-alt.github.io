@@ -1,6 +1,7 @@
 [
   {
     "company": "LPN — Librairie Papeterie Nationale",
+    "logo": "/assets/organizations/lpn-logo.png",
     "position": {
       "en": "IT Network and Infrastructure Intern",
       "fr": "Stagiaire en réseaux et infrastructure informatique"
@@ -29,6 +30,7 @@
           "en": "Technical learning",
           "fr": "Apprentissages techniques"
         },
+        "tone": "technical",
         "items": [
           {
             "en": "Enterprise IT infrastructure management",
@@ -57,6 +59,7 @@
           "en": "Business process learning",
           "fr": "Apprentissages métier"
         },
+        "tone": "business",
         "items": [
           {
             "en": "Commercial department operations and customer and supplier orders",

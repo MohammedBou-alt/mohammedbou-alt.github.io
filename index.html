@@ -11,7 +11,7 @@
 	<meta name="description" content="I build hands-on infrastructure labs, from segmented networks and virtualized servers to self-hosted services.">
 	<link rel="canonical" href="https://mohammedbou-alt.github.io/">
 	<!-- seo:end -->
-	<link rel="icon" href="assets/favicon.png" type="image/png" sizes="96x96">
+	<link rel="icon" href="assets/favicon.png" type="image/png">
 	<link rel="stylesheet" href="style.css">
 	<script src="script.js" defer></script>
 </head>
@@ -28,6 +28,7 @@
 	<!-- Left sidebar -->
 	<aside class="portfolio-sidebar" id="portfolio-sidebar">
 
+		<a class="sidebar-brand" href="#home" aria-label="Home"><!-- brand:start -->MB<!-- brand:end --></a>
 		<button class="sidebar-item sidebar-pin" id="sidebar-pin" type="button" aria-pressed="false" hidden>
 			<svg viewBox="0 0 24 24" aria-hidden="true">
 				<path d="m15 3 6 6M16 4l-4 4-4 1-2 2 7 7 2-2 1-4 4-4M9.5 14.5 3 21" />
@@ -59,20 +60,20 @@
 				<span class="sidebar-label">Education</span>
 			</a>
 
-			<a class="sidebar-item" href="#skills">
-				<svg viewBox="0 0 24 24" aria-hidden="true">
-					<rect x="3" y="5" width="18" height="14" rx="2" />
-					<path d="m7 9 3 3-3 3m6 0h4" />
-				</svg>
-				<span class="sidebar-label">Technical Skills</span>
-			</a>
-
 			<a class="sidebar-item" href="#experience">
 				<svg viewBox="0 0 24 24" aria-hidden="true">
 					<rect x="3" y="7" width="18" height="13" rx="2" />
 					<path d="M8 7V4h8v3M3 12h18m-11 0v2h4v-2" />
 				</svg>
 				<span class="sidebar-label">Experience</span>
+			</a>
+
+			<a class="sidebar-item" href="#skills">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<rect x="3" y="5" width="18" height="14" rx="2" />
+					<path d="m7 9 3 3-3 3m6 0h4" />
+				</svg>
+				<span class="sidebar-label">Technical Skills</span>
 			</a>
 
 			<a class="sidebar-item" href="#projects">
@@ -87,10 +88,10 @@
 					<circle cx="12" cy="9" r="6" />
 					<path d="m8 14-2 7 6-3 6 3-2-7" />
 				</svg>
-				<span class="sidebar-label">Certifications</span>
+				<span class="sidebar-label">Certifications &amp; Training</span>
 			</a>
 
-			<a class="sidebar-item" href="/blog/" aria-label="Technical Blog">
+			<a class="sidebar-item" href="/blog/" data-section="latest-articles" aria-label="Technical Blog">
 				<svg viewBox="0 0 24 24" aria-hidden="true">
 					<path d="M12 6v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v14h-5a4 4 0 0 0-4 3 4 4 0 0 0-4-3H3Z" />
 				</svg>
@@ -131,8 +132,34 @@
 
 	<!-- Hero section -->
 	<header id="home" class="site-header">
-		<div class="hero">
-			<div class="hero-copy">
+		<div class="hero bento-grid">
+			<div class="hero-copy bento-card">
+				<h1 id="portfolio-name">Mohamed Bouchalgua</h1>
+				<p class="hero-role" id="hero-role">IT Infrastructure | Systems &amp; Network Technician</p>
+				<p class="hero-intro" id="hero-intro">I build hands-on infrastructure labs, from segmented networks and virtualized servers to self-hosted services.</p>
+				<p class="hero-status">
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<rect x="3" y="7" width="18" height="13" rx="2" />
+						<path d="M8 7V4h8v3M3 12h18" />
+					</svg>
+					<span id="hero-status">IT Network and Infrastructure Intern at LPN — Librairie Papeterie Nationale</span>
+				</p>
+				<div class="hero-actions">
+					<a class="hero-button" href="#projects">View Projects <span aria-hidden="true">↘</span></a>
+					<a class="hero-button hero-button-secondary" href="/blog/">Technical Blog</a>
+					<a class="hero-button hero-button-secondary" id="download-cv" download="mohamed-bouchalgua-cv.pdf" hidden>Download CV</a>
+				</div>
+				<p class="hero-terminal" aria-hidden="true">
+					<span class="terminal-prompt">&gt;_</span>
+					<span id="typed-role">Virtualization / Networking / Systems / Containers</span>
+				</p>
+			</div>
+			<aside class="profile-card bento-card" aria-label="Profile">
+				<figure class="hero-profile" data-photo-slot="profile">
+					<div class="profile-placeholder" data-photo-placeholder aria-hidden="true">MB</div>
+					<!-- portrait:start --><!-- portrait:end -->
+					<figcaption>Profile photo placeholder</figcaption>
+				</figure>
 				<div class="hero-context">
 					<p class="hero-location">
 						<svg viewBox="0 0 24 24" aria-hidden="true">
@@ -143,25 +170,6 @@
 					</p>
 					<p class="hero-availability" id="hero-availability" hidden>Open to IT opportunities</p>
 				</div>
-
-				<h1 id="portfolio-name">Mohamed Bouchalgua</h1>
-				<p class="hero-role" id="hero-role">IT Infrastructure | Systems &amp; Network Technician</p>
-				<p class="hero-intro" id="hero-intro">I build hands-on infrastructure labs, from segmented networks and virtualized servers to self-hosted services.</p>
-
-				<p class="hero-status">
-					<svg viewBox="0 0 24 24" aria-hidden="true">
-						<rect x="3" y="7" width="18" height="13" rx="2" />
-						<path d="M8 7V4h8v3M3 12h18" />
-					</svg>
-					<span id="hero-status">IT Network and Infrastructure Intern at LPN — Librairie Papeterie Nationale</span>
-				</p>
-
-				<div class="hero-actions">
-					<a class="hero-button" href="#projects">View Projects</a>
-					<a class="hero-button hero-button-secondary" id="download-cv" download="mohamed-bouchalgua-cv.pdf" hidden>Download CV</a>
-					<a class="hero-button hero-button-secondary" href="#contact">Contact Me</a>
-				</div>
-
 				<div class="hero-socials">
 					<a class="hero-social" id="hero-github" aria-label="GitHub link (opens in a new tab)" hidden>
 						<svg viewBox="0 0 24 24" aria-hidden="true">
@@ -175,151 +183,128 @@
 						</svg>
 						LinkedIn
 					</a>
+					<a class="hero-social" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM4 7l8 6 8-6"/></svg>Contact Me</a>
 				</div>
-
-				<p class="hero-terminal" aria-hidden="true">
-					<span class="terminal-prompt">&gt;_</span>
-					<span id="typed-role">Virtualization / Networking / Systems / Containers</span>
-				</p>
-			</div>
-
-			<figure class="hero-profile" data-photo-slot="profile">
-				<div class="profile-placeholder" data-photo-placeholder aria-hidden="true">MB</div>
-				<!-- portrait:start --><!-- portrait:end -->
-				<figcaption>Profile photo placeholder</figcaption>
-			</figure>
+			</aside>
 		</div>
 	</header>
 
 	<main id="main-content" tabindex="-1">
 		<p id="portfolio-load-error" role="status" hidden>Portfolio content could not be loaded. Please refresh to try again.</p>
 
-		<section class="home-expertise" aria-labelledby="expertise-title">
-			<h2 id="expertise-title">Technical Expertise</h2>
-			<div class="expertise-grid" id="portfolio-expertise"></div>
-		</section>
+		<div class="bento-grid bento-content">
+			<section id="about" class="bento-card" aria-labelledby="about-title">
+				<h2 id="about-title" class="profile-section-heading"><span class="profile-section-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20v-1a4 4 0 0 1 4-4h7a4 4 0 0 1 4 4v1z"/></svg></span><span>About Me</span></h2>
+				<div id="portfolio-about"></div>
+			</section>
 
-		<!-- About Me -->
-		<section id="about">
+			<section id="education" class="bento-card" aria-labelledby="education-title">
+				<h2 id="education-title" class="profile-section-heading"><span class="profile-section-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2.5v5.2c3.5 2.6 8.5 2.6 12 0v-5.2M22 9v6"/></svg></span><span>Education</span></h2>
+				<ol class="timeline" id="portfolio-education"></ol>
+			</section>
 
-			<h2>About Me</h2>
+			<section id="experience" class="bento-card" aria-labelledby="experience-title">
+				<h2 id="experience-title" class="profile-section-heading"><span class="profile-section-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12h18m-10 0v2h2v-2"/></svg></span><span>Professional Experience</span></h2>
+				<ol class="timeline" id="portfolio-experience"></ol>
+			</section>
 
-			<div id="portfolio-about"></div>
+			<section id="skills" class="bento-card" aria-labelledby="skills-title">
+				<h2 id="skills-title"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg><span>Technical Skills</span></h2>
+				<div class="skills-grid" id="portfolio-skills"></div>
+				<details class="expertise-details">
+					<summary>Technical Expertise</summary>
+					<div class="expertise-grid" id="portfolio-expertise"></div>
+				</details>
+			</section>
 
-		</section>
+			<section id="projects">
 
-		<!-- Education -->
-		<section id="education">
+				<h2>Projects</h2>
+				<p class="section-lede">Infrastructure labs and technical projects.</p>
 
-			<h2>Education</h2>
+				<div class="projects-grid" id="portfolio-projects" data-featured-project></div>
 
-			<ol class="timeline" id="portfolio-education"></ol>
+			</section>
 
-		</section>
+			<section id="certifications" class="bento-card" aria-labelledby="certifications-title">
+				<h2 id="certifications-title">Certifications &amp; Training</h2>
+				<p id="certifications-empty">Certifications will be listed here when available.</p>
+				<p class="section-lede" id="certifications-intro" hidden>Course completion certificates</p>
+				<ul class="certificate-grid" id="portfolio-certifications" hidden></ul>
+			</section>
 
-		<!-- Technical skills -->
-		<section id="skills">
+			<!-- latest:start --><!-- latest:end -->
 
-			<h2>Technical Skills</h2>
+			<section id="contact" class="bento-card">
 
-			<div class="skills-grid" id="portfolio-skills"></div>
+				<h2>Contact</h2>
 
-		</section>
+				<div class="contact-layout">
+					<div class="contact-channels">
+						<dl class="contact-details">
 
-		<!-- Professional experience -->
-		<section id="experience">
+							<dt>Email</dt>
+							<dd>
+								<span id="public-email">you@example.com</span>
+								<small id="email-placeholder">(placeholder)</small>
+							</dd>
 
-			<h2>Experience</h2>
+							<dt>LinkedIn</dt>
+							<dd>
+								<a id="public-linkedin" hidden>LinkedIn profile</a>
+								<span id="linkedin-placeholder">Profile link pending</span>
+							</dd>
 
-			<ol class="timeline" id="portfolio-experience"></ol>
+							<dt>GitHub</dt>
+							<dd>
+								<a id="public-github" hidden>GitHub link</a>
+								<span id="github-placeholder">Profile link pending</span>
+							</dd>
 
-		</section>
+						</dl>
 
-		<!-- Projects -->
-		<section id="projects">
+						<button id="copy-email" class="hero-button" type="button" hidden>
+							Copy email
+						</button>
 
-			<h2>Projects</h2>
+						<p id="copy-feedback" role="status"></p>
+					</div>
 
-			<div class="projects-grid" id="portfolio-projects"></div>
+					<form id="contact-form" class="contact-form" action="https://formspree.io/f/xbgonzza" method="POST"
+						aria-describedby="contact-note">
 
-		</section>
+						<p id="contact-note">
+							Send a message about a project, an opportunity, or a question. I’ll reply to the email you provide.
+						</p>
 
-		<!-- Certifications -->
-		<section id="certifications">
+						<label for="contact-name">Full name</label>
+						<input id="contact-name" name="name" autocomplete="name" maxlength="120" required>
 
-			<h2>Certifications</h2>
+						<label for="contact-email">Email</label>
+						<input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
 
-			<p id="certifications-empty">Certifications will be listed here when available.</p>
-			<ol class="timeline" id="portfolio-certifications" hidden></ol>
+						<label for="contact-subject">Subject</label>
+						<input id="contact-subject" name="subject" maxlength="150" required>
 
-		</section>
+						<label for="contact-message">Message</label>
+						<textarea id="contact-message" name="message" rows="5" maxlength="5000" required></textarea>
 
-		<!-- Contact -->
-		<section id="contact">
+						<input type="text" name="_gotcha" autocomplete="off" tabindex="-1" hidden>
 
-			<h2>Contact</h2>
+						<button id="contact-submit" class="hero-button" type="submit" disabled>
+							Send Message
+						</button>
 
-			<dl class="contact-details">
+						<p id="contact-feedback" role="status" aria-atomic="true"></p>
+						<noscript>
+							<p>Enable JavaScript to send a message from this form.</p>
+						</noscript>
 
-				<dt>Email</dt>
-				<dd>
-					<span id="public-email">you@example.com</span>
-					<small id="email-placeholder">(placeholder)</small>
-				</dd>
+					</form>
+				</div>
 
-				<dt>LinkedIn</dt>
-				<dd>
-					<a id="public-linkedin" hidden>LinkedIn profile</a>
-					<span id="linkedin-placeholder">Profile link pending</span>
-				</dd>
-
-				<dt>GitHub</dt>
-				<dd>
-					<a id="public-github" hidden>GitHub link</a>
-					<span id="github-placeholder">Profile link pending</span>
-				</dd>
-
-			</dl>
-
-			<button id="copy-email" class="hero-button" type="button" hidden>
-				Copy email
-			</button>
-
-			<p id="copy-feedback" role="status"></p>
-
-			<form id="contact-form" class="contact-form" action="https://formspree.io/f/xbgonzza" method="POST"
-				aria-describedby="contact-note">
-
-				<p id="contact-note">
-					Send a message about a project, an opportunity, or a question. I’ll reply to the email you provide.
-				</p>
-
-				<label for="contact-name">Full name</label>
-				<input id="contact-name" name="name" autocomplete="name" maxlength="120" required>
-
-				<label for="contact-email">Email</label>
-				<input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
-
-				<label for="contact-subject">Subject</label>
-				<input id="contact-subject" name="subject" maxlength="150" required>
-
-				<label for="contact-message">Message</label>
-				<textarea id="contact-message" name="message" rows="5" maxlength="5000" required></textarea>
-
-				<input type="text" name="_gotcha" autocomplete="off" tabindex="-1" hidden>
-
-				<button id="contact-submit" class="hero-button" type="submit" disabled>
-					Send Message
-				</button>
-
-				<p id="contact-feedback" role="status" aria-atomic="true"></p>
-				<noscript>
-					<p>Enable JavaScript to send a message from this form.</p>
-				</noscript>
-
-			</form>
-
-		</section>
+			</section>
+		</div>
 
 	</main>
 
@@ -383,13 +368,24 @@
 			</div>
 			<img class="gallery-viewer-image" alt="" data-viewer-image>
 			<p id="gallery-viewer-description"></p>
-			<div class="gallery-controls">
+			<div data-viewer-documents></div>
+			<div class="gallery-controls" data-viewer-navigation>
 				<button class="settings-button" type="button" data-viewer-previous>Previous</button>
 				<span data-viewer-count role="status"></span>
 				<button class="settings-button" type="button" data-viewer-next>Next</button>
 			</div>
 		</div>
 	</dialog>
+
+	<template data-learning-icon="technical"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></template>
+	<template data-learning-icon="business"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V3h6v2m-6 5h6m-6 4h6m-6 4h4"/></svg></template>
+
+	<template data-skill-icon="networking"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4m-6 4v-4h12v4"/></svg></template>
+	<template data-skill-icon="systems"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.25M7 16.5h.25M12 7.5h5m-5 9h5"/></svg></template>
+	<template data-skill-icon="virtualization"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9"/></svg></template>
+	<template data-skill-icon="monitoring"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 13l2-3 3 2 3-5 2 2m-5 8v3m-4 0h8"/></svg></template>
+	<template data-skill-icon="programming"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7.5 9 3 3-3 3m6 0h3"/></svg></template>
+	<template data-skill-icon="neutral"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></template>
 
 	<template data-expertise-icon="virtualization"><svg viewbox="0 0 24 24" aria-hidden="true">
 						<rect x="3" y="4" width="18" height="7" rx="2"></rect>
@@ -415,6 +411,7 @@
 			<div class="project-preview"><span>Screenshot placeholder</span></div>
 			<div data-project-gallery></div>
 			<div class="project-content">
+				<p class="featured-label" hidden>Featured infrastructure project</p>
 				<p class="project-status"></p>
 				<h3 data-project-title></h3>
 				<p data-project-description></p>
@@ -422,6 +419,13 @@
 				<div class="project-links">
 					<a data-project-repository hidden>GitHub repository</a>
 					<a data-project-demo hidden>Live demo</a>
+					<a class="project-linkedin" data-project-linkedin hidden>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path fill="currentColor" d="M5.3 3a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6ZM3.3 9H7v12H3.3V9Zm6.1 0H13v1.6h.1a4 4 0 0 1 3.6-1.9c3.8 0 4.5 2.5 4.5 5.7V21h-3.7v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v6H9.4V9Z" />
+						</svg>
+						<span>View LinkedIn post</span>
+					</a>
+					<a data-project-article hidden>Read the technical article</a>
 				</div>
 				<details>
 					<summary>View Details</summary>

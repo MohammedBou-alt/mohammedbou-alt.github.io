@@ -71,8 +71,8 @@
   ],
   "about": [
     {
-      "en": "I hold a diploma in Technicien Spécialisé en Infrastructure Digitale, option Systèmes et Réseaux from OFPPT — ISTA Zenata. I am currently an IT Network and Infrastructure Intern at LPN — Librairie Papeterie Nationale.",
-      "fr": "Je suis titulaire du diplôme de Technicien Spécialisé en Infrastructure Digitale, option Systèmes et Réseaux délivré par l’OFPPT — ISTA Zenata. J’effectue actuellement un stage en réseaux et infrastructure informatique chez LPN — Librairie Papeterie Nationale."
+      "en": "I hold a diploma in Technicien Spécialisé en Infrastructure Digitale, option Systèmes et Réseaux from OFPPT — ISTA Zenata.",
+      "fr": "Je suis titulaire du diplôme de Technicien Spécialisé en Infrastructure Digitale, option Systèmes et Réseaux délivré par l’OFPPT — ISTA Zenata."
     },
     {
       "en": "I develop my technical skills through hands-on infrastructure projects, with a focus on networking, server administration, virtualization, cybersecurity, and automation.",
@@ -85,5 +85,6 @@
     "linkedin": "https://www.linkedin.com/in/mohamed-bouchalgua-aa5b9a386"
   },
   "profile": "/assets/1788697899056.jpg",
+  "logo": "/assets/branding/personal-logo.png",
   "cv": "/assets/cv.pdf"
 }

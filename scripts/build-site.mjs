@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, copyFile, lstat, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -45,52 +46,108 @@ function timeline(values, render) {
     return items(values).map(value => '<li class="timeline-entry">' + render(value) + '</li>').join('');
 }
 
+function dateMarkup(value) {
+    if (typeof value !== 'string' || !/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(value)) return '';
+    const iso = value.length === 4 ? value + '-01-01' : value.length === 7 ? value + '-01' : value;
+    const parsed = new Date(iso + 'T00:00:00Z');
+    if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== iso) return '';
+    const precision = value.length === 4 ? {} : value.length === 7 ? { month: 'long' } : { month: 'long', day: 'numeric' };
+    const label = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'UTC', ...precision }).format(parsed);
+    return '<time datetime="' + value + '">' + escape(label) + '</time>';
+}
+
 function period(start, end, current = false) {
-    const date = value => {
-        if (typeof value !== 'string' || !/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(value)) return '';
-        const iso = value.length === 4 ? value + '-01-01' : value.length === 7 ? value + '-01' : value;
-        const parsed = new Date(iso + 'T00:00:00Z');
-        if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== iso) return '';
-        const precision = value.length === 4 ? {} : value.length === 7 ? { month: 'long' } : { month: 'long', day: 'numeric' };
-        const label = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'UTC', ...precision }).format(parsed);
-        return '<time datetime="' + value + '">' + escape(label) + '</time>';
-    };
-    const label = [date(start), current ? 'Present' : date(end)].filter(Boolean).join(' – ');
+    const label = [dateMarkup(start), current ? 'Present' : dateMarkup(end)].filter(Boolean).join(' – ');
     return label ? '<p class="experience-period">' + label + '</p>' : '';
 }
 
+function activeExperience(item) {
+    const today = new Date().toISOString().slice(0, 10);
+    return item.current === true && Boolean(dateMarkup(item.start)) && item.start <= today.slice(0, item.start.length) &&
+        (!item.end || (Boolean(dateMarkup(item.end)) && item.end >= today.slice(0, item.end.length)));
+}
+
+function biography(paragraph, qualifications) {
+    const copy = english(paragraph);
+    if (!copy) return '';
+    const focus = qualifications.find(term => copy.includes(term));
+    if (!focus) return tag('p', copy);
+    const offset = copy.indexOf(focus);
+    return '<p>' + escape(copy.slice(0, offset)) + '<strong>' + escape(focus) + '</strong>' + escape(copy.slice(offset + focus.length)) + '</p>';
+}
+
+function organization(content, logo) {
+    const file = media(logo);
+    if (!file) return content;
+    return '<div class="organization-brand"><div class="organization-copy">' + content + '</div>' +
+        '<img class="organization-logo" src="' + escape(file) + '" alt="" loading="lazy" decoding="async"></div>';
+}
+
 function experience(item) {
-    return period(item.start, item.end, item.current === true) + tag('h3', english(item.position)) +
-        tag('p', [text(item.company), english(item.location)].filter(Boolean).join(' · ')) +
+    const active = activeExperience(item);
+    const internship = /^internship$/i.test(english(item.employmentType)) || /^stage$/i.test(text(item.employmentType?.fr));
+    const status = active ? '<span class="experience-status">' + (internship ? 'Current internship' : 'Current role') + '</span>' : '';
+    const date = period(item.start, item.end, active);
+    const timeline = date || status ? '<div class="experience-meta">' + date + status + '</div>' : '';
+    const company = text(item.company);
+    const location = english(item.location);
+    const place = [company ? '<strong>' + escape(company) + '</strong>' : '', escape(location)].filter(Boolean).join(' · ');
+    const groups = [{ title: { en: "Responsibilities" }, items: item.responsibilities }, ...items(item.learning)];
+    const topics = groups.map(group => {
+        const entries = list(group.items);
+        if (!entries) return '';
+        const icon = learningIcons.get(group.tone);
+        const tone = icon ? ' data-topic-tone="' + group.tone + '"' : '';
+        return '<div class="experience-topic"' + tone + '><div class="experience-topic-heading">' + (icon || '') +
+            tag('h4', english(group.title)) + '</div>' + entries + '</div>';
+    }).join('');
+    const heading = tag('h3', english(item.position)) + (place ? '<p class="experience-company">' + place + '</p>' : '');
+    return timeline + organization(heading, item.logo) +
         tag('p', [english(item.employmentType), english(item.department)].filter(Boolean).join(' · ')) +
-        tag('p', english(item.description)) + (list(item.responsibilities) ? '<h4>Responsibilities</h4>' + list(item.responsibilities) : '') +
-        items(item.learning).map(group => tag('h4', english(group.title)) + list(group.items)).join('');
+        tag('p', english(item.description)) + (topics ? '<div class="experience-topics">' + topics + '</div>' : '');
 }
 
 function linkNavigation(url) {
     return opensInNewTab(url) ? ' target="_blank" rel="noopener noreferrer"' : '';
 }
 
+function linkedinPost(value) {
+    const address = https(value);
+    return /^https:\/\/(?:www\.linkedin\.com|linkedin\.com|lnkd\.in)\/[^/?#]/.test(address) ? address : '';
+}
+
+function previewFor(file) {
+    return imagePreviews[file.replace(/^\//, '')]?.src || file;
+}
+
 function project(item) {
     const repository = https(item.repository);
     const demo = https(item.demo);
+    const linkedin = linkedinPost(item.linkedin);
     const link = (url, label) => url ? '<a href="' + escape(url) + '"' + linkNavigation(url) + '>' + label + '</a>' : '';
     const details = list(item.details);
     const shots = items(item.screenshots).filter(shot => media(shot.image));
-    const cover = media(item.cover);
+    const logoCover = item.usePersonalLogo === true && personalLogo;
+    const cover = logoCover || media(item.cover);
     const position = shots.findIndex(shot => media(shot.image) === cover);
-    const shot = position >= 0 ? shots[position] : cover ? { image: cover } : shots[0];
+    const featured = repository === featuredRepository;
+    const shot = featured && architecture ? { image: architecture, title: { en: "Lab network architecture" } } : logoCover ? { image: logoCover, title: { en: "Portfolio logo" } } : position >= 0 ? shots[position] : cover ? { image: cover } : shots[0];
+    const imageSet = imagePreviews[media(shot?.image)];
+    const responsive = imageSet?.srcset ? ' srcset="' + escape(imageSet.srcset) + '" sizes="' + escape(imageSet.sizes) + '"' : '';
     const shotTitle = english(shot?.title) || 'Screenshot ' + (Math.max(position, 0) + 1);
     const preview = shot
-        ? '<figure class="project-gallery static-gallery"><div class="gallery-stage"><img src="' + escape(media(shot.image)) +
-            '" alt="' + escape(shotTitle + ' — ' + english(item.title)) + '" width="640" height="360" loading="lazy" decoding="async"></div>' +
+        ? '<figure class="project-gallery static-gallery"><div class="gallery-stage"><img src="' + escape(previewFor(media(shot.image))) + '"' + responsive +
+            ' alt="' + escape(shotTitle + ' — ' + english(item.title)) + '" width="640" height="360" ' + (featured ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async"></div>' +
             '<figcaption class="gallery-caption">' + tag('strong', shotTitle) + tag('p', english(shot.description)) + '</figcaption></figure>'
         : '<div class="project-preview"><span>Screenshot placeholder</span></div>';
     return preview + '<div class="project-content">' +
+        (featured ? '<p class="featured-label">Featured infrastructure project</p>' : '') +
         (english(item.status) ? '<p class="project-status">' + escape(english(item.status)) + '</p>' : '') + tag('h3', english(item.title)) +
         tag('p', english(item.description)) + list(item.technologies, 'skill-tags') +
-        '<div class="project-links">' + link(repository, 'GitHub repository') + link(demo, 'Live demo') + '</div>' +
-        (details ? '<details><summary>View Details</summary>' + details + '</details>' : '') + '</div>';
+        '<div class="project-links">' + link(repository, featured ? 'GitHub documentation' : 'GitHub repository') + link(demo, 'Live demo') +
+        (linkedin ? '<a class="project-linkedin" href="' + escape(linkedin) + '"' + linkNavigation(linkedin) + '>' + linkedinIcon + '<span>View LinkedIn post</span></a>' : '') +
+        (featured && infrastructureArticle ? '<a href="/blog/' + infrastructureArticle.slug + '/">Read the technical article</a>' : '') + '</div>' +
+        (details ? '<details><summary>' + (featured ? 'View project' : 'View Details') + '</summary>' + details + '</details>' : '') + '</div>';
 }
 
 const read = async file => JSON.parse(await readFile(path.join(source, file), 'utf8'));
@@ -126,16 +183,107 @@ function verifyMedia(file, buffer) {
         : extension === '.png' ? buffer.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))
         : buffer.subarray(0, 3).equals(Buffer.from('ffd8ff', 'hex'));
     const limit = (extension === '.pdf' ? 5 : 2) * 1024 * 1024;
-    if (!good || buffer.length > limit) throw new Error('Invalid format or oversized public asset: ' + file);
+    const complete = !certificatePdfs.has(file) || buffer.subarray(-1024).includes(Buffer.from('%%EOF'));
+    if (!good || !complete || buffer.length > limit) throw new Error('Invalid format or oversized public asset: ' + file);
+}
+
+function certificateAsset(value, pdf = false) {
+    if (value === undefined || value === null || value === '') return '';
+    const file = media(value, pdf);
+    if (!file) throw new Error('Certificate ' + (pdf ? 'PDF' : 'image') + ' must be a supported local asset.');
+    return file;
+}
+
+const certificates = items(certs).map(item => ({
+    ...item, image: certificateAsset(item.image), pdf: certificateAsset(item.pdf, true),
+}));
+
+const certificatePdfs = new Set(certificates.map(item => item.pdf).filter(Boolean));
+
+function certificate(item) {
+    const title = english(item.title);
+    const credential = https(item.credential);
+    const preview = item.image ? '<div class="certificate-media"><img src="' + escape(item.image) +
+        '" alt="' + escape('Course completion certificate: ' + title) + '" loading="lazy" decoding="async"></div>' : '';
+    const imageLink = item.image ? '<a class="certificate-view" href="' + escape(item.image) +
+        '" aria-label="' + escape('View certificate: ' + title) + '">View certificate</a>' : '';
+    const pdf = item.pdf ? '<a href="' + escape(item.pdf) + '" target="_blank" rel="noopener noreferrer">Open PDF in a new tab</a>' : '';
+    const verification = credential ? '<a href="' + escape(credential) + '"' + linkNavigation(credential) + '>View credential</a>' : '';
+    const actions = imageLink + pdf + verification;
+    return '<li class="certificate-card">' + preview + '<div class="certificate-content"><div class="certificate-meta">' +
+        tag('span', english(item.category)) + dateMarkup(item.date) + '</div>' + tag('h3', title) + tag('p', english(item.issuer)) +
+        (actions ? '<div class="certificate-actions">' + actions + '</div>' : '') + '</div></li>';
 }
 
 const portrait = media(profile.profile);
+const personalLogo = media(profile.logo);
+if (text(profile.logo) && !/\.png$/i.test(personalLogo)) throw new Error('The personal logo must be a local PNG image.');
 const cv = media(profile.cv, true);
 const blog = await prepareBlog(source, profile, media);
-const portfolioAssets = new Set([portrait, cv, ...projects.flatMap(project =>
+const featuredRepository = 'https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab';
+const infrastructureArticle = blog.articles.find(article => article.slug === 'network-segmentation-pfsense-vlans');
+const diagram = 'assets/blog/network-architecture.jpeg';
+const architecture = media(diagram);
+const portfolioAssets = new Set([portrait, personalLogo, cv, architecture, ...projects.flatMap(project =>
     [media(project.cover), ...(Array.isArray(project.screenshots) ? project.screenshots.map(shot => media(shot?.image)) : [])]),
-    ...certs.map(item => media(item.image))]);
-const publishedAssets = assets.filter(file => !file.startsWith('assets/blog/') || blog.usedMedia.has(file) || portfolioAssets.has(file));
+    ...certificates.flatMap(item => [item.image, item.pdf]),
+    ...items(education).map(item => media(item.logo)), ...items(work).map(item => media(item.logo))]);
+// Use the smaller display versions while their CMS originals match the source images.
+const previewSources = {
+  "assets/branding/personal-logo.png": [
+    "personal-logo.webp",
+    "b432f5b961b6c3c1bfd9594344ff359b74e9c5bfc8006896f6f0172606641889"
+  ],
+  "assets/1788697899056.jpg": [
+    "profile-336.webp",
+    "48d4e8ad93b3a7111724a199cba4474ece39d8b50cbd34b923c2de37df445898",
+    { small: "profile-280.webp", width: 280, large: 336, original: 400, sizes: "(max-width: 28rem) calc(100vw - 3.65rem), 400px" }
+  ],
+  "assets/blog/network-architecture.jpeg": [
+    "network-architecture.webp",
+    "b3b7e5030a2ba1a7da0ed6b5f7960e7f5431b787eb5e08abd9f923fd4eca1ed4",
+    { small: "network-architecture-small.webp", thumbnail: "network-architecture-thumb.webp", width: 640, large: 960, sizes: "(max-width: 59rem) calc(100vw - 4rem), (max-width: 82rem) 55vw, 44rem" }
+  ],
+  "assets/blog/architecture-reseau-proxmox-en-neon.png": [
+    "pfsense-article.webp",
+    "c84c55760e2152882d15ec1dc64346c81b0f54ba4fa7c3969d21396e3abcffff"
+  ],
+  "assets/projects/portfolio/screenshot-01.webp": [
+    "portfolio-project.webp",
+    "29c3ed0f187a21efdae129ffc15bec156b523e4836a53beaa9b077782ae9c9c5",
+    { small: "portfolio-project-small.webp", thumbnail: "portfolio-project-thumb.webp", width: 560, large: 960, sizes: "(max-width: 52rem) calc(100vw - 3rem), (max-width: 82rem) 41vw, 33rem" }
+  ]
+};
+const imagePreviews = Object.create(null);
+const activePreviews = new Set();
+for (const [file, [previewName, expectedHash, variants]] of Object.entries(previewSources)) {
+    const preview = media('assets/previews/' + previewName);
+    if (!media(file) || !preview || !(blog.usedMedia.has(file) || portfolioAssets.has(file))) continue;
+    const original = await readFile(path.join(source, file));
+    if (createHash('sha256').update(original).digest('hex') !== expectedHash) continue;
+    const image = { src: preview };
+    if (variants) {
+        const small = media('assets/previews/' + variants.small);
+        if (small) {
+            image.srcset = small + ' ' + variants.width + 'w, ' + preview + ' ' + variants.large + 'w';
+            if (variants.original) image.srcset += ', ' + file + ' ' + variants.original + 'w';
+            image.sizes = variants.sizes;
+            activePreviews.add(small);
+        }
+    }
+    const thumbnail = variants?.thumbnail && media("assets/previews/" + variants.thumbnail);
+    if (thumbnail) {
+        image.thumbnail = thumbnail;
+        activePreviews.add(thumbnail);
+    }
+    imagePreviews[file] = image;
+    activePreviews.add(preview);
+}
+const publishedAssets = assets.filter(file => {
+    if (file.startsWith('assets/previews/')) return activePreviews.has(file);
+    if (/^assets\/(?:certificates|organizations|branding)\//.test(file)) return portfolioAssets.has(file);
+    return !file.startsWith('assets/blog/') || blog.usedMedia.has(file) || portfolioAssets.has(file);
+});
 const name = text(profile.name);
 const headline = english(profile.homepage.title);
 const title = name + ' | ' + headline.split(' | ')[0] + ' Portfolio';
@@ -175,14 +323,34 @@ const seo = [
     '<script type="application/ld+json">' + json(schema) + '</script>',
 ].join('\n\t');
 
+function latestArticles(articles) {
+    if (!articles.length) return '';
+    const label = (lang, text) => '<span data-home-language="' + lang + '" lang="' + lang + '"' + (lang === 'fr' ? ' hidden' : '') + '>' + escape(text) + '</span>';
+    const cards = articles.slice(0, 3).map(article => '<article><a href="/blog/' + article.slug + '/">' +
+        (article.cover ? '<img src="' + escape('/' + previewFor(article.cover).replace(/^\//, '')) + '" width="320" height="180" loading="lazy" decoding="async" alt="">' : '') +
+        '<div><time datetime="' + article.published + '">' + article.published + '</time><h3>' +
+        label('en', article.title.en) + label('fr', article.title.fr) + '</h3><p>' +
+        label('en', article.summary.en) + label('fr', article.summary.fr) + '</p></div></a></article>').join('');
+    return '<section id="latest-articles" class="latest-articles bento-card" aria-labelledby="latest-title"><div class="latest-heading">' +
+        '<h2 id="latest-title">Latest technical articles</h2><a href="/blog/">Browse the blog</a></div><div class="latest-grid">' + cards + '</div></section>';
+}
+
 let html = await readFile(path.join(source, 'index.html'), 'utf8');
+const linkedinIcon = html.match(/<a[^>]*data-project-linkedin[^>]*>\s*(<svg[\s\S]*?<\/svg>)/)?.[1] ?? '';
+html = html.replace('<body>', '<body data-static-portfolio>');
+html = html.replace('data-featured-project>', 'data-featured-project data-architecture="' + escape(architecture) + '" data-article="' +
+    (infrastructureArticle ? '/blog/' + infrastructureArticle.slug + '/' : '') + '" data-image-previews="' + escape(JSON.stringify(imagePreviews)) + '">');
 function replaceBlock(label, value) {
     const pattern = new RegExp('<!-- ' + label + ':start -->[\\s\\S]*?<!-- ' + label + ':end -->');
     if (!pattern.test(html)) throw new Error('Missing template block: ' + label);
     html = html.replace(pattern, () => '<!-- ' + label + ':start -->' + value + '<!-- ' + label + ':end -->');
 }
+if (personalLogo) {
+    replaceBlock('brand', '<img src="' + escape(previewFor(personalLogo)) + '" width="48" height="48" alt="">');
+}
+html = html.replace('type="image/png">', 'type="image/png">\n\t<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">');
 function fill(name, value) {
-    const pattern = new RegExp('(<(?:ol|div)\\b[^>]*\\bid="portfolio-' + name + '"[^>]*>)(?=</(?:ol|div)>)');
+    const pattern = new RegExp('(<(?:ol|ul|div)\\b[^>]*\\bid="portfolio-' + name + '"[^>]*>)(?=</(?:ol|ul|div)>)');
     if (!pattern.test(html)) throw new Error('Missing portfolio mount: ' + name);
     html = html.replace(pattern, (_all, opening) => opening + value);
 }
@@ -191,6 +359,7 @@ function fillText(id, value) {
     html = html.replace(pattern, (_all, opening) => opening + escape(value));
 }
 replaceBlock('seo', '\n\t' + seo + '\n\t');
+replaceBlock('latest', latestArticles(blog.articles));
 fillText('portfolio-name', name);
 fillText('footer-name', name);
 for (const key of ['title', 'intro', 'location', 'status']) fillText('hero-' + (key === 'title' ? 'role' : key), english(profile.homepage[key]));
@@ -199,13 +368,33 @@ fillText('public-email', text(profile.contact?.email));
 const icons = new Map(Array.from(html.matchAll(/<template data-expertise-icon="([a-z-]+)">([\s\S]*?)<\/template>/g), ([, key, icon]) => [key, icon]));
 fill('expertise', cards(profile.expertise, 'expertise-card', item =>
     (icons.get(item.icon) ?? '') + tag('h3', english(item.title)) + tag('p', english(item.description))));
-fill('about', items(profile.about).map(item => tag('p', english(item))).join(''));
-fill('education', timeline(education, item => period(item.start, item.end) + tag('h3', english(item.school)) + tag('p', english(item.qualification)) + tag('p', english(item.location))));
-fill('skills', cards(skills, 'skill-card', item => tag('h3', english(item.title)) + list(item.technologies, 'skill-tags')));
+const qualifications = items(education).map(item => english(item.qualification).replace(/[.!?]+$/, '')).filter(Boolean);
+fill('about', items(profile.about).map(item => biography(item, qualifications)).join(''));
+fill('education', timeline(education, item => {
+    const details = tag('h3', english(item.school)) +
+        (english(item.qualification) ? '<p class="education-qualification">' + escape(english(item.qualification)) + '</p>' : '') + tag('p', english(item.location));
+    return period(item.start, item.end) + organization(details, item.logo);
+}));
+const skillIcons = new Map(Array.from(html.matchAll(/<template data-skill-icon="([a-z-]+)">([\s\S]*?)<\/template>/g),
+    ([, key, icon]) => [key, icon]));
+fill('skills', items(skills).map(item => {
+    const style = skillIcons.has(item.style) ? item.style : 'neutral';
+    const learning = list(item.learning, 'skill-tags');
+    const heading = '<div class="skill-heading"><span class="skill-icon">' + skillIcons.get(style) + '</span>' + tag('h3', english(item.title)) + '</div>';
+    const learningGroup = learning ? '<div class="skill-learning"><h4>Currently Learning</h4>' + learning + '</div>' : '';
+    return '<article class="skill-card" data-skill-style="' + style + '">' + heading +
+        '<div class="skill-content">' + list(item.technologies, 'skill-tags') + learningGroup + '</div></article>';
+}).join(''));
+const learningIcons = new Map(Array.from(html.matchAll(/<template data-learning-icon="([a-z-]+)">([\s\S]*?)<\/template>/g),
+    ([, key, icon]) => [key, icon]));
 fill('experience', timeline(work, experience));
-fill('projects', cards(projects, 'project-card', project));
-fill('certifications', timeline(certs, item => period(item.date) + tag('h3', english(item.title)) + tag('p', english(item.issuer))));
-if (certs.length) html = html.replace('id="certifications-empty">', 'id="certifications-empty" hidden>').replace('id="portfolio-certifications" hidden', 'id="portfolio-certifications"');
+fill('projects', items(projects).map(item => '<article class="project-card' + (https(item.repository) === featuredRepository ? ' project-featured' : '') + '">' + project(item) + '</article>').join(''));
+fill('certifications', certificates.map(certificate).join(''));
+if (certificates.length) {
+    html = html.replace('id="certifications-empty">', 'id="certifications-empty" hidden>')
+        .replace('id="certifications-intro" hidden', 'id="certifications-intro"')
+        .replace('id="portfolio-certifications" hidden', 'id="portfolio-certifications"');
+}
 if (text(profile.contact?.email)) html = html.replace('id="email-placeholder">', 'id="email-placeholder" hidden>');
 if (profile.homepage.available === true) html = html.replace('id="hero-availability" hidden', 'id="hero-availability"');
 if (cv) html = html.replace(/(id="download-cv"[^>]+) hidden>/, (_all, opening) => opening + ' href="' + escape(cv) + '">');
@@ -218,12 +407,15 @@ for (const [service, url] of Object.entries({ github, linkedin: linkedIn })) {
 if (portrait) {
     html = html.replace('data-photo-slot="profile">', 'data-photo-slot="profile" data-has-image>');
     html = html.replace('data-photo-placeholder aria-hidden="true"', 'data-photo-placeholder aria-hidden="true" hidden');
-    replaceBlock('portrait', '<img class="published-image" src="' + escape(portrait) + '" width="320" height="320" fetchpriority="high" decoding="async" alt="' + escape('Portrait of ' + name) + '">');
+    const display = imagePreviews[portrait];
+    const responsive = display?.srcset ? ' srcset="' + escape(display.srcset) + '" sizes="' + escape(display.sizes) + '"' : '';
+    replaceBlock('portrait', '<img class="published-image" src="' + escape(portrait) + '"' + responsive +
+        ' fetchpriority="high" decoding="async" alt="' + escape('Portrait of ' + name) + '">');
     html = html.replace('<figcaption>Profile photo placeholder</figcaption>', '<figcaption>' + escape(name) + '</figcaption>');
 }
 
 await mkdir(output, { recursive: true });
-for (const file of [...files, ...publishedAssets, 'style.css', 'script.js', 'admin/index.html', 'robots.txt']) {
+for (const file of [...files, ...publishedAssets, 'style.css', 'script.js', 'admin/index.html', 'robots.txt', 'assets/circuit-traces.svg']) {
     const input = path.join(source, file);
     if (!(await lstat(input)).isFile()) throw new Error('Not a regular file: ' + file);
     const target = path.join(output, file);
@@ -236,6 +428,13 @@ for (const file of [...files, ...publishedAssets, 'style.css', 'script.js', 'adm
         await copyFile(input, target);
     }
 }
+const optimizedLogo = personalLogo === 'assets/branding/personal-logo.png' && imagePreviews[personalLogo];
+for (const [icon, optimized] of [['favicon.png', 'personal-favicon.png'], ['apple-touch-icon.png', 'personal-touch-icon.png']]) {
+    const sourceIcon = (optimizedLogo && media('assets/previews/' + optimized)) || personalLogo || 'assets/favicon.png';
+    const image = await readFile(path.join(source, sourceIcon));
+    verifyMedia(sourceIcon, image);
+    await writeFile(path.join(output, 'assets', icon), image);
+}
 await writeFile(path.join(output, 'index.html'), html);
-await blog.write(output);
+await blog.write(output, file => '/' + previewFor(file).replace(/^\//, ''), personalLogo ? '/' + previewFor(personalLogo) : '');
 console.log('Built public portfolio in ' + output);

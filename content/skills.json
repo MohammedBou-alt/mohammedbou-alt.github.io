@@ -4,6 +4,7 @@
       "en": "Networking",
       "fr": "Réseaux"
     },
+    "style": "networking",
     "technologies": [
       {
         "en": "TCP/IP",
@@ -40,6 +41,7 @@
       "en": "Systems Administration",
       "fr": "Administration des systèmes"
     },
+    "style": "systems",
     "technologies": [
       {
         "en": "Windows Server 2019",
@@ -68,6 +70,7 @@
       "en": "Virtualization and Containers",
       "fr": "Virtualisation et conteneurs"
     },
+    "style": "virtualization",
     "technologies": [
       {
         "en": "Proxmox VE",
@@ -96,6 +99,7 @@
       "en": "Monitoring and Infrastructure",
       "fr": "Supervision et infrastructure"
     },
+    "style": "monitoring",
     "technologies": [
       {
         "en": "Pi-hole",
@@ -120,6 +124,7 @@
       "en": "Programming and Automation",
       "fr": "Programmation et automatisation"
     },
+    "style": "programming",
     "technologies": [
       {
         "en": "Python basics",
@@ -132,10 +137,20 @@
       {
         "en": "Bash",
         "fr": "Bash"
+      }
+    ],
+    "learning": [
+      {
+        "en": "HTML",
+        "fr": "HTML"
       },
       {
-        "en": "HTML, CSS, and JavaScript (currently learning)",
-        "fr": "HTML, CSS et JavaScript (en cours d’apprentissage)"
+        "en": "CSS",
+        "fr": "CSS"
+      },
+      {
+        "en": "JavaScript",
+        "fr": "JavaScript"
       }
     ]
   }
