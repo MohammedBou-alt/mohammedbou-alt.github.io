@@ -8,12 +8,19 @@
       "en": "Technicien Spécialisé en Infrastructure Digitale, option Systèmes et Réseaux.",
       "fr": "Technicien Spécialisé en Infrastructure Digitale, option Systèmes et Réseaux."
     },
-    "location": {
-      "en": "",
-      "fr": ""
+    "logo": "/assets/organizations/ofppt-logo.png",
+    "start": "2024",
+    "end": "2026"
+  },
+  {
+    "school": {
+      "en": "Lycée Ain Harrouda",
+      "fr": "Lycée Ain Harrouda"
     },
-    "start": "",
-    "end": "",
-    "logo": "/assets/organizations/ofppt-logo.png"
+    "qualification": {
+      "en": "Baccalaureate – physiques Sciences ",
+      "fr": "Baccalauréat – Sciences physiques"
+    },
+    "end": "2023"
   }
 ]
