@@ -168,11 +168,10 @@
         "fr": "Développement assisté par l’IA avec Codex."
       }
     ],
-    "cover": "/assets/projects/portfolio/screenshot-01.webp",
     "usePersonalLogo": true,
     "screenshots": [
       {
-        "image": "/assets/projects/portfolio/screenshot-01.webp",
+        "image": "/assets/favicon.png",
         "title": {
           "en": "Portfolio",
           "fr": "Portfolio"
