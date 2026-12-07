@@ -1,0 +1,958 @@
+{
+  "enabled": true,
+  "components": [
+    {
+      "id": "proxmox",
+      "group": "physical",
+      "type": "host",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": true,
+      "name": {
+        "en": "Proxmox VE host",
+        "fr": "Hôte Proxmox VE"
+      },
+      "technology": "Proxmox VE",
+      "role": {
+        "en": "Physical lab hypervisor.",
+        "fr": "Hyperviseur physique du laboratoire."
+      },
+      "configuration": {
+        "en": "Runs the lab virtual machines and LXC containers. Its LDAPS dependency on DC01 is an authentication flow.",
+        "fr": "Héberge les machines virtuelles et les conteneurs LXC du laboratoire. Le flux LDAPS vers DC01 sert à l’authentification."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-architecture.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/proxmox/network-bridges.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/firewall-rules.md"
+      ]
+    },
+    {
+      "id": "dc01",
+      "group": "physical",
+      "type": "host",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": true,
+      "name": {
+        "en": "DC01 · Physical server",
+        "fr": "DC01 · Serveur physique"
+      },
+      "technology": "Windows Server 2019",
+      "role": {
+        "en": "Runs AD DS, DNS and DHCP on an independent physical server.",
+        "fr": "Serveur physique indépendant qui héberge AD DS, DNS et DHCP."
+      },
+      "configuration": {
+        "en": "The documented dedicated USB Ethernet link via vmbr2 and the current gateway still require confirmation.",
+        "fr": "La liaison USB Ethernet dédiée documentée via vmbr2 et la passerelle actuelle restent à confirmer."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-architecture.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-addressing.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/active-directory/dhcp-relay.md"
+      ]
+    },
+    {
+      "id": "upstream",
+      "group": "physical",
+      "type": "segment",
+      "status": "configured",
+      "overview": false,
+      "network": true,
+      "services": false,
+      "name": {
+        "en": "Upstream network",
+        "fr": "Réseau amont"
+      },
+      "technology": "Ethernet",
+      "role": {
+        "en": "Connects the lab to the upstream network.",
+        "fr": "Relie le laboratoire au réseau amont."
+      },
+      "configuration": {
+        "en": "The upstream attachment is shown using a logical label. Addressing and administrative details are omitted.",
+        "fr": "Le réseau amont est désigné par un libellé logique. Les adresses et les détails d’administration sont omis."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-architecture.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/proxmox/network-bridges.md"
+      ]
+    },
+    {
+      "id": "vmbr0",
+      "group": "bridges",
+      "type": "bridge",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": false,
+      "name": {
+        "en": "vmbr0 · Upstream",
+        "fr": "vmbr0 · Pont amont"
+      },
+      "technology": "Proxmox Linux bridge",
+      "role": {
+        "en": "Connects the upstream network to pfSense WAN.",
+        "fr": "Relie le réseau amont au WAN pfSense."
+      },
+      "configuration": {
+        "en": "pfSense vtnet0 uses this bridge. The Docker LXC also has an additional upstream interface with separate filtering.",
+        "fr": "L’interface vtnet0 de pfSense utilise ce pont. Le LXC Docker dispose aussi d’une interface amont filtrée séparément."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/proxmox/network-bridges.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/interface-assignments.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/firewall-rules.md"
+      ]
+    },
+    {
+      "id": "pfsense",
+      "group": "bridges",
+      "type": "firewall",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": true,
+      "name": {
+        "en": "pfSense · VM 101",
+        "fr": "pfSense · VM 101"
+      },
+      "technology": "pfSense",
+      "role": {
+        "en": "Routes between lab segments and applies stateful rules.",
+        "fr": "Route le trafic entre les segments et applique des règles à états."
+      },
+      "configuration": {
+        "en": "WAN uses vtnet0. Untagged LAN uses vtnet1, the VLAN trunk uses vtnet2, and the dedicated DC01 segment uses vtnet3. Full isolation has not been audited.",
+        "fr": "Le WAN utilise vtnet0. Le LAN non étiqueté utilise vtnet1, le trunk VLAN utilise vtnet2 et le segment dédié à DC01 utilise vtnet3. L’isolation complète n’a pas été auditée."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/interface-assignments.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/vlan-configuration.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/firewall-rules.md"
+      ]
+    },
+    {
+      "id": "vmbr1",
+      "group": "bridges",
+      "type": "bridge",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": false,
+      "name": {
+        "en": "vmbr1 · VLAN-aware",
+        "fr": "vmbr1 · Compatible VLAN"
+      },
+      "technology": "Proxmox Linux bridge",
+      "role": {
+        "en": "Carries untagged LAN and four tagged VLANs.",
+        "fr": "Transporte le LAN non étiqueté et quatre VLAN étiquetés."
+      },
+      "configuration": {
+        "en": "Two separate pfSense interfaces share vmbr1. vtnet1 carries untagged LAN and vtnet2 carries the tagged trunk.",
+        "fr": "Deux interfaces pfSense distinctes partagent vmbr1. vtnet1 transporte le LAN non étiqueté et vtnet2 transporte le trunk étiqueté."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/proxmox/network-bridges.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/interface-assignments.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/vlan-configuration.md"
+      ]
+    },
+    {
+      "id": "vmbr2",
+      "group": "bridges",
+      "type": "bridge",
+      "status": "unverified",
+      "overview": true,
+      "network": true,
+      "services": false,
+      "name": {
+        "en": "vmbr2 · Dedicated bridge",
+        "fr": "vmbr2 · Pont dédié"
+      },
+      "technology": "Proxmox Linux bridge",
+      "role": {
+        "en": "Documented bridge for the dedicated physical DC01 segment.",
+        "fr": "Pont documenté pour le segment physique dédié à DC01."
+      },
+      "configuration": {
+        "en": "The documented topology uses vtnet3 and USB Ethernet. Confirm the current physical assignment and gateway. This is a dedicated untagged segment.",
+        "fr": "La topologie documentée utilise vtnet3 et une interface USB Ethernet. L’affectation physique et la passerelle actuelles restent à confirmer. Ce segment dédié est non étiqueté."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/proxmox/network-bridges.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/interface-assignments.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-architecture.md"
+      ]
+    },
+    {
+      "id": "lan",
+      "group": "segments",
+      "type": "segment",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": false,
+      "name": {
+        "en": "Untagged LAN",
+        "fr": "LAN non étiqueté"
+      },
+      "technology": "Ethernet",
+      "role": {
+        "en": "Internal untagged network.",
+        "fr": "Réseau interne non étiqueté."
+      },
+      "configuration": {
+        "en": "Uses pfSense vtnet1 through vmbr1. Docker LXC 100 has an additional interface on this LAN.",
+        "fr": "Utilise vtnet1 de pfSense via vmbr1. Le LXC Docker 100 possède une interface supplémentaire sur ce LAN."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/proxmox/network-bridges.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/interface-assignments.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-addressing.md"
+      ]
+    },
+    {
+      "id": "infra",
+      "group": "segments",
+      "type": "segment",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": false,
+      "name": {
+        "en": "VLAN 10 · INFRASTRUCTURE",
+        "fr": "VLAN 10 · INFRASTRUCTURE"
+      },
+      "technology": "IEEE 802.1Q",
+      "role": {
+        "en": "Hosts infrastructure services.",
+        "fr": "Héberge les services d’infrastructure."
+      },
+      "configuration": {
+        "en": "Debian LXC 100 connects to this segment in addition to LAN and upstream.",
+        "fr": "Le LXC Debian 100 est connecté à ce segment ainsi qu’au LAN et au réseau amont."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/vlan-configuration.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/interface-assignments.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/firewall-rules.md"
+      ]
+    },
+    {
+      "id": "clients",
+      "group": "segments",
+      "type": "segment",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": false,
+      "name": {
+        "en": "VLAN 20 · CLIENTS",
+        "fr": "VLAN 20 · CLIENTS"
+      },
+      "technology": "IEEE 802.1Q",
+      "role": {
+        "en": "Connects the lab client.",
+        "fr": "Relie le poste client du laboratoire."
+      },
+      "configuration": {
+        "en": "Zorin OS VM 103 is the documented domain client on this segment.",
+        "fr": "La VM Zorin OS 103 est le poste client du domaine documenté sur ce segment."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/vlan-configuration.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/interface-assignments.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/firewall-rules.md"
+      ]
+    },
+    {
+      "id": "dmz",
+      "group": "segments",
+      "type": "segment",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": false,
+      "name": {
+        "en": "VLAN 30 · WEB_DMZ",
+        "fr": "VLAN 30 · WEB_DMZ"
+      },
+      "technology": "IEEE 802.1Q",
+      "role": {
+        "en": "Separates the web workload in its own VLAN.",
+        "fr": "Place le serveur web dans son propre VLAN."
+      },
+      "configuration": {
+        "en": "Nginx LXC 104 attaches here. Client HTTP/HTTPS access is scoped by the documented firewall policy.",
+        "fr": "Le LXC Nginx 104 est raccordé ici. Les règles documentées limitent l’accès HTTP/HTTPS des clients."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/vlan-configuration.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/interface-assignments.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/firewall-rules.md"
+      ]
+    },
+    {
+      "id": "voip",
+      "group": "segments",
+      "type": "segment",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": false,
+      "name": {
+        "en": "VLAN 40 · VOIP",
+        "fr": "VLAN 40 · VOIP"
+      },
+      "technology": "IEEE 802.1Q",
+      "role": {
+        "en": "Configured telephony segment.",
+        "fr": "Segment de téléphonie configuré."
+      },
+      "configuration": {
+        "en": "Debian VM 102 attaches here. FreePBX is planned and calls have not been validated.",
+        "fr": "La VM Debian 102 est raccordée ici. FreePBX est prévu et les appels n’ont pas été validés."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/vlan-configuration.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/interface-assignments.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/firewall-rules.md"
+      ]
+    },
+    {
+      "id": "docker",
+      "group": "workloads",
+      "type": "container",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": true,
+      "name": {
+        "en": "Docker · LXC 100",
+        "fr": "Docker · LXC 100"
+      },
+      "technology": "Debian 12, Docker Engine and Compose",
+      "role": {
+        "en": "Hosts the lab’s containerized applications.",
+        "fr": "Héberge les applications conteneurisées du laboratoire."
+      },
+      "configuration": {
+        "en": "This is one LXC with interfaces on VLAN 10, untagged LAN and the upstream bridge. Portainer, Pi-hole, Homepage and Beszel run inside it. The additional upstream attachment requires separate filtering.",
+        "fr": "Ce LXC dispose d’interfaces sur le VLAN 10, le LAN non étiqueté et le pont amont. Il héberge Portainer, Pi-hole, Homepage et Beszel. La connexion amont supplémentaire nécessite un filtrage distinct."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-architecture.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/proxmox/network-bridges.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/firewall-rules.md"
+      ]
+    },
+    {
+      "id": "zorin",
+      "group": "workloads",
+      "type": "vm",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": true,
+      "name": {
+        "en": "Zorin OS · VM 103",
+        "fr": "Zorin OS · VM 103"
+      },
+      "technology": "Zorin OS",
+      "role": {
+        "en": "Lab workstation and domain client.",
+        "fr": "Poste de travail du laboratoire et client du domaine."
+      },
+      "configuration": {
+        "en": "Connects to VLAN 20 and depends on DC01 for domain authentication. A DHCP lease via relay was documented for this client.",
+        "fr": "Se connecte au VLAN 20 et dépend de DC01 pour l’authentification au domaine. Un bail DHCP via relais a été documenté pour ce client."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-architecture.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/active-directory/dhcp-relay.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/firewall-rules.md"
+      ]
+    },
+    {
+      "id": "nginx",
+      "group": "workloads",
+      "type": "container",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": false,
+      "name": {
+        "en": "Nginx · LXC 104",
+        "fr": "Nginx · LXC 104"
+      },
+      "technology": "Nginx",
+      "role": {
+        "en": "Web server in the lab DMZ.",
+        "fr": "Serveur web dans la DMZ du laboratoire."
+      },
+      "configuration": {
+        "en": "Connects to VLAN 30. The documented policy permits approved HTTP and HTTPS from intended clients.",
+        "fr": "Se connecte au VLAN 30. La politique documentée autorise les flux HTTP et HTTPS approuvés depuis les clients prévus."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-architecture.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-addressing.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/firewall-rules.md"
+      ]
+    },
+    {
+      "id": "debian",
+      "group": "workloads",
+      "type": "vm",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": true,
+      "name": {
+        "en": "Debian · VM 102",
+        "fr": "Debian · VM 102"
+      },
+      "technology": "Debian",
+      "role": {
+        "en": "Existing VM assigned to the telephony segment.",
+        "fr": "VM existante affectée au segment de téléphonie."
+      },
+      "configuration": {
+        "en": "Connected to VLAN 40. FreePBX is the planned service for this VM.",
+        "fr": "Raccordée au VLAN 40. FreePBX est le service prévu pour cette VM."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-architecture.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/vlan-configuration.md"
+      ]
+    },
+    {
+      "id": "freepbx",
+      "group": "services",
+      "type": "service",
+      "status": "planned",
+      "overview": true,
+      "network": false,
+      "services": true,
+      "name": {
+        "en": "FreePBX",
+        "fr": "FreePBX"
+      },
+      "technology": "FreePBX",
+      "role": {
+        "en": "Planned lab IP telephony service.",
+        "fr": "Service de téléphonie IP prévu pour le laboratoire."
+      },
+      "configuration": {
+        "en": "The project documents the target placement on VM 102 in VLAN 40. Service operation and VoIP calls have not been validated.",
+        "fr": "Le projet prévoit son installation sur la VM 102 dans le VLAN 40. Le fonctionnement du service et les appels VoIP n’ont pas été validés."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-architecture.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-addressing.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/vlan-configuration.md"
+      ]
+    },
+    {
+      "id": "ad-ds",
+      "group": "services",
+      "type": "service",
+      "status": "configured",
+      "overview": false,
+      "network": false,
+      "services": true,
+      "name": {
+        "en": "Active Directory",
+        "fr": "Active Directory"
+      },
+      "technology": "AD DS, LDAPS and Kerberos",
+      "role": {
+        "en": "Provides central identity and domain authentication.",
+        "fr": "Fournit l’identité centralisée et l’authentification au domaine."
+      },
+      "configuration": {
+        "en": "AD DS runs on physical DC01. Documented consumers include the Proxmox host over LDAPS and the Zorin domain client.",
+        "fr": "AD DS fonctionne sur le serveur physique DC01. Ses clients documentés comprennent l’hôte Proxmox via LDAPS et le poste Zorin membre du domaine."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-architecture.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/firewall-rules.md"
+      ]
+    },
+    {
+      "id": "dns",
+      "group": "services",
+      "type": "service",
+      "status": "configured",
+      "overview": false,
+      "network": false,
+      "services": true,
+      "name": {
+        "en": "Windows DNS",
+        "fr": "DNS Windows"
+      },
+      "technology": "Windows Server DNS",
+      "role": {
+        "en": "Provides domain DNS on DC01.",
+        "fr": "Fournit le DNS du domaine sur DC01."
+      },
+      "configuration": {
+        "en": "The firewall policy documents DC01 forwarding DNS traffic to Pi-hole.",
+        "fr": "La politique de pare-feu documente le transfert de requêtes DNS de DC01 vers Pi-hole."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/firewall-rules.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/active-directory/dhcp-relay.md"
+      ]
+    },
+    {
+      "id": "dhcp",
+      "group": "services",
+      "type": "service",
+      "status": "configured",
+      "overview": false,
+      "network": false,
+      "services": true,
+      "name": {
+        "en": "Windows DHCP",
+        "fr": "DHCP Windows"
+      },
+      "technology": "Windows Server DHCP",
+      "role": {
+        "en": "Manages lab client leases on DC01.",
+        "fr": "Gère les baux des clients du laboratoire sur DC01."
+      },
+      "configuration": {
+        "en": "pfSense relays DHCP for intended interfaces. A lease was documented on VLAN 20. WAN relay is disabled, and validation does not extend to every scope.",
+        "fr": "pfSense relaie le DHCP sur les interfaces prévues. Un bail a été documenté sur le VLAN 20. Le relais WAN est désactivé et les autres étendues ne sont pas toutes validées."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/active-directory/dhcp-relay.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/firewall-rules.md"
+      ]
+    },
+    {
+      "id": "pihole",
+      "group": "services",
+      "type": "service",
+      "status": "configured",
+      "overview": false,
+      "network": false,
+      "services": true,
+      "name": {
+        "en": "Pi-hole",
+        "fr": "Pi-hole"
+      },
+      "technology": "Pi-hole",
+      "role": {
+        "en": "Containerized DNS filtering.",
+        "fr": "Filtrage DNS conteneurisé."
+      },
+      "configuration": {
+        "en": "Runs inside Debian LXC 100. The documented policy permits DNS traffic from DC01 to Pi-hole.",
+        "fr": "Fonctionne dans le LXC Debian 100. La politique documentée permet le trafic DNS de DC01 vers Pi-hole."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-architecture.md",
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/firewall-rules.md"
+      ]
+    },
+    {
+      "id": "portainer",
+      "group": "services",
+      "type": "service",
+      "status": "configured",
+      "overview": false,
+      "network": false,
+      "services": true,
+      "name": {
+        "en": "Portainer",
+        "fr": "Portainer"
+      },
+      "technology": "Portainer",
+      "role": {
+        "en": "Container management application.",
+        "fr": "Application de gestion des conteneurs."
+      },
+      "configuration": {
+        "en": "Runs with the Docker applications in Debian LXC 100.",
+        "fr": "S’exécute avec les applications Docker dans le LXC Debian 100."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-architecture.md"
+      ]
+    },
+    {
+      "id": "homepage",
+      "group": "services",
+      "type": "service",
+      "status": "configured",
+      "overview": false,
+      "network": false,
+      "services": true,
+      "name": {
+        "en": "Homepage",
+        "fr": "Homepage"
+      },
+      "technology": "Homepage",
+      "role": {
+        "en": "Dashboard for lab services.",
+        "fr": "Tableau de bord des services du laboratoire."
+      },
+      "configuration": {
+        "en": "Runs as an application in Debian LXC 100.",
+        "fr": "S’exécute comme application dans le LXC Debian 100."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-architecture.md"
+      ]
+    },
+    {
+      "id": "beszel",
+      "group": "services",
+      "type": "service",
+      "status": "configured",
+      "overview": false,
+      "network": false,
+      "services": true,
+      "name": {
+        "en": "Beszel",
+        "fr": "Beszel"
+      },
+      "technology": "Beszel",
+      "role": {
+        "en": "Lab monitoring application.",
+        "fr": "Application de supervision du laboratoire."
+      },
+      "configuration": {
+        "en": "Runs as a Docker application inside Debian LXC 100.",
+        "fr": "S’exécute comme application Docker dans le LXC Debian 100."
+      },
+      "documentation": [
+        "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-architecture.md"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "upstream",
+      "to": "vmbr0",
+      "type": "attachment",
+      "label": {
+        "en": "Upstream bridge attachment",
+        "fr": "Raccordement au pont amont"
+      }
+    },
+    {
+      "from": "vmbr0",
+      "to": "pfsense",
+      "type": "attachment",
+      "label": {
+        "en": "vtnet0 · WAN",
+        "fr": "vtnet0 · WAN"
+      }
+    },
+    {
+      "from": "pfsense",
+      "to": "vmbr1",
+      "type": "attachment",
+      "label": {
+        "en": "vtnet1 · Untagged LAN",
+        "fr": "vtnet1 · LAN non étiqueté"
+      }
+    },
+    {
+      "from": "pfsense",
+      "to": "vmbr1",
+      "type": "tagged",
+      "label": {
+        "en": "vtnet2 · Tagged VLAN trunk",
+        "fr": "vtnet2 · Trunk VLAN étiqueté"
+      }
+    },
+    {
+      "from": "pfsense",
+      "to": "vmbr2",
+      "type": "attachment",
+      "label": {
+        "en": "vtnet3 · Dedicated untagged network",
+        "fr": "vtnet3 · Réseau dédié non étiqueté"
+      }
+    },
+    {
+      "from": "vmbr2",
+      "to": "dc01",
+      "type": "unverified",
+      "label": {
+        "en": "Documented USB Ethernet link · confirm current attachment",
+        "fr": "Liaison USB Ethernet documentée · raccordement actuel à confirmer"
+      }
+    },
+    {
+      "from": "vmbr1",
+      "to": "lan",
+      "type": "attachment",
+      "label": {
+        "en": "Untagged LAN",
+        "fr": "LAN non étiqueté"
+      }
+    },
+    {
+      "from": "vmbr1",
+      "to": "infra",
+      "type": "tagged",
+      "label": {
+        "en": "Tagged VLAN 10",
+        "fr": "VLAN 10 étiqueté"
+      }
+    },
+    {
+      "from": "vmbr1",
+      "to": "clients",
+      "type": "tagged",
+      "label": {
+        "en": "Tagged VLAN 20",
+        "fr": "VLAN 20 étiqueté"
+      }
+    },
+    {
+      "from": "vmbr1",
+      "to": "dmz",
+      "type": "tagged",
+      "label": {
+        "en": "Tagged VLAN 30",
+        "fr": "VLAN 30 étiqueté"
+      }
+    },
+    {
+      "from": "vmbr1",
+      "to": "voip",
+      "type": "tagged",
+      "label": {
+        "en": "Tagged VLAN 40",
+        "fr": "VLAN 40 étiqueté"
+      }
+    },
+    {
+      "from": "infra",
+      "to": "docker",
+      "type": "tagged",
+      "label": {
+        "en": "Primary interface · VLAN 10",
+        "fr": "Interface principale · VLAN 10"
+      }
+    },
+    {
+      "from": "lan",
+      "to": "docker",
+      "type": "attachment",
+      "label": {
+        "en": "Additional interface · untagged LAN",
+        "fr": "Interface supplémentaire · LAN non étiqueté"
+      }
+    },
+    {
+      "from": "vmbr0",
+      "to": "docker",
+      "type": "attachment",
+      "label": {
+        "en": "Additional upstream interface · separately filtered",
+        "fr": "Interface amont supplémentaire · filtrage distinct"
+      }
+    },
+    {
+      "from": "clients",
+      "to": "zorin",
+      "type": "tagged",
+      "label": {
+        "en": "Client interface · VLAN 20",
+        "fr": "Interface client · VLAN 20"
+      }
+    },
+    {
+      "from": "dmz",
+      "to": "nginx",
+      "type": "tagged",
+      "label": {
+        "en": "Web interface · VLAN 30",
+        "fr": "Interface web · VLAN 30"
+      }
+    },
+    {
+      "from": "voip",
+      "to": "debian",
+      "type": "tagged",
+      "label": {
+        "en": "Telephony network interface · VLAN 40",
+        "fr": "Interface réseau de téléphonie · VLAN 40"
+      }
+    },
+    {
+      "from": "proxmox",
+      "to": "pfsense",
+      "type": "hosting",
+      "label": {
+        "en": "Proxmox hosts VM 101",
+        "fr": "Proxmox héberge la VM 101"
+      }
+    },
+    {
+      "from": "proxmox",
+      "to": "docker",
+      "type": "hosting",
+      "label": {
+        "en": "Proxmox hosts LXC 100",
+        "fr": "Proxmox héberge le LXC 100"
+      }
+    },
+    {
+      "from": "proxmox",
+      "to": "zorin",
+      "type": "hosting",
+      "label": {
+        "en": "Proxmox hosts VM 103",
+        "fr": "Proxmox héberge la VM 103"
+      }
+    },
+    {
+      "from": "proxmox",
+      "to": "nginx",
+      "type": "hosting",
+      "label": {
+        "en": "Proxmox hosts LXC 104",
+        "fr": "Proxmox héberge le LXC 104"
+      }
+    },
+    {
+      "from": "proxmox",
+      "to": "debian",
+      "type": "hosting",
+      "label": {
+        "en": "Proxmox hosts VM 102",
+        "fr": "Proxmox héberge la VM 102"
+      }
+    },
+    {
+      "from": "proxmox",
+      "to": "dc01",
+      "type": "dependency",
+      "label": {
+        "en": "LDAPS authentication",
+        "fr": "Authentification LDAPS"
+      }
+    },
+    {
+      "from": "zorin",
+      "to": "dc01",
+      "type": "dependency",
+      "label": {
+        "en": "Domain authentication",
+        "fr": "Authentification au domaine"
+      }
+    },
+    {
+      "from": "dc01",
+      "to": "ad-ds",
+      "type": "hosting",
+      "label": {
+        "en": "AD DS runs on physical DC01",
+        "fr": "AD DS fonctionne sur DC01 physique"
+      }
+    },
+    {
+      "from": "dc01",
+      "to": "dns",
+      "type": "hosting",
+      "label": {
+        "en": "DNS runs on physical DC01",
+        "fr": "Le DNS fonctionne sur DC01 physique"
+      }
+    },
+    {
+      "from": "dc01",
+      "to": "dhcp",
+      "type": "hosting",
+      "label": {
+        "en": "DHCP runs on physical DC01",
+        "fr": "Le DHCP fonctionne sur DC01 physique"
+      }
+    },
+    {
+      "from": "dns",
+      "to": "pihole",
+      "type": "dependency",
+      "label": {
+        "en": "Documented DNS forwarding",
+        "fr": "Transfert DNS documenté"
+      }
+    },
+    {
+      "from": "zorin",
+      "to": "pfsense",
+      "type": "dependency",
+      "label": {
+        "en": "Client DHCP exchange on VLAN 20",
+        "fr": "Échange DHCP du client sur le VLAN 20"
+      }
+    },
+    {
+      "from": "pfsense",
+      "to": "dhcp",
+      "type": "dependency",
+      "label": {
+        "en": "DHCP relay to Windows DHCP",
+        "fr": "Relais vers le DHCP Windows"
+      }
+    },
+    {
+      "from": "docker",
+      "to": "pihole",
+      "type": "hosting",
+      "label": {
+        "en": "Pi-hole runs in LXC 100",
+        "fr": "Pi-hole fonctionne dans le LXC 100"
+      }
+    },
+    {
+      "from": "docker",
+      "to": "portainer",
+      "type": "hosting",
+      "label": {
+        "en": "Portainer runs in LXC 100",
+        "fr": "Portainer fonctionne dans le LXC 100"
+      }
+    },
+    {
+      "from": "docker",
+      "to": "homepage",
+      "type": "hosting",
+      "label": {
+        "en": "Homepage runs in LXC 100",
+        "fr": "Homepage fonctionne dans le LXC 100"
+      }
+    },
+    {
+      "from": "docker",
+      "to": "beszel",
+      "type": "hosting",
+      "label": {
+        "en": "Beszel runs in LXC 100",
+        "fr": "Beszel fonctionne dans le LXC 100"
+      }
+    },
+    {
+      "from": "debian",
+      "to": "freepbx",
+      "type": "planned",
+      "label": {
+        "en": "Planned deployment on VM 102",
+        "fr": "Déploiement prévu sur la VM 102"
+      }
+    }
+  ]
+}
