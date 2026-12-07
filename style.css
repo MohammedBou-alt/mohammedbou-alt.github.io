@@ -1811,3 +1811,19 @@ body main :is(.expertise-grid, .skills-grid, #portfolio-about, .contact-layout) 
   block-size: 5rem;
   object-position: center;
 }
+
+.project-architecture-link {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 2.75rem;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  padding: .45rem .85rem;
+  border-radius: .45rem;
+  font-size: var(--font-meta);
+  line-height: 1.35;
+}
+.project-content .project-architecture-link { margin-block: .35rem .75rem; }
+.project-architecture-link[hidden] { display: none; }
+.blog-architecture-link { margin: 1rem 0 0; }

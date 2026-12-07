@@ -637,3 +637,131 @@ content:
         label: Draft
       - value: published
         label: Published
+
+- name: infrastructure_architecture
+  label: Infrastructure Architecture Explorer
+  type: file
+  path: content/architecture.json
+  format: json
+  fields:
+  - name: enabled
+    label: Show the architecture explorer
+    type: boolean
+    default: false
+    description: The repository is public. Use logical labels and keep private infrastructure details out of this file.
+  - name: components
+    label: Components
+    type: object
+    list:
+      min: 1
+      max: 36
+      collapsible:
+        collapsed: true
+        summary: '{id}'
+    fields:
+    - name: id
+      label: Unique component ID
+      type: string
+      required: true
+      description: Lowercase letters, numbers and hyphens. Update affected connection endpoints if you rename an ID.
+      pattern:
+        regex: '^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$'
+        message: Start with a lowercase letter and use only lowercase letters, numbers or hyphens.
+    - name: name
+      label: Component name
+      component: required_line
+      description: Up to 68 characters in each language.
+    - name: technology
+      label: Technology
+      type: string
+      required: true
+      options:
+        maxlength: 100
+    - name: role
+      label: Infrastructure role
+      component: required_text
+      description: Up to 240 characters in each language.
+    - name: configuration
+      label: Documented configuration
+      component: required_text
+      description: Up to 800 plain-text characters in each language. Exclude addresses, internal domains, credentials, and administration endpoints.
+    - name: group
+      label: Diagram group
+      type: select
+      required: true
+      options:
+        values: [physical, bridges, segments, workloads, services]
+    - name: type
+      label: Component type
+      type: select
+      required: true
+      options:
+        values: [host, firewall, bridge, segment, vm, container, service]
+    - name: status
+      label: Implementation status
+      type: select
+      required: true
+      options:
+        values: [configured, planned, unverified]
+    - name: overview
+      label: Show in Infrastructure overview
+      type: boolean
+      default: false
+    - name: network
+      label: Show in Network architecture
+      type: boolean
+      default: false
+    - name: services
+      label: Show in Services and dependencies
+      type: boolean
+      default: false
+    - name: documentation
+      label: Source documentation
+      type: select
+      required: false
+      options:
+        multiple: true
+        max: 6
+        values:
+        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-architecture.md
+          label: architecture/network-architecture.md
+        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-addressing.md
+          label: architecture/network-addressing.md
+        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/proxmox/network-bridges.md
+          label: proxmox/network-bridges.md
+        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/interface-assignments.md
+          label: pfsense/interface-assignments.md
+        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/vlan-configuration.md
+          label: pfsense/vlan-configuration.md
+        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/firewall-rules.md
+          label: pfsense/firewall-rules.md
+        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/active-directory/dhcp-relay.md
+          label: active-directory/dhcp-relay.md
+  - name: connections
+    label: Connections
+    type: object
+    list:
+      max: 96
+      collapsible:
+        collapsed: true
+        summary: '{from} → {to}'
+    required: false
+    fields:
+    - name: from
+      label: From component ID
+      type: string
+      required: true
+    - name: to
+      label: To component ID
+      type: string
+      required: true
+    - name: type
+      label: Connection type
+      type: select
+      required: true
+      options:
+        values: [attachment, tagged, hosting, dependency, planned, unverified]
+    - name: label
+      label: Documented connection label
+      component: required_line
+      description: Up to 180 characters in each language.

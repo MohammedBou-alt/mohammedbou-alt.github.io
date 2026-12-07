@@ -17,6 +17,7 @@ const frenchDictionary = {
     "Featured infrastructure project": "Projet d’infrastructure à la une",
     "View project": "Voir le projet",
     "GitHub documentation": "Documentation GitHub",
+    "Explore Interactive Architecture": "Explorer l’architecture interactive",
     "Read the technical article": "Lire l’article technique",
     "Lab network architecture": "Architecture réseau du laboratoire",
     "Latest technical articles": "Derniers articles techniques",
@@ -914,6 +915,11 @@ function renderProject(item, retainedImage) {
         card.querySelector(".featured-label").hidden = false;
         card.querySelector("summary").textContent = translate("View project");
         card.querySelector("[data-project-repository]").textContent = translate("GitHub documentation");
+        if (featuredProject?.explorer) {
+            const explorer = card.querySelector("[data-project-explorer]");
+            explorer.href = featuredProject.explorer;
+            explorer.hidden = false;
+        }
         if (featuredProject?.article) {
             const article = card.querySelector("[data-project-article]");
             article.href = featuredProject.article;

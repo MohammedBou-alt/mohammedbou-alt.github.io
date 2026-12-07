@@ -3,6 +3,8 @@ import { mkdir, readFile, writeFile, copyFile, lstat, readdir } from 'node:fs/pr
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { opensInNewTab, prepareBlog } from './build-blog.mjs';
+import { architecturePath, readArchitecture } from './architecture-model.mjs';
+import { writeArchitecture } from './build-architecture.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.resolve(process.argv[2] ?? root);
@@ -144,6 +146,7 @@ function project(item) {
         (featured ? '<p class="featured-label">Featured infrastructure project</p>' : '') +
         (english(item.status) ? '<p class="project-status">' + escape(english(item.status)) + '</p>' : '') + tag('h3', english(item.title)) +
         tag('p', english(item.description)) + list(item.technologies, 'skill-tags') +
+        (featured && explorerRoute ? '<a class="hero-button project-architecture-link" href="' + explorerRoute + '">Explore Interactive Architecture</a>' : '') +
         '<div class="project-links">' + link(repository, featured ? 'GitHub documentation' : 'GitHub repository') + link(demo, 'Live demo') +
         (linkedin ? '<a class="project-linkedin" href="' + escape(linkedin) + '"' + linkNavigation(linkedin) + '>' + linkedinIcon + '<span>View LinkedIn post</span></a>' : '') +
         (featured && infrastructureArticle ? '<a href="/blog/' + infrastructureArticle.slug + '/">Read the technical article</a>' : '') + '</div>' +
@@ -220,6 +223,8 @@ const personalLogo = media(profile.logo);
 if (text(profile.logo) && !/\.png$/i.test(personalLogo)) throw new Error('The personal logo must be a local PNG image.');
 const cv = media(profile.cv, true);
 const blog = await prepareBlog(source, profile, media);
+const topology = await readArchitecture(source);
+const explorerRoute = topology ? architecturePath : '';
 const featuredRepository = 'https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab';
 const infrastructureArticle = blog.articles.find(article => article.slug === 'network-segmentation-pfsense-vlans');
 const diagram = 'assets/blog/network-architecture.jpeg';
@@ -339,7 +344,8 @@ let html = await readFile(path.join(source, 'index.html'), 'utf8');
 const linkedinIcon = html.match(/<a[^>]*data-project-linkedin[^>]*>\s*(<svg[\s\S]*?<\/svg>)/)?.[1] ?? '';
 html = html.replace('<body>', '<body data-static-portfolio>');
 html = html.replace('data-featured-project>', 'data-featured-project data-architecture="' + escape(architecture) + '" data-article="' +
-    (infrastructureArticle ? '/blog/' + infrastructureArticle.slug + '/' : '') + '" data-image-previews="' + escape(JSON.stringify(imagePreviews)) + '">');
+    (infrastructureArticle ? '/blog/' + infrastructureArticle.slug + '/' : '') + '" data-explorer="' + explorerRoute +
+    '" data-image-previews="' + escape(JSON.stringify(imagePreviews)) + '">');
 function replaceBlock(label, value) {
     const pattern = new RegExp('<!-- ' + label + ':start -->[\\s\\S]*?<!-- ' + label + ':end -->');
     if (!pattern.test(html)) throw new Error('Missing template block: ' + label);
@@ -436,5 +442,7 @@ for (const [icon, optimized] of [['favicon.png', 'personal-favicon.png'], ['appl
     await writeFile(path.join(output, 'assets', icon), image);
 }
 await writeFile(path.join(output, 'index.html'), html);
-await blog.write(output, file => '/' + previewFor(file).replace(/^\//, ''), personalLogo ? '/' + previewFor(personalLogo) : '');
+const brandLogo = personalLogo ? '/' + previewFor(personalLogo) : '';
+await writeArchitecture(source, output, topology, { name, logo: brandLogo }, canonical + (previewFor(architecture) || 'assets/favicon.png'));
+await blog.write(output, file => '/' + previewFor(file).replace(/^\//, ''), { brandLogo, explorerRoute });
 console.log('Built public portfolio in ' + output);
