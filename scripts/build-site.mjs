@@ -133,7 +133,7 @@ function project(item) {
     const cover = logoCover || media(item.cover);
     const position = shots.findIndex(shot => media(shot.image) === cover);
     const featured = repository === featuredRepository;
-    const shot = featured && architecture ? { image: architecture, title: { en: "Lab network architecture" } } : logoCover ? { image: logoCover, title: { en: "Portfolio logo" } } : position >= 0 ? shots[position] : cover ? { image: cover } : shots[0];
+    const shot = position >= 0 ? shots[position] : logoCover ? { image: logoCover, title: { en: "Portfolio logo" } } : cover ? { image: cover } : shots[0];
     const imageSet = imagePreviews[media(shot?.image)];
     const responsive = imageSet?.srcset ? ' srcset="' + escape(imageSet.srcset) + '" sizes="' + escape(imageSet.sizes) + '"' : '';
     const shotTitle = english(shot?.title) || 'Screenshot ' + (Math.max(position, 0) + 1);
@@ -227,9 +227,7 @@ const topology = await readArchitecture(source);
 const explorerRoute = topology ? architecturePath : '';
 const featuredRepository = 'https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab';
 const infrastructureArticle = blog.articles.find(article => article.slug === 'network-segmentation-pfsense-vlans');
-const diagram = 'assets/blog/network-architecture.jpeg';
-const architecture = media(diagram);
-const portfolioAssets = new Set([portrait, personalLogo, cv, architecture, ...projects.flatMap(project =>
+const portfolioAssets = new Set([portrait, personalLogo, cv, ...projects.flatMap(project =>
     [media(project.cover), ...(Array.isArray(project.screenshots) ? project.screenshots.map(shot => media(shot?.image)) : [])]),
     ...certificates.flatMap(item => [item.image, item.pdf]),
     ...items(education).map(item => media(item.logo)), ...items(work).map(item => media(item.logo))]);
@@ -346,7 +344,7 @@ function latestArticles(articles) {
 let html = await readFile(path.join(source, 'index.html'), 'utf8');
 const linkedinIcon = html.match(/<a[^>]*data-project-linkedin[^>]*>\s*(<svg[\s\S]*?<\/svg>)/)?.[1] ?? '';
 html = html.replace('<body>', '<body data-static-portfolio>');
-html = html.replace('data-featured-project>', 'data-featured-project data-architecture="' + escape(architecture) + '" data-article="' +
+html = html.replace('data-featured-project>', 'data-featured-project data-article="' +
     (infrastructureArticle ? '/blog/' + infrastructureArticle.slug + '/' : '') + '" data-explorer="' + explorerRoute +
     '" data-image-previews="' + escape(JSON.stringify(imagePreviews)) + '">');
 function replaceBlock(label, value) {

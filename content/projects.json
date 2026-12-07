@@ -61,14 +61,14 @@
       }
     ],
     "repository": "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab",
-    "cover": "/assets/projects/proxmox/screenshot-01.webp",
+    "cover": "/assets/blog/network-architecture.jpeg",
     "usePersonalLogo": false,
     "screenshots": [
       {
-        "image": "/assets/projects/proxmox/screenshot-01.webp",
+        "image": "/assets/blog/network-architecture.jpeg",
         "title": {
-          "en": "proxmox",
-          "fr": "proxmox"
+          "en": "Lab network architecture",
+          "fr": "Architecture réseau du laboratoire"
         }
       }
     ]
@@ -168,16 +168,8 @@
         "fr": "Développement assisté par l’IA avec Codex."
       }
     ],
-    "cover": "/assets/logo.png",
+    "cover": "",
     "usePersonalLogo": true,
-    "screenshots": [
-      {
-        "image": "/assets/logo.png",
-        "title": {
-          "en": "Portfolio",
-          "fr": "Portfolio"
-        }
-      }
-    ]
+    "screenshots": []
   }
 ]

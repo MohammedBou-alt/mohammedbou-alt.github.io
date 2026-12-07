@@ -19,7 +19,6 @@ const frenchDictionary = {
     "GitHub documentation": "Documentation GitHub",
     "Explore Interactive Architecture": "Explorer l’architecture interactive",
     "Read the technical article": "Lire l’article technique",
-    "Lab network architecture": "Architecture réseau du laboratoire",
     "Latest technical articles": "Derniers articles techniques",
     "Browse the blog": "Consulter le blog",
     "Skip to main content": "Aller au contenu principal",
@@ -901,15 +900,11 @@ function renderProject(item, retainedImage) {
     card.querySelector("details").hidden = !card.querySelector("details li");
     const slides = (item.screenshots || []).filter((shot) => shot.file);
     const featured = httpsLink(item.repository) === featuredRepository;
-    const image = featured ? featuredProject?.architecture : "";
     if (item.cover && !slides.some(shot => shot.file === item.cover)) slides.unshift({ file: item.cover });
-    if (image && !slides.some(shot => shot.file === image)) {
-        slides.unshift({ file: image, title: { en: "Lab network architecture", fr: "Architecture réseau du laboratoire" } });
-    }
     if (item.logoCover && !slides.some(shot => shot.file === item.logoCover)) {
         slides.unshift({ file: item.logoCover, title: { en: "Portfolio logo", fr: "Logo du portfolio" } });
     }
-    const cover = slides.findIndex((shot) => shot.file === (image || item.logoCover || item.cover));
+    const cover = slides.findIndex((shot) => shot.file === (item.logoCover || item.cover));
     if (featured) {
         card.classList.add("project-featured");
         card.querySelector(".featured-label").hidden = false;
