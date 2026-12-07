@@ -55,9 +55,15 @@
   margin-top: 1.5rem;
 }
 
+/* Reserve room for controls while the blog script initializes. */
+@media (scripting: enabled) {
+  .blog-page .blog-preferences[hidden] { display: flex !important; visibility: hidden; }
+  .blog-page .blog-filters[hidden] { display: grid !important; visibility: hidden; }
+}
+
 .blog-filters input,
 .blog-filters select { min-width: 0; width: 100%; box-sizing: border-box; }
-.blog-results { color: var(--muted-text); min-height: 1.6em; margin-block: 0.9rem; }
+.blog-results { color: var(--muted-text); min-height: 1.6em; min-height: 1lh; margin-block: 0.9rem; }
 .blog-empty { margin-top: 1.25rem; padding: 1.5rem; border: 1px solid var(--border-soft); border-radius: 0.8rem; }
 .blog-empty h2 { margin-top: 0; }
 .blog-empty p { color: var(--muted-text); margin-bottom: 0; }
