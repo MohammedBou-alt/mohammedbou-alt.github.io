@@ -1,1 +1,70 @@
-[]
+[
+  {
+    "title": {
+      "en": "Introduction to Cybersecurity",
+      "fr": "Introduction à la cybersécurité"
+    },
+    "issuer": {
+      "en": "CDC TERTIAIRE-TIC-AG & AV through Cisco Networking Academy",
+      "fr": "CDC TERTIAIRE-TIC-AG & AV dans le cadre du programme Cisco Networking Academy"
+    },
+    "category": {
+      "en": "Cybersecurity",
+      "fr": "Cybersécurité"
+    },
+    "date": "2025-04-30",
+    "image": "/assets/certificates/cisco-introduction-cybersecurity.webp",
+    "pdf": "/assets/certificates/cisco-introduction-cybersecurity.pdf"
+  },
+  {
+    "title": {
+      "en": "Computer Hardware Basics",
+      "fr": "Les bases du matériel informatique"
+    },
+    "issuer": {
+      "en": "CDC TERTIAIRE-TIC-AG & AV through Cisco Networking Academy",
+      "fr": "CDC TERTIAIRE-TIC-AG & AV dans le cadre du programme Cisco Networking Academy"
+    },
+    "category": {
+      "en": "IT Hardware",
+      "fr": "Matériel informatique"
+    },
+    "date": "2025-04-30",
+    "image": "/assets/certificates/cisco-computer-hardware-basics.webp",
+    "pdf": "/assets/certificates/cisco-computer-hardware-basics.pdf"
+  },
+  {
+    "title": {
+      "en": "Python Essentials 1",
+      "fr": "Python Essentials 1"
+    },
+    "issuer": {
+      "en": "CDC TERTIAIRE-TIC-AG & AV through Cisco Networking Academy",
+      "fr": "CDC TERTIAIRE-TIC-AG & AV dans le cadre du programme Cisco Networking Academy"
+    },
+    "category": {
+      "en": "Programming",
+      "fr": "Programmation"
+    },
+    "date": "2025-04-30",
+    "image": "/assets/certificates/cisco-python-essentials-1.webp",
+    "pdf": "/assets/certificates/cisco-python-essentials-1.pdf"
+  },
+  {
+    "title": {
+      "en": "Introduction to Modern AI",
+      "fr": "Introduction à l'intelligence artificielle moderne"
+    },
+    "issuer": {
+      "en": "CDC TERTIAIRE-TIC-AG & AV through Cisco Networking Academy",
+      "fr": "CDC TERTIAIRE-TIC-AG & AV dans le cadre du programme Cisco Networking Academy"
+    },
+    "category": {
+      "en": "Artificial Intelligence",
+      "fr": "Intelligence artificielle"
+    },
+    "date": "2025-04-30",
+    "image": "/assets/certificates/cisco-introduction-modern-ai.webp",
+    "pdf": "/assets/certificates/cisco-introduction-modern-ai.pdf"
+  }
+]

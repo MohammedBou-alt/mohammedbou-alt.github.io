@@ -120,6 +120,7 @@
     ],
     "repository": "",
     "demo": "",
+    "linkedin": "https://lnkd.in/p/esSRz3mn",
     "cover": "/assets/projects/network/screenshot-01.webp",
     "screenshots": [
       {
@@ -179,6 +180,7 @@
     "repository": "",
     "demo": "",
     "cover": "/assets/projects/portfolio/screenshot-01.webp",
+    "usePersonalLogo": true,
     "screenshots": [
       {
         "image": "/assets/projects/portfolio/screenshot-01.webp",

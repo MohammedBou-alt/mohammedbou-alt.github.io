@@ -1,5 +1,26 @@
 // English source strings and their French translations.
 const frenchDictionary = {
+    "Professional Experience": "Expérience professionnelle",
+    "Current internship": "Stage en cours",
+    "Current role": "Poste actuel",
+    "Currently Learning": "En cours d’apprentissage",
+    "Certifications & Training": "Certifications et formations",
+    "Course completion certificates": "Attestations de fin de formation",
+    "Course completion certificate: {title}": "Attestation de fin de formation : {title}",
+    "View certificate": "Voir le certificat",
+    "View certificate: {title}": "Voir le certificat : {title}",
+    "Open PDF in a new tab": "Ouvrir le PDF dans un nouvel onglet",
+    "Profile": "Profil",
+    "View LinkedIn post": "Voir la publication LinkedIn",
+    "MB, home": "MB, accueil",
+    "Infrastructure labs and technical projects.": "Laboratoires d’infrastructure et projets techniques.",
+    "Featured infrastructure project": "Projet d’infrastructure à la une",
+    "View project": "Voir le projet",
+    "GitHub documentation": "Documentation GitHub",
+    "Read the technical article": "Lire l’article technique",
+    "Lab network architecture": "Architecture réseau du laboratoire",
+    "Latest technical articles": "Derniers articles techniques",
+    "Browse the blog": "Consulter le blog",
     "Skip to main content": "Aller au contenu principal",
     "Pin sidebar": "Épingler la barre latérale",
     "Main navigation": "Navigation principale",
@@ -77,6 +98,7 @@ const frenchDictionary = {
     "Language preference saved.": "Langue d’affichage enregistrée.",
     "The language was changed for this visit. Browser storage is unavailable.": "La langue a été modifiée pour cette visite. Le stockage du navigateur est indisponible.",
     "{title} screenshots": "Captures d’écran : {title}",
+    "Portfolio logo": "Logo du portfolio",
     "Screenshot {number}": "Capture d’écran {number}",
     "Open fullscreen preview: {title}": "Ouvrir en plein écran : {title}"
 };
@@ -135,7 +157,6 @@ const homepageElements = {
 };
 const homepageAvailability = document.getElementById("hero-availability");
 const typedRole = document.getElementById("typed-role");
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const terminalText = typedRole.textContent.trim();
 function displayTerminal() {
@@ -301,9 +322,9 @@ const sidebarTooltip = document.getElementById("sidebar-tooltip");
 const sidebarRoot = document.documentElement;
 const sidebarMobile = window.matchMedia("(max-width: 48rem)");
 
-const sidebarLinks = Array.from(sidebar.querySelectorAll('nav a[href^="#"]'));
+const sidebarLinks = Array.from(sidebar.querySelectorAll('nav a[href^="#"], nav a[data-section]'));
 const sidebarSections = sidebarLinks.map(function (link) {
-    return document.getElementById(link.hash.slice(1));
+    return document.getElementById(link.dataset.section || link.hash.slice(1));
 });
 
 let sidebarPinned = visitorPreferences.pinned;
@@ -409,6 +430,7 @@ sidebarLinks.forEach(function (link, index) {
     link.addEventListener("click", function () {
         if (isSidebarMenuOpen()) setSidebarMenuOpen(false);
 
+        if (!link.hash) return;
         const section = sidebarSections[index];
         if (!section) return;
         section.tabIndex = -1;
@@ -423,17 +445,26 @@ function updateSidebarActiveLink() {
     sidebarFrame = 0;
     const readingLine = Math.min(window.innerHeight * 0.25, 160);
     let activeIndex = 0;
+    let activeTop = -Infinity;
+    let anchoredIndex = -1;
+    const selectedHash = window.location.hash;
 
     sidebarSections.forEach(function (section, index) {
-        if (section && section.getBoundingClientRect().top <= readingLine) {
+        if (!section) return;
+        const top = section.getBoundingClientRect().top;
+        const isAnchor = selectedHash === "#" + section.id;
+        if (isAnchor && Math.abs(top) < 2) anchoredIndex = index;
+        if (top <= readingLine && (top > activeTop || (top === activeTop && isAnchor))) {
             activeIndex = index;
+            activeTop = top;
         }
     });
 
     const atBottom = window.scrollY > 0 &&
         window.scrollY + window.innerHeight >= sidebarRoot.scrollHeight - 2;
 
-    if (atBottom) activeIndex = sidebarLinks.length - 1;
+    if (anchoredIndex !== -1) activeIndex = anchoredIndex;
+    else if (atBottom) activeIndex = sidebarLinks.length - 1;
 
     if (activeIndex === activeSidebarIndex) return;
     activeSidebarIndex = activeIndex;
@@ -459,6 +490,7 @@ function scheduleSidebarUpdate() {
 
 window.addEventListener("scroll", scheduleSidebarUpdate, { passive: true });
 window.addEventListener("resize", scheduleSidebarUpdate);
+window.addEventListener("hashchange", scheduleSidebarUpdate);
 document.body.addEventListener("transitionend", function (event) {
     if (event.target === document.body) scheduleSidebarUpdate();
 });
@@ -493,58 +525,52 @@ themeToggle.addEventListener("click", function () {
 });
 themeToggle.hidden = false;
 
-// Section reveal animations
-if (!prefersReducedMotion.matches && "IntersectionObserver" in window) {
-    const sections = document.querySelectorAll("main > section");
-    const sectionObserver = new IntersectionObserver(function (entries) {
-        for (const entry of entries) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("section-reveal");
-                sectionObserver.unobserve(entry.target);
-            }
-        }
-    });
-    for (const section of sections) sectionObserver.observe(section);
-}
-
 // One modal serves every card. Each card keeps its own selected image.
 const galleryViewer = document.getElementById("gallery-viewer");
 const viewerImage = galleryViewer.querySelector("[data-viewer-image]");
 const viewerTitle = document.getElementById("gallery-viewer-title");
 const viewerDescription = document.getElementById("gallery-viewer-description");
 const viewerCount = galleryViewer.querySelector("[data-viewer-count]");
+const viewerNavigation = galleryViewer.querySelector("[data-viewer-navigation]");
+const viewerDocuments = galleryViewer.querySelector("[data-viewer-documents]");
 const viewerPrevious = galleryViewer.querySelector("[data-viewer-previous]");
 const viewerNext = galleryViewer.querySelector("[data-viewer-next]");
 const galleryTemplate = document.getElementById("project-gallery-template");
 let openGallery = null;
 
 galleryViewer.querySelector("[data-viewer-close]").addEventListener("click", () => galleryViewer.close());
-viewerPrevious.addEventListener("click", () => openGallery?.move(-1));
-viewerNext.addEventListener("click", () => openGallery?.move(1));
+viewerPrevious.addEventListener("click", () => openGallery?.move?.(-1));
+viewerNext.addEventListener("click", () => openGallery?.move?.(1));
 
 galleryViewer.addEventListener("keydown", (event) => {
     const direction = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
-    if (!direction) return;
+    if (!direction || !openGallery?.move) return;
     event.preventDefault();
-    openGallery?.move(direction);
+    openGallery.move(direction);
 });
 
 galleryViewer.addEventListener("close", () => {
+    if (galleryViewer.open) return;
     viewerImage.removeAttribute("src");
-    openGallery?.stage.focus();
+    viewerDocuments.replaceChildren();
+    if (document.activeElement === document.body || galleryViewer.contains(document.activeElement)) {
+        openGallery?.stage.focus();
+    }
     openGallery = null;
 });
 
-function renderProjectCard(card, project) {
+function renderProjectCard(card, project, retainedImage) {
     card.querySelector("[data-project-title]").textContent = project.title;
     card.querySelector("[data-project-description]").textContent = project.description;
     const status = card.querySelector(".project-status");
     status.textContent = project.status;
     status.hidden = !project.status;
-    for (const field of ["repository", "demo"]) {
+    for (const field of ["repository", "demo", "linkedin"]) {
         const link = card.querySelector("[data-project-" + field + "]");
-        if (project[field]) setPortfolioLink(link, project[field]);
-        else link.remove();
+        if (project[field]) {
+            setPortfolioLink(link, project[field]);
+            link.hidden = false;
+        } else link.remove();
     }
 
     const mount = card.querySelector("[data-project-gallery]");
@@ -556,7 +582,12 @@ function renderProjectCard(card, project) {
     translateTree(gallery);
     gallery.setAttribute("aria-label", translate("{title} screenshots", { title: project.title }));
     const stage = gallery.querySelector(".gallery-stage");
+    if (retainedImage) stage.replaceChildren(retainedImage);
     const stageImage = stage.querySelector("img");
+    if (!retainedImage && card.classList.contains("project-featured")) {
+        stageImage.loading = "eager";
+        stageImage.fetchPriority = "high";
+    }
     const title = gallery.querySelector("[data-image-title]");
     const description = gallery.querySelector("[data-image-description]");
     const counter = gallery.querySelector("[data-gallery-count]");
@@ -566,7 +597,7 @@ function renderProjectCard(card, project) {
     let selected = project.cover;
     const slides = project.images.map((image, index) => {
         const url = image.file;
-        return { url, title: image.title || translate("Screenshot {number}", { number: index + 1 }), description: image.description };
+        return { url, display: imagePreviews[url], title: image.title || translate("Screenshot {number}", { number: index + 1 }), description: image.description };
     });
     const hasMultiple = slides.length > 1;
     previous.disabled = next.disabled = !hasMultiple;
@@ -581,7 +612,7 @@ function renderProjectCard(card, project) {
         image.alt = "";
         image.loading = "lazy";
         image.decoding = "async";
-        image.src = slide.url;
+        image.src = slide.display?.thumbnail || slide.display?.src || slide.url;
         button.append(image);
         button.addEventListener("click", () => select(index));
         thumbnailList.append(button);
@@ -592,7 +623,16 @@ function renderProjectCard(card, project) {
         selected = (index + slides.length) % slides.length;
         const slide = slides[selected];
         const position = (selected + 1) + " / " + slides.length;
-        stageImage.src = slide.url;
+        const display = slide.display;
+        if (display?.srcset) {
+            if (stageImage.sizes !== display.sizes) stageImage.sizes = display.sizes;
+            if (stageImage.srcset !== display.srcset) stageImage.srcset = display.srcset;
+        } else {
+            stageImage.removeAttribute("sizes");
+            stageImage.removeAttribute("srcset");
+        }
+        const preview = display?.src || slide.url;
+        if (stageImage.getAttribute("src") !== preview) stageImage.src = preview;
         stageImage.alt = slide.title;
         stage.setAttribute("aria-label", translate("Open fullscreen preview: {title}", { title: slide.title }));
         title.textContent = slide.title;
@@ -624,6 +664,8 @@ function renderProjectCard(card, project) {
     });
     stage.addEventListener("click", () => {
         openGallery = controls;
+        viewerNavigation.hidden = false;
+        viewerDocuments.replaceChildren();
         select(selected);
         galleryViewer.showModal();
     });
@@ -637,6 +679,8 @@ const cvDownload = document.getElementById("download-cv");
 const contentSections = ["education", "skills", "experience", "projects", "certifications"];
 const projectCardTemplate = document.getElementById("project-card-template");
 const expertiseIcons = new Map(Array.from(document.querySelectorAll("[data-expertise-icon]"), template => [template.dataset.expertiseIcon, template]));
+const skillIcons = new Map(Array.from(document.querySelectorAll("[data-skill-icon]"), template => [template.dataset.skillIcon, template]));
+const learningIcons = new Map(Array.from(document.querySelectorAll("[data-learning-icon]"), template => [template.dataset.learningIcon, template]));
 let publishedPortfolio;
 
 function localText(value) {
@@ -724,97 +768,244 @@ function renderExpertise(item) {
     return article;
 }
 
+function renderBiography(item, qualifications) {
+    const copy = localText(item);
+    const line = element("p");
+    const focus = qualifications.find(term => copy.includes(term));
+    if (!focus) {
+        line.textContent = copy;
+        return line;
+    }
+    const offset = copy.indexOf(focus);
+    line.append(copy.slice(0, offset), element("strong", focus), copy.slice(offset + focus.length));
+    return line;
+}
+
+function appendOrganization(entry, copy, logo) {
+    if (!logo) {
+        entry.append(copy);
+        return;
+    }
+    const group = element("div", "", "organization-brand");
+    const details = element("div", "", "organization-copy");
+    const image = element("img", "", "organization-logo");
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.src = logo;
+    details.append(copy);
+    group.append(details, image);
+    entry.append(group);
+}
+
 function renderEducation(item) {
     const entry = element("li", "", "timeline-entry");
     renderPeriod(entry, item.start, item.end);
-    appendText(entry, "h3", localText(item.school));
-    appendText(entry, "p", localText(item.qualification));
-    appendText(entry, "p", localText(item.location));
+    const details = document.createDocumentFragment();
+    appendText(details, "h3", localText(item.school));
+    const qualification = localText(item.qualification);
+    if (qualification) details.append(element("p", qualification, "education-qualification"));
+    appendText(details, "p", localText(item.location));
+    appendOrganization(entry, details, item.logo);
     return entry;
+}
+
+function activeExperience(item) {
+    const today = new Date().toISOString().slice(0, 10);
+    return item.current === true && Boolean(timeElement(item.start)) && item.start <= today.slice(0, item.start.length) &&
+        (!item.end || (Boolean(timeElement(item.end)) && item.end >= today.slice(0, item.end.length)));
 }
 
 function renderExperience(item) {
     const entry = element("li", "", "timeline-entry");
-    renderPeriod(entry, item.start, item.end, item.current === true);
-    appendText(entry, "h3", localText(item.position));
-    appendText(entry, "p", [item.company, localText(item.location)].filter(Boolean).join(" · "));
+    const active = activeExperience(item);
+    const timing = element("div", "", "experience-meta");
+    renderPeriod(timing, item.start, item.end, active);
+    if (active) {
+        const internship = /^internship$/i.test(item.employmentType?.en) || /^stage$/i.test(item.employmentType?.fr);
+        timing.append(element("span", translate(internship ? "Current internship" : "Current role"), "experience-status"));
+    }
+    if (timing.childElementCount) entry.append(timing);
+    const details = document.createDocumentFragment();
+    appendText(details, "h3", localText(item.position));
+    const company = element("p", "", "experience-company");
+    const location = localText(item.location);
+    if (item.company) company.append(element("strong", item.company));
+    if (location) company.append(item.company ? " · " + location : location);
+    if (company.hasChildNodes()) details.append(company);
+    appendOrganization(entry, details, item.logo);
     appendText(entry, "p", [localText(item.employmentType), localText(item.department)].filter(Boolean).join(" · "));
     appendText(entry, "p", localText(item.description));
-    const responsibilityList = element("ul");
-    textList(responsibilityList, item.responsibilities);
-    if (responsibilityList.childElementCount) {
-        entry.append(element("h4", translate("Responsibilities")), responsibilityList);
-    }
-    for (const group of records(item.learning)) {
+    const topics = element("div", "", "experience-topics");
+    const groups = [{ title: { en: translate("Responsibilities") }, items: item.responsibilities }, ...records(item.learning)];
+    for (const group of groups) {
         const items = element("ul");
         textList(items, group.items);
-        if (items.childElementCount) {
-            appendText(entry, "h4", localText(group.title));
-            entry.append(items);
+        if (!items.childElementCount) continue;
+        const topic = element("div", "", "experience-topic");
+        const heading = element("div", "", "experience-topic-heading");
+        const icon = learningIcons.get(group.tone);
+        if (icon) {
+            topic.dataset.topicTone = group.tone;
+            heading.append(icon.content.cloneNode(true));
         }
+        appendText(heading, "h4", localText(group.title));
+        topic.append(heading, items);
+        topics.append(topic);
     }
+    if (topics.childElementCount) entry.append(topics);
     return entry;
 }
 
 function renderSkills(item) {
     const card = element("article", "", "skill-card");
-    appendText(card, "h3", localText(item.title));
-    const tags = element("ul", "", "skill-tags");
-    textList(tags, item.technologies);
-    card.append(tags);
+    const style = skillIcons.has(item.style) ? item.style : "neutral";
+    card.dataset.skillStyle = style;
+    const heading = element("div", "", "skill-heading");
+    const icon = element("span", "", "skill-icon");
+    icon.append(skillIcons.get(style).content.cloneNode(true));
+    heading.append(icon);
+    appendText(heading, "h3", localText(item.title));
+
+    const body = element("div", "", "skill-content");
+    const skills = element("ul", "", "skill-tags");
+    textList(skills, item.technologies);
+    if (skills.childElementCount) body.append(skills);
+    const learning = element("ul", "", "skill-tags");
+    textList(learning, item.learning);
+    if (learning.childElementCount) {
+        const group = element("div", "", "skill-learning");
+        appendText(group, "h4", translate("Currently Learning"));
+        group.append(learning);
+        body.append(group);
+    }
+    card.append(heading, body);
     return card;
 }
 
-function renderProject(item) {
+const featuredRepository = "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab";
+const featuredProject = document.querySelector("[data-featured-project]")?.dataset;
+const imagePreviews = JSON.parse(featuredProject?.imagePreviews || "{}");
+
+function linkedinPost(value) {
+    const address = httpsLink(value);
+    return /^https:\/\/(?:www\.linkedin\.com|linkedin\.com|lnkd\.in)\/[^/?#]/.test(address) ? address : "";
+}
+
+function renderProject(item, retainedImage) {
     const card = projectCardTemplate.content.firstElementChild.cloneNode(true);
     translateTree(card);
     textList(card.querySelector(".skill-tags"), item.technologies);
     textList(card.querySelector("details ul"), item.details);
     card.querySelector("details").hidden = !card.querySelector("details li");
     const slides = (item.screenshots || []).filter((shot) => shot.file);
-    const cover = slides.findIndex((shot) => shot.file === item.cover);
-    if (item.cover && cover < 0) slides.unshift({ file: item.cover });
+    const featured = httpsLink(item.repository) === featuredRepository;
+    const image = featured ? featuredProject?.architecture : "";
+    if (item.cover && !slides.some(shot => shot.file === item.cover)) slides.unshift({ file: item.cover });
+    if (image && !slides.some(shot => shot.file === image)) {
+        slides.unshift({ file: image, title: { en: "Lab network architecture", fr: "Architecture réseau du laboratoire" } });
+    }
+    if (item.logoCover && !slides.some(shot => shot.file === item.logoCover)) {
+        slides.unshift({ file: item.logoCover, title: { en: "Portfolio logo", fr: "Logo du portfolio" } });
+    }
+    const cover = slides.findIndex((shot) => shot.file === (image || item.logoCover || item.cover));
+    if (featured) {
+        card.classList.add("project-featured");
+        card.querySelector(".featured-label").hidden = false;
+        card.querySelector("summary").textContent = translate("View project");
+        card.querySelector("[data-project-repository]").textContent = translate("GitHub documentation");
+        if (featuredProject?.article) {
+            const article = card.querySelector("[data-project-article]");
+            article.href = featuredProject.article;
+            article.hidden = false;
+        }
+    }
     renderProjectCard(card, {
         title: localText(item.title),
         description: localText(item.description),
         status: localText(item.status),
         repository: httpsLink(item.repository),
         demo: httpsLink(item.demo),
+        linkedin: linkedinPost(item.linkedin),
         cover: Math.max(0, cover),
         images: slides.map((shot) => ({
             file: shot.file,
             title: localText(shot.title),
             description: localText(shot.description),
         })),
-    });
+    }, featured ? retainedImage : undefined);
     return card;
 }
 
+function pdfLink(link, file) {
+    link.href = file;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+}
+
 function renderCertification(item) {
-    const entry = element("li", "", "timeline-entry");
-    const date = timeElement(item.date);
-    if (date) entry.append(date);
+    const entry = element("li", "", "certificate-card");
     const title = localText(item.title);
-    appendText(entry, "h3", title);
-    appendText(entry, "p", localText(item.issuer));
+    const alt = translate("Course completion certificate: {title}", { title });
+    const content = element("div", "", "certificate-content");
+    const meta = element("div", "", "certificate-meta");
+    appendText(meta, "span", localText(item.category));
+    const date = timeElement(item.date);
+    if (date) meta.append(date);
+    if (meta.childElementCount) content.append(meta);
+    appendText(content, "h3", title);
+    appendText(content, "p", localText(item.issuer));
+    const actions = element("div", "", "certificate-actions");
+    if (item.image) {
+        const preview = element("div", "", "certificate-media");
+        const image = element("img");
+        image.alt = alt;
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.src = item.image;
+        preview.append(image);
+        entry.append(preview);
+
+        const view = element("a", translate("View certificate"), "certificate-view");
+        view.href = item.image;
+        view.setAttribute("aria-label", translate("View certificate: {title}", { title }));
+        view.addEventListener("click", event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            openGallery = { stage: view };
+            viewerTitle.textContent = title;
+            viewerDescription.textContent = localText(item.issuer);
+            viewerImage.src = item.image;
+            viewerImage.alt = alt;
+            viewerNavigation.hidden = true;
+            viewerDocuments.replaceChildren();
+            if (item.pdf) {
+                const pdf = element("a", translate("Open PDF in a new tab"), "settings-button viewer-pdf");
+                pdf.setAttribute("data-viewer-pdf", "");
+                pdfLink(pdf, item.pdf);
+                viewerDocuments.append(pdf);
+            }
+            galleryViewer.showModal();
+        });
+        actions.append(view);
+    }
+    if (item.pdf) {
+        const link = element("a", translate("Open PDF in a new tab"));
+        pdfLink(link, item.pdf);
+        actions.append(link);
+    }
     const credential = httpsLink(item.credential);
     if (credential) {
         const link = element("a", translate("View credential"));
         setPortfolioLink(link, credential);
-        entry.append(link);
+        actions.append(link);
     }
-    if (item.image) {
-        const image = element("img", "", "certificate-image");
-        image.src = item.image;
-        image.alt = title;
-        image.loading = "lazy";
-        image.decoding = "async";
-        entry.append(image);
-    }
+    if (actions.childElementCount) content.append(actions);
+    entry.append(content);
     return entry;
 }
 
-function renderPortfolio(portfolio) {
+function renderPortfolio(portfolio, reuseStaticSections = false) {
     const { profile, education, skills, experience, projects, certifications } = portfolio;
     const name = profile.name || document.getElementById("portfolio-name").textContent;
     document.getElementById("portfolio-name").textContent = name;
@@ -827,15 +1018,20 @@ function renderPortfolio(portfolio) {
     }
     homepageAvailability.hidden = profile.homepage?.available !== true;
 
-    renderSection("expertise", records(profile.expertise), renderExpertise);
-    renderSection("about", records(profile.about), (paragraph) => element("p", localText(paragraph)));
-    renderSection("education", education, renderEducation);
-    renderSection("skills", skills, renderSkills);
-    renderSection("experience", experience, renderExperience);
-    renderSection("projects", projects, renderProject);
+    if (!reuseStaticSections) {
+        renderSection("expertise", records(profile.expertise), renderExpertise);
+        const qualifications = education.map(item => localText(item.qualification).replace(/[.!?]+$/, "")).filter(Boolean);
+        renderSection("about", records(profile.about), paragraph => renderBiography(paragraph, qualifications));
+        renderSection("education", education, renderEducation);
+        renderSection("skills", skills, renderSkills);
+        renderSection("experience", experience, renderExperience);
+    }
     renderSection("certifications", certifications, renderCertification);
     document.getElementById("certifications-empty").hidden = certifications.length > 0;
+    document.getElementById("certifications-intro").hidden = certifications.length === 0;
     document.getElementById("portfolio-certifications").hidden = certifications.length === 0;
+    const featuredImage = reuseStaticSections ? document.querySelector(".project-featured .static-gallery img") : undefined;
+    renderSection("projects", projects, item => renderProject(item, featuredImage));
 
     const contact = profile.contact || {};
     publicEmail.textContent = contact.email || "you@example.com";
@@ -862,7 +1058,14 @@ function renderPortfolio(portfolio) {
     if (profile.profile) {
         const image = existingImage || element("img", "", "published-image");
         image.alt = translate("Portrait of {name}", { name });
-        image.width = image.height = 320;
+        const display = imagePreviews[profile.profile];
+        if (display?.srcset) {
+            if (image.sizes !== display.sizes) image.sizes = display.sizes;
+            if (image.srcset !== display.srcset) image.srcset = display.srcset;
+        } else {
+            image.removeAttribute("sizes");
+            image.removeAttribute("srcset");
+        }
         image.fetchPriority = "high";
         image.decoding = "async";
         image.onerror = () => {
@@ -907,13 +1110,18 @@ async function loadPortfolioData() {
 
     profile.profile = publicMedia(profile.profile);
     profile.cv = publicMedia(profile.cv, "pdf");
+    const logo = publicMedia(profile.logo);
     const publicProjects = records(projects).map(project => ({
         ...project,
         cover: publicMedia(project.cover),
+        logoCover: project.usePersonalLogo === true && /\.png$/i.test(logo) ? logo : "",
         screenshots: records(project.screenshots).map(shot => ({ ...shot, file: publicMedia(shot.image) })),
     }));
-    const publicCertifications = records(certifications).map(item => ({ ...item, image: publicMedia(item.image) }));
-    return { profile, education: records(education), skills: records(skills), experience: records(experience),
+    const publicCertifications = records(certifications).map(item => ({
+        ...item, image: publicMedia(item.image), pdf: publicMedia(item.pdf, "pdf"),
+    }));
+    const withLogos = entries => records(entries).map(item => ({ ...item, logo: publicMedia(item.logo) }));
+    return { profile, education: withLogos(education), skills: records(skills), experience: withLogos(experience),
         projects: publicProjects, certifications: publicCertifications };
 }
 
@@ -938,10 +1146,13 @@ settingsDialog.addEventListener("close", function () {
 
 const languageSelect = document.getElementById("portfolio-language-select");
 
-function applyPageLanguage() {
+function applyPageLanguage(translateContent = true) {
     document.documentElement.lang = pageLanguage;
     languageSelect.value = pageLanguage;
-    translateTree(document.body);
+    if (translateContent) translateTree(document.body);
+    for (const text of document.querySelectorAll("[data-home-language]")) {
+        text.hidden = text.dataset.homeLanguage !== pageLanguage;
+    }
     setSidebarMenuOpen(isSidebarMenuOpen());
     applyTheme(pageRoot.dataset.theme);
     hideSidebarTooltip();
@@ -966,10 +1177,11 @@ languageSelect.addEventListener("change", function () {
     }
 });
 
-applyPageLanguage();
+applyPageLanguage(pageLanguage === "fr");
 loadPortfolioData().then((portfolio) => {
     publishedPortfolio = portfolio;
-    renderPortfolio(portfolio);
+    const reuseStaticSections = pageLanguage === "en" && document.body.hasAttribute("data-static-portfolio");
+    renderPortfolio(portfolio, reuseStaticSections);
     displayTerminal();
 }).catch((error) => {
     document.getElementById("portfolio-load-error").hidden = false;
