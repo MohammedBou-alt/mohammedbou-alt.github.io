@@ -5,10 +5,12 @@ const frenchDictionary = {
     "Current role": "Poste actuel",
     "Currently Learning": "En cours d’apprentissage",
     "Certifications & Training": "Certifications et formations",
-    "Course completion certificates": "Attestations de fin de formation",
+    "{count} certificate": "{count} certificat",
+    "{count} certificates": "{count} certificats",
+    "Hide certificate": "Masquer le certificat",
+    "Open PDF": "Ouvrir le PDF",
     "Course completion certificate: {title}": "Attestation de fin de formation : {title}",
     "View certificate": "Voir le certificat",
-    "View certificate: {title}": "Voir le certificat : {title}",
     "Open PDF in a new tab": "Ouvrir le PDF dans un nouvel onglet",
     "Profile": "Profil",
     "View LinkedIn post": "Voir la publication LinkedIn",
@@ -677,6 +679,7 @@ function renderProjectCard(card, project, retainedImage) {
 const cvDownload = document.getElementById("download-cv");
 
 const contentSections = ["education", "skills", "experience", "projects", "certifications"];
+const certificateIconTemplate = document.getElementById("certificate-icon-template");
 const projectCardTemplate = document.getElementById("project-card-template");
 const expertiseIcons = new Map(Array.from(document.querySelectorAll("[data-expertise-icon]"), template => [template.dataset.expertiseIcon, template]));
 const skillIcons = new Map(Array.from(document.querySelectorAll("[data-skill-icon]"), template => [template.dataset.skillIcon, template]));
@@ -945,54 +948,29 @@ function pdfLink(link, file) {
     link.rel = "noopener noreferrer";
 }
 
-function renderCertification(item) {
+function renderCertification(item, index) {
     const entry = element("li", "", "certificate-card");
     const title = localText(item.title);
-    const alt = translate("Course completion certificate: {title}", { title });
+    const issuer = localText(item.issuer);
+    const header = element("div", "", "certificate-header");
+    const icon = element("span", "", "certificate-icon");
+    icon.append(certificateIconTemplate.content.cloneNode(true));
     const content = element("div", "", "certificate-content");
+    const heading = element("h3", title);
+    heading.id = "certificate-title-" + index;
+    content.append(heading);
+    appendText(content, "p", issuer);
     const meta = element("div", "", "certificate-meta");
     appendText(meta, "span", localText(item.category));
     const date = timeElement(item.date);
     if (date) meta.append(date);
     if (meta.childElementCount) content.append(meta);
-    appendText(content, "h3", title);
-    appendText(content, "p", localText(item.issuer));
-    const actions = element("div", "", "certificate-actions");
-    if (item.image) {
-        const preview = element("div", "", "certificate-media");
-        const image = element("img");
-        image.alt = alt;
-        image.loading = "lazy";
-        image.decoding = "async";
-        image.src = item.image;
-        preview.append(image);
-        entry.append(preview);
+    header.append(icon, content);
 
-        const view = element("a", translate("View certificate"), "certificate-view");
-        view.href = item.image;
-        view.setAttribute("aria-label", translate("View certificate: {title}", { title }));
-        view.addEventListener("click", event => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            openGallery = { stage: view };
-            viewerTitle.textContent = title;
-            viewerDescription.textContent = localText(item.issuer);
-            viewerImage.src = item.image;
-            viewerImage.alt = alt;
-            viewerNavigation.hidden = true;
-            viewerDocuments.replaceChildren();
-            if (item.pdf) {
-                const pdf = element("a", translate("Open PDF in a new tab"), "settings-button viewer-pdf");
-                pdf.setAttribute("data-viewer-pdf", "");
-                pdfLink(pdf, item.pdf);
-                viewerDocuments.append(pdf);
-            }
-            galleryViewer.showModal();
-        });
-        actions.append(view);
-    }
+    const actions = element("div", "", "certificate-actions");
     if (item.pdf) {
-        const link = element("a", translate("Open PDF in a new tab"));
+        const link = element("a", translate("Open PDF"), "certificate-button");
+        link.setAttribute("aria-label", translate("Open PDF in a new tab"));
         pdfLink(link, item.pdf);
         actions.append(link);
     }
@@ -1002,8 +980,63 @@ function renderCertification(item) {
         setPortfolioLink(link, credential);
         actions.append(link);
     }
-    if (actions.childElementCount) content.append(actions);
-    entry.append(content);
+    if (actions.childElementCount) header.append(actions);
+    entry.append(header);
+    if (!item.image) return entry;
+
+    const disclosure = element("details", "", "certificate-disclosure");
+    disclosure.setAttribute("name", "portfolio-certificates");
+    const summary = element("summary", "", "certificate-summary");
+    const label = element("span");
+    label.id = "certificate-action-" + index;
+    label.append(
+        element("span", translate("View certificate"), "certificate-label-open"),
+        element("span", translate("Hide certificate"), "certificate-label-close"),
+    );
+    summary.setAttribute("aria-labelledby", label.id + " " + heading.id);
+    summary.append(label);
+    const chevron = element("span", "", "certificate-chevron");
+    chevron.setAttribute("aria-hidden", "true");
+    summary.append(chevron);
+    const preview = element("div", "", "certificate-preview");
+    const image = element("img");
+    const alt = translate("Course completion certificate: {title}", { title });
+    image.alt = alt;
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.src = item.image;
+    const fullscreen = element("a", translate("Open fullscreen preview"), "certificate-button certificate-fullscreen");
+    fullscreen.href = item.image;
+    fullscreen.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openGallery = { stage: fullscreen };
+        viewerTitle.textContent = title;
+        viewerDescription.textContent = issuer;
+        viewerImage.src = item.image;
+        viewerImage.alt = alt;
+        viewerNavigation.hidden = true;
+        viewerDocuments.replaceChildren();
+        if (item.pdf) {
+            const pdf = element("a", translate("Open PDF in a new tab"), "settings-button viewer-pdf");
+            pdf.setAttribute("data-viewer-pdf", "");
+            pdfLink(pdf, item.pdf);
+            viewerDocuments.append(pdf);
+        }
+        galleryViewer.showModal();
+    });
+    const media = element("div", "", "certificate-media");
+    media.append(image);
+    preview.append(media, fullscreen);
+    disclosure.append(summary, preview);
+    entry.append(disclosure);
+    disclosure.addEventListener("toggle", () => {
+        if (!disclosure.open) return;
+        // Fallback for browsers without named details groups.
+        for (const open of entry.parentElement?.querySelectorAll(".certificate-disclosure[open]") ?? []) {
+            if (open !== disclosure) open.open = false;
+        }
+    });
     return entry;
 }
 
@@ -1030,7 +1063,9 @@ function renderPortfolio(portfolio, reuseStaticSections = false) {
     }
     renderSection("certifications", certifications, renderCertification);
     document.getElementById("certifications-empty").hidden = certifications.length > 0;
-    document.getElementById("certifications-intro").hidden = certifications.length === 0;
+    const certificateCount = document.getElementById("certifications-intro");
+    certificateCount.textContent = translate(certifications.length === 1 ? "{count} certificate" : "{count} certificates", { count: certifications.length });
+    certificateCount.hidden = certifications.length === 0;
     document.getElementById("portfolio-certifications").hidden = certifications.length === 0;
     const featuredImage = reuseStaticSections ? document.querySelector(".project-featured .static-gallery img") : undefined;
     renderSection("projects", projects, item => renderProject(item, featuredImage));

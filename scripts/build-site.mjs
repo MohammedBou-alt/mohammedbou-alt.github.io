@@ -209,19 +209,25 @@ const certificates = items(certs).map(item => ({
 
 const certificatePdfs = new Set(certificates.map(item => item.pdf).filter(Boolean));
 
-function certificate(item) {
+function certificate(item, index) {
     const title = english(item.title);
     const credential = https(item.credential);
-    const preview = item.image ? '<div class="certificate-media"><img src="' + escape(item.image) +
-        '" alt="' + escape('Course completion certificate: ' + title) + '" loading="lazy" decoding="async"></div>' : '';
-    const imageLink = item.image ? '<a class="certificate-view" href="' + escape(item.image) +
-        '" aria-label="' + escape('View certificate: ' + title) + '">View certificate</a>' : '';
-    const pdf = item.pdf ? '<a href="' + escape(item.pdf) + '" target="_blank" rel="noopener noreferrer">Open PDF in a new tab</a>' : '';
+    const pdf = item.pdf ? '<a class="certificate-button" href="' + escape(item.pdf) +
+        '" aria-label="Open PDF in a new tab" target="_blank" rel="noopener noreferrer">Open PDF</a>' : '';
     const verification = credential ? '<a href="' + escape(credential) + '"' + linkNavigation(credential) + '>View credential</a>' : '';
-    const actions = imageLink + pdf + verification;
-    return '<li class="certificate-card">' + preview + '<div class="certificate-content"><div class="certificate-meta">' +
-        tag('span', english(item.category)) + dateMarkup(item.date) + '</div>' + tag('h3', title) + tag('p', english(item.issuer)) +
-        (actions ? '<div class="certificate-actions">' + actions + '</div>' : '') + '</div></li>';
+    const media = item.image ? '<details class="certificate-disclosure" name="portfolio-certificates">' +
+        '<summary class="certificate-summary" aria-labelledby="certificate-action-' + index + ' certificate-title-' + index + '">' +
+        '<span id="certificate-action-' + index + '"><span class="certificate-label-open">View certificate</span>' +
+        '<span class="certificate-label-close">Hide certificate</span></span><span class="certificate-chevron" aria-hidden="true"></span></summary>' +
+        '<div class="certificate-preview"><div class="certificate-media"><img src="' + escape(item.image) +
+        '" alt="' + escape('Course completion certificate: ' + title) + '" loading="lazy" decoding="async"></div>' +
+        '<a class="certificate-button certificate-fullscreen" href="' + escape(item.image) + '">Open fullscreen preview</a></div></details>' : '';
+    const meta = tag('span', english(item.category)) + dateMarkup(item.date);
+    return '<li class="certificate-card"><div class="certificate-header"><span class="certificate-icon">' + certificateIcon +
+        '</span><div class="certificate-content"><h3 id="certificate-title-' + index + '">' + escape(title) + '</h3>' + tag('p', english(item.issuer)) +
+        (meta ? '<div class="certificate-meta">' + meta + '</div>' : '') + '</div>' +
+        (pdf || verification ? '<div class="certificate-actions">' + pdf + verification + '</div>' : '') +
+        '</div>' + media + '</li>';
 }
 
 const portrait = media(profile.profile);
@@ -402,8 +408,10 @@ const learningIcons = new Map(Array.from(html.matchAll(/<template data-learning-
     ([, key, icon]) => [key, icon]));
 fill('experience', timeline(work, experience));
 fill('projects', items(projects).map(item => '<article class="project-card' + (https(item.repository) === featuredRepository ? ' project-featured' : '') + '">' + project(item) + '</article>').join(''));
+const certificateIcon = html.match(/<template id="certificate-icon-template">([\s\S]*?)<\/template>/)?.[1] ?? '';
 fill('certifications', certificates.map(certificate).join(''));
 if (certificates.length) {
+    fillText('certifications-intro', certificates.length + (certificates.length === 1 ? ' certificate' : ' certificates'));
     html = html.replace('id="certifications-empty">', 'id="certifications-empty" hidden>')
         .replace('id="certifications-intro" hidden', 'id="certifications-intro"')
         .replace('id="portfolio-certifications" hidden', 'id="portfolio-certifications"');
