@@ -207,7 +207,7 @@ function document(profile, { url, name, description, image, schema, body, articl
         '</body>\n</html>\n';
 }
 
-function summaryInfo(article, lang) {
+export function summaryInfo(article, lang) {
     const i = langs.indexOf(lang);
     return '<p class="blog-meta"><span class="blog-category">' + esc(categories.get(article.category)[i]) + '</span>' +
         '<span>' + time(article.published, lang) + '</span><span>' +

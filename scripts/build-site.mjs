@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, copyFile, lstat, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { opensInNewTab, prepareBlog } from './build-blog.mjs';
+import { opensInNewTab, prepareBlog, summaryInfo } from './build-blog.mjs';
 import { architecturePath, readArchitecture } from './architecture-model.mjs';
 import { writeArchitecture } from './build-architecture.mjs';
 
@@ -150,7 +150,7 @@ function project(item) {
         : '<div class="project-preview"><span>Screenshot placeholder</span></div>';
     return preview + '<div class="project-content">' +
         (featured ? '<p class="featured-label">Featured infrastructure project</p>' : '') +
-        (english(item.status) ? '<p class="project-status">' + escape(english(item.status)) + '</p>' : '') + tag('h3', english(item.title)) +
+        (english(item.status) ? '<p class="project-status" data-status-color="' + escape(text(item.statusColor)) + '">' + escape(english(item.status)) + '</p>' : '') + tag('h3', english(item.title)) +
         tag('p', english(item.description)) + list(item.technologies, 'skill-tags') +
         (featured && explorerRoute ? '<a class="hero-button project-architecture-link" href="' + explorerRoute + '">Explore Interactive Architecture</a>' : '') +
         '<div class="project-links">' + link(repository, featured ? 'GitHub documentation' : 'GitHub repository') + link(demo, 'Live demo') +
@@ -347,12 +347,16 @@ const seo = [
 
 function latestArticles(articles) {
     if (!articles.length) return '';
-    const label = (lang, text) => '<span data-home-language="' + lang + '" lang="' + lang + '"' + (lang === 'fr' ? ' hidden' : '') + '>' + escape(text) + '</span>';
-    const cards = articles.slice(0, 3).map(article => '<article><a href="/blog/' + article.slug + '/">' +
-        (article.cover ? '<img src="' + escape('/' + previewFor(article.cover).replace(/^\//, '')) + '" width="320" height="180" loading="lazy" decoding="async" alt="">' : '') +
-        '<div><time datetime="' + article.published + '">' + article.published + '</time><h3>' +
-        label('en', article.title.en) + label('fr', article.title.fr) + '</h3><p>' +
-        label('en', article.summary.en) + label('fr', article.summary.fr) + '</p></div></a></article>').join('');
+    const localized = (en, fr, tag = 'span') => '<' + tag + ' data-home-language="en" lang="en">' + en +
+        '</' + tag + '><' + tag + ' data-home-language="fr" lang="fr" hidden>' + fr + '</' + tag + '>';
+    const cards = articles.slice(0, 4).map(article => '<article class="latest-card">' +
+        (article.cover ? '<div class="latest-cover"><img src="' + escape('/' + previewFor(article.cover).replace(/^\//, '')) +
+            '" width="800" height="450" loading="lazy" decoding="async" alt="' + escape(article.coverAlt.en) +
+            '" data-cover-alt-en="' + escape(article.coverAlt.en) + '" data-cover-alt-fr="' + escape(article.coverAlt.fr) + '"></div>' : '') +
+        '<div class="latest-copy"><div class="latest-meta">' + localized(summaryInfo(article, 'en'), summaryInfo(article, 'fr'), 'div') +
+        '</div><h3>' + localized(escape(article.title.en), escape(article.title.fr)) + '</h3><p class="latest-summary">' +
+        localized(escape(article.summary.en), escape(article.summary.fr)) + '</p><a class="latest-read" href="/blog/' + article.slug + '/">' +
+        localized('Read article', 'Lire l’article') + '<span aria-hidden="true">→</span></a></div></article>').join('');
     return '<section id="latest-articles" class="latest-articles bento-card" aria-labelledby="latest-title"><div class="latest-heading">' +
         '<h2 id="latest-title">Latest technical articles</h2><a href="/blog/">Browse the blog</a></div><div class="latest-grid">' + cards + '</div></section>';
 }
@@ -370,6 +374,7 @@ function replaceBlock(label, value) {
 }
 if (personalLogo) {
     replaceBlock('brand', '<img src="' + escape(previewFor(personalLogo)) + '" width="48" height="48" alt="">');
+    replaceBlock('footer-logo', '<img src="' + escape(previewFor(personalLogo)) + '" width="48" height="48" alt="" loading="lazy" decoding="async">');
 }
 html = html.replace('type="image/png">', 'type="image/png">\n\t<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">');
 function fill(name, value) {
@@ -385,14 +390,24 @@ replaceBlock('seo', '\n\t' + seo + '\n\t');
 replaceBlock('latest', latestArticles(blog.articles));
 fillText('portfolio-name', name);
 fillText('footer-name', name);
-for (const key of ['title', 'intro', 'location', 'status']) fillText('hero-' + (key === 'title' ? 'role' : key), english(profile.homepage[key]));
+fillText('footer-role', english(profile.homepage?.title));
+fillText('contact-location', english(profile.homepage?.location));
+if (english(profile.homepage?.location)) html = html.replace('id="contact-location-card" hidden', 'id="contact-location-card"');
+for (const key of ['title', 'intro', 'location', 'status', 'availability']) fillText('hero-' + (key === 'title' ? 'role' : key), english(profile.homepage[key]));
 fillText('typed-role', english(profile.homepage.terminal));
-fillText('public-email', text(profile.contact?.email));
+const contactEmail = text(profile.contact?.email);
+fillText('public-email', contactEmail);
+if (/^[^\s@?&#]+@[^\s@?&#]+$/.test(contactEmail)) {
+    html = html.replace('id="footer-email" hidden', 'id="footer-email" href="mailto:' + escape(contactEmail) + '"');
+}
 const icons = new Map(Array.from(html.matchAll(/<template data-expertise-icon="([a-z-]+)">([\s\S]*?)<\/template>/g), ([, key, icon]) => [key, icon]));
 fill('expertise', cards(profile.expertise, 'expertise-card', item =>
     (icons.get(item.icon) ?? '') + tag('h3', english(item.title)) + tag('p', english(item.description))));
 const qualifications = items(education).map(item => english(item.qualification).replace(/[.!?]+$/, '')).filter(Boolean);
 fill('about', items(profile.about).map(item => biography(item, qualifications)).join(''));
+const languages = items(profile.languages).filter(item => english(item.name) && english(item.level));
+fill('languages', languages.map(item => '<li>' + tag('strong', english(item.name)) + tag('span', english(item.level)) + '</li>').join(''));
+if (languages.length) html = html.replace('aria-labelledby="languages-title" hidden', 'aria-labelledby="languages-title"');
 fill('education', timeline(education, item => {
     const details = tag('h3', english(item.school)) +
         (english(item.qualification) ? '<p class="education-qualification">' + escape(english(item.qualification)) + '</p>' : '') + tag('p', english(item.location));
@@ -421,11 +436,11 @@ if (certificates.length) {
         .replace('id="portfolio-certifications" hidden', 'id="portfolio-certifications"');
 }
 if (text(profile.contact?.email)) html = html.replace('id="email-placeholder">', 'id="email-placeholder" hidden>');
-if (profile.homepage.available === true) html = html.replace('id="hero-availability" hidden', 'id="hero-availability"');
+if (english(profile.homepage.availability)) html = html.replace('id="hero-availability" hidden', 'id="hero-availability"');
 if (cv) html = html.replace(/(id="download-cv"[^>]+) hidden>/, (_all, opening) => opening + ' href="' + escape(cv) + '">');
 for (const [service, url] of Object.entries({ github, linkedin: linkedIn })) {
     if (!url) continue;
-    const link = new RegExp('(id="(?:public|hero)-' + service + '"[^>]*?) hidden>', 'g');
+    const link = new RegExp('(id="(?:public|hero|footer)-' + service + '"[^>]*?) hidden>', 'g');
     html = html.replace(link, (_all, opening) => opening + ' href="' + escape(url) + '"' + linkNavigation(url) + '>');
     html = html.replace('id="' + service + '-placeholder">', 'id="' + service + '-placeholder" hidden>');
 }

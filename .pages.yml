@@ -121,10 +121,10 @@ content:
     - name: terminal
       label: Terminal animation text
       component: optional_line
-    - name: available
-      label: Open to IT opportunities
-      type: boolean
-      default: false
+    - name: availability
+      label: Availability line
+      component: optional_line
+      description: Shown below the professional status when set.
   - name: expertise
     label: Homepage expertise cards
     type: object
@@ -145,6 +145,18 @@ content:
       component: required_line
     - name: description
       label: Description
+      component: required_line
+  - name: languages
+    label: Languages
+    type: object
+    list: true
+    required: false
+    fields:
+    - name: name
+      label: Language
+      component: required_line
+    - name: level
+      label: Proficiency
       component: required_line
   - name: about
     label: About Me paragraphs
@@ -387,6 +399,13 @@ content:
   - name: status
     label: Status
     component: optional_line
+  - name: statusColor
+    label: Status color
+    type: select
+    required: false
+    description: Leave empty for neutral text and dot. Colors adapt to the selected theme.
+    options:
+      values: [amber, green, teal]
   - name: description
     label: Description
     component: required_text
