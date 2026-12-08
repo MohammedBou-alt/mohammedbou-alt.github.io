@@ -205,6 +205,7 @@ function certificateAsset(value, pdf = false) {
 
 const certificates = items(certs).map(item => ({
     ...item, image: certificateAsset(item.image), pdf: certificateAsset(item.pdf, true),
+    issuerLogo: certificateAsset(item.issuerLogo),
 }));
 
 const certificatePdfs = new Set(certificates.map(item => item.pdf).filter(Boolean));
@@ -224,7 +225,9 @@ function certificate(item, index) {
         '" alt="' + escape('Course completion certificate: ' + title) + '" loading="lazy" decoding="async"></noscript></div>' +
         '<a class="certificate-button certificate-fullscreen" href="' + escape(item.image) + '">Open fullscreen preview</a></div></details>' : '';
     const meta = tag('span', english(item.category)) + dateMarkup(item.date);
-    return '<li class="certificate-card"><div class="certificate-header"><span class="certificate-icon">' + certificateIcon +
+    const issuerMark = item.issuerLogo ? '<img src="' + escape(item.issuerLogo) +
+        '" alt="" width="64" height="64" loading="lazy" decoding="async">' : certificateIcon;
+    return '<li class="certificate-card"><div class="certificate-header"><span class="certificate-icon">' + issuerMark +
         '</span><div class="certificate-content"><h3 id="certificate-title-' + index + '">' + escape(title) + '</h3>' + tag('p', english(item.issuer)) +
         (meta ? '<div class="certificate-meta">' + meta + '</div>' : '') + '</div>' +
         (pdf || verification ? '<div class="certificate-actions">' + pdf + verification + '</div>' : '') +
@@ -242,7 +245,7 @@ const featuredRepository = 'https://github.com/MohammedBou-alt/virtualized-it-in
 const infrastructureArticle = blog.articles.find(article => article.slug === 'network-segmentation-pfsense-vlans');
 const portfolioAssets = new Set([portrait, personalLogo, cv, ...projects.flatMap(project =>
     [media(project.cover), ...(Array.isArray(project.screenshots) ? project.screenshots.map(shot => media(shot?.image)) : [])]),
-    ...certificates.flatMap(item => [item.image, item.pdf]),
+    ...certificates.flatMap(item => [item.image, item.pdf, item.issuerLogo]),
     ...items(education).map(item => media(item.logo)), ...items(work).map(item => media(item.logo))]);
 // Use the smaller display versions while their CMS originals match the source images.
 const previewSources = {

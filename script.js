@@ -954,7 +954,17 @@ function renderCertification(item, index) {
     const issuer = localText(item.issuer);
     const header = element("div", "", "certificate-header");
     const icon = element("span", "", "certificate-icon");
-    icon.append(certificateIconTemplate.content.cloneNode(true));
+    if (item.issuerLogo) {
+        const logo = element("img");
+        logo.alt = "";
+        logo.width = logo.height = 64;
+        logo.loading = "lazy";
+        logo.decoding = "async";
+        logo.src = item.issuerLogo;
+        icon.append(logo);
+    } else {
+        icon.append(certificateIconTemplate.content.cloneNode(true));
+    }
     const content = element("div", "", "certificate-content");
     const heading = element("h3", title);
     heading.id = "certificate-title-" + index;
@@ -1161,6 +1171,7 @@ async function loadPortfolioData() {
     }));
     const publicCertifications = records(certifications).map(item => ({
         ...item, image: publicMedia(item.image), pdf: publicMedia(item.pdf, "pdf"),
+        issuerLogo: publicMedia(item.issuerLogo),
     }));
     const withLogos = entries => records(entries).map(item => ({ ...item, logo: publicMedia(item.logo) }));
     return { profile, education: withLogos(education), skills: records(skills), experience: withLogos(experience),

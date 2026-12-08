@@ -1636,13 +1636,16 @@ body main :is(.expertise-grid, .skills-grid, #portfolio-about, .contact-layout) 
 .certificate-icon {
   display: grid;
   place-items: center;
-  width: 2.65rem;
-  height: 2.65rem;
+  width: 64px;
+  height: 64px;
+  box-sizing: border-box;
+  padding: .2rem;
   border-radius: .5rem;
   background: var(--hover-bg);
   color: var(--teal);
 }
 
+.certificate-icon img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: .3rem; }
 .certificate-icon svg { width: 1.45rem; height: 1.45rem; }
 .certificate-content h3 { margin: 0 0 .15rem; }
 .certificate-content p { margin: 0; color: var(--muted-text); }

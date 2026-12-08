@@ -488,6 +488,15 @@ content:
   - name: issuer
     label: Issuing organization
     component: required_line
+  - name: issuerLogo
+    label: Issuer logo
+    type: image
+    required: false
+    description: Optional JPEG, PNG or WebP up to 2 MiB. A certificate icon appears when this field is empty.
+    options:
+      media: portfolio_media
+      path: assets/certificates
+      extensions: [jpg, jpeg, png, webp]
   - name: category
     label: Category
     component: optional_line
