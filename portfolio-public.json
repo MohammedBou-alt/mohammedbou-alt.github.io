@@ -14,14 +14,17 @@
       "fr": "Maroc"
     },
     "status": {
-      "en": "IT Network and Infrastructure Intern at LPN — Librairie Papeterie Nationale",
-      "fr": "Stagiaire en réseaux et infrastructure informatique chez LPN — Librairie Papeterie Nationale"
+      "en": "Open to Work — Seeking junior IT opportunities",
+      "fr": "À la recherche d'une opportunité professionnelle junior en informatique"
     },
     "terminal": {
       "en": "Virtualization / Networking / Systems / Containers",
       "fr": "Virtualisation / Réseaux / Systèmes / Conteneurs"
     },
-    "available": false
+    "availability": {
+      "en": "Available immediately",
+      "fr": "Disponible immédiatement"
+    }
   },
   "expertise": [
     {
@@ -77,6 +80,38 @@
     {
       "en": "I develop my technical skills through hands-on infrastructure projects, with a focus on networking, server administration, virtualization, cybersecurity, and automation.",
       "fr": "Je développe mes compétences sur des projets pratiques d’infrastructure, notamment en réseaux, administration de serveurs, virtualisation, cybersécurité et automatisation."
+    }
+  ],
+  "languages": [
+    {
+      "name": {
+        "en": "Arabic",
+        "fr": "Arabe"
+      },
+      "level": {
+        "en": "Native",
+        "fr": "Langue maternelle"
+      }
+    },
+    {
+      "name": {
+        "en": "French",
+        "fr": "Français"
+      },
+      "level": {
+        "en": "Intermediate (B1)",
+        "fr": "Intermédiaire (B1)"
+      }
+    },
+    {
+      "name": {
+        "en": "English",
+        "fr": "Anglais"
+      },
+      "level": {
+        "en": "Intermediate (B1)",
+        "fr": "Intermédiaire (B1)"
+      }
     }
   ],
   "contact": {

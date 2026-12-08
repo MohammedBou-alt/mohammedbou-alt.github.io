@@ -8,6 +8,7 @@
       "en": "VoIP extension in progress",
       "fr": "Extension VoIP en cours"
     },
+    "statusColor": "amber",
     "description": {
       "en": "A virtualized infrastructure lab with segmented networks, directory services, and self-hosted tools.",
       "fr": "Un environnement de test virtualisé avec des réseaux segmentés, des services d’annuaire et des outils auto-hébergés."
@@ -82,6 +83,7 @@
       "en": "Completed",
       "fr": "Terminé"
     },
+    "statusColor": "green",
     "description": {
       "en": "A Cisco Packet Tracer simulation of a segmented enterprise network with shared services.",
       "fr": "Simulation d’un réseau d’entreprise segmenté avec des services partagés, réalisée dans Cisco Packet Tracer."
@@ -137,6 +139,7 @@
       "en": "Live — continuously improving",
       "fr": "En ligne — en amélioration continue"
     },
+    "statusColor": "teal",
     "description": {
       "en": "A responsive website showcasing my technical skills, experience, and infrastructure projects.",
       "fr": "Un site adapté à différentes tailles d’écran pour présenter mes compétences, mon parcours et mes projets d’infrastructure."

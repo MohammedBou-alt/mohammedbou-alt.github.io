@@ -1,5 +1,11 @@
 // English source strings and their French translations.
 const frenchDictionary = {
+    "Your name": "Votre nom",
+    "Your email": "Votre adresse e-mail",
+    "Languages": "Langues",
+    "Location": "Localisation",
+    "Footer links": "Liens de pied de page",
+    "I welcome job opportunities and technical discussions about infrastructure, systems and networking.": "Je suis ouvert aux opportunités professionnelles et aux échanges techniques sur les infrastructures, les systèmes et les réseaux.",
     "Professional Experience": "Expérience professionnelle",
     "Current internship": "Stage en cours",
     "Current role": "Poste actuel",
@@ -156,8 +162,8 @@ const homepageElements = {
     intro: document.getElementById("hero-intro"),
     location: document.getElementById("hero-location"),
     status: document.getElementById("hero-status"),
+    availability: document.getElementById("hero-availability"),
 };
-const homepageAvailability = document.getElementById("hero-availability");
 const typedRole = document.getElementById("typed-role");
 
 const terminalText = typedRole.textContent.trim();
@@ -566,6 +572,7 @@ function renderProjectCard(card, project, retainedImage) {
     card.querySelector("[data-project-description]").textContent = project.description;
     const status = card.querySelector(".project-status");
     status.textContent = project.status;
+    status.dataset.statusColor = project.statusColor;
     status.hidden = !project.status;
     for (const field of ["repository", "demo", "linkedin", "article"]) {
         const link = card.querySelector("[data-project-" + field + "]");
@@ -602,6 +609,7 @@ function renderProjectCard(card, project, retainedImage) {
         return { url, display: imagePreviews[url], title: image.title || translate("Screenshot {number}", { number: index + 1 }), description: image.description };
     });
     const hasMultiple = slides.length > 1;
+    gallery.querySelector(".gallery-controls").hidden = !hasMultiple;
     previous.disabled = next.disabled = !hasMultiple;
     thumbnailList.hidden = !hasMultiple;
 
@@ -666,7 +674,7 @@ function renderProjectCard(card, project, retainedImage) {
     });
     stage.addEventListener("click", () => {
         openGallery = controls;
-        viewerNavigation.hidden = false;
+        viewerNavigation.hidden = !hasMultiple;
         viewerDocuments.replaceChildren();
         select(selected);
         galleryViewer.showModal();
@@ -928,6 +936,7 @@ function renderProject(item, retainedImage) {
         title: localText(item.title),
         description: localText(item.description),
         status: localText(item.status),
+        statusColor: typeof item.statusColor === "string" ? item.statusColor : "",
         repository: httpsLink(item.repository),
         demo: httpsLink(item.demo),
         linkedin: linkedinPost(item.linkedin),
@@ -1060,13 +1069,18 @@ function renderPortfolio(portfolio, reuseStaticSections = false) {
     const name = profile.name || document.getElementById("portfolio-name").textContent;
     document.getElementById("portfolio-name").textContent = name;
     document.getElementById("footer-name").textContent = name;
-    const role = localText(profile.homepage?.title).split(" | ")[0];
+    const headline = localText(profile.homepage?.title);
+    document.getElementById("footer-role").textContent = headline;
+    const locationText = localText(profile.homepage?.location);
+    document.getElementById("contact-location").textContent = locationText;
+    document.getElementById("contact-location-card").hidden = !locationText;
+    const role = headline.split(" | ")[0];
     document.title = [name, [role, translate("Portfolio")].filter(Boolean).join(" ")].join(" | ");
     document.querySelector('meta[name="description"]').content = localText(profile.homepage?.intro);
     for (const [key, node] of Object.entries(homepageElements)) {
         node.textContent = localText(profile.homepage?.[key]);
     }
-    homepageAvailability.hidden = profile.homepage?.available !== true;
+    homepageElements.availability.hidden = !homepageElements.availability.textContent;
 
     if (!reuseStaticSections) {
         renderSection("expertise", records(profile.expertise), renderExpertise);
@@ -1075,6 +1089,15 @@ function renderPortfolio(portfolio, reuseStaticSections = false) {
         renderSection("education", education, renderEducation);
         renderSection("skills", skills, renderSkills);
         renderSection("experience", experience, renderExperience);
+    }
+    if (!reuseStaticSections) {
+        const languages = records(profile.languages).filter(item => localText(item.name) && localText(item.level));
+        renderSection("languages", languages, item => {
+            const entry = element("li");
+            entry.append(element("strong", localText(item.name)), element("span", localText(item.level)));
+            return entry;
+        });
+        document.getElementById("about-languages").hidden = languages.length === 0;
     }
     renderSection("certifications", certifications, renderCertification);
     document.getElementById("certifications-empty").hidden = certifications.length > 0;
@@ -1086,13 +1109,18 @@ function renderPortfolio(portfolio, reuseStaticSections = false) {
     renderSection("projects", projects, item => renderProject(item, featuredImage));
 
     const contact = profile.contact || {};
-    publicEmail.textContent = contact.email || "you@example.com";
+    const email = typeof contact.email === "string" ? contact.email.trim() : "";
+    publicEmail.textContent = email;
+    const footerEmail = document.getElementById("footer-email");
+    footerEmail.hidden = !/^[^\s@?&#]+@[^\s@?&#]+$/.test(email);
+    if (footerEmail.hidden) footerEmail.removeAttribute("href");
+    else footerEmail.href = "mailto:" + email;
     copyFeedback.textContent = "";
     document.getElementById("email-placeholder").hidden = Boolean(contact.email);
     for (const service of ["linkedin", "github"]) {
         const address = httpsLink(contact[service]);
         document.getElementById(service + "-placeholder").hidden = Boolean(address);
-        for (const prefix of ["public-", "hero-"]) {
+        for (const prefix of ["public-", "hero-", "footer-"]) {
             const link = document.getElementById(prefix + service);
             link.hidden = !address;
             if (address) setPortfolioLink(link, address);
@@ -1202,9 +1230,14 @@ const languageSelect = document.getElementById("portfolio-language-select");
 function applyPageLanguage(translateContent = true) {
     document.documentElement.lang = pageLanguage;
     languageSelect.value = pageLanguage;
+    contactForm.elements.namedItem("name").placeholder = translate("Your name");
+    contactForm.elements.namedItem("email").placeholder = translate("Your email");
     if (translateContent) translateTree(document.body);
     for (const text of document.querySelectorAll("[data-home-language]")) {
         text.hidden = text.dataset.homeLanguage !== pageLanguage;
+    }
+    for (const image of document.querySelectorAll("[data-cover-alt-fr]")) {
+        image.alt = pageLanguage === "fr" ? image.dataset.coverAltFr : image.dataset.coverAltEn;
     }
     setSidebarMenuOpen(isSidebarMenuOpen());
     applyTheme(pageRoot.dataset.theme);
