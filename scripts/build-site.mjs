@@ -219,8 +219,9 @@ function certificate(item, index) {
         '<summary class="certificate-summary" aria-labelledby="certificate-action-' + index + ' certificate-title-' + index + '">' +
         '<span id="certificate-action-' + index + '"><span class="certificate-label-open">View certificate</span>' +
         '<span class="certificate-label-close">Hide certificate</span></span><span class="certificate-chevron" aria-hidden="true"></span></summary>' +
-        '<div class="certificate-preview"><div class="certificate-media"><img src="' + escape(item.image) +
-        '" alt="' + escape('Course completion certificate: ' + title) + '" loading="lazy" decoding="async"></div>' +
+        '<div class="certificate-preview"><div class="certificate-media" data-image="' + escape(item.image) +
+        '" data-alt="' + escape('Course completion certificate: ' + title) + '"><noscript><img src="' + escape(item.image) +
+        '" alt="' + escape('Course completion certificate: ' + title) + '" loading="lazy" decoding="async"></noscript></div>' +
         '<a class="certificate-button certificate-fullscreen" href="' + escape(item.image) + '">Open fullscreen preview</a></div></details>' : '';
     const meta = tag('span', english(item.category)) + dateMarkup(item.date);
     return '<li class="certificate-card"><div class="certificate-header"><span class="certificate-icon">' + certificateIcon +

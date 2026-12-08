@@ -999,12 +999,7 @@ function renderCertification(item, index) {
     chevron.setAttribute("aria-hidden", "true");
     summary.append(chevron);
     const preview = element("div", "", "certificate-preview");
-    const image = element("img");
     const alt = translate("Course completion certificate: {title}", { title });
-    image.alt = alt;
-    image.loading = "lazy";
-    image.decoding = "async";
-    image.src = item.image;
     const fullscreen = element("a", translate("Open fullscreen preview"), "certificate-button certificate-fullscreen");
     fullscreen.href = item.image;
     fullscreen.addEventListener("click", event => {
@@ -1026,19 +1021,29 @@ function renderCertification(item, index) {
         galleryViewer.showModal();
     });
     const media = element("div", "", "certificate-media");
-    media.append(image);
+    media.dataset.image = item.image;
+    media.dataset.alt = alt;
     preview.append(media, fullscreen);
     disclosure.append(summary, preview);
     entry.append(disclosure);
-    disclosure.addEventListener("toggle", () => {
-        if (!disclosure.open) return;
-        // Fallback for browsers without named details groups.
-        for (const open of entry.parentElement?.querySelectorAll(".certificate-disclosure[open]") ?? []) {
-            if (open !== disclosure) open.open = false;
-        }
-    });
     return entry;
 }
+
+document.getElementById("portfolio-certifications").addEventListener("toggle", event => {
+    const disclosure = event.target;
+    if (!disclosure.matches(".certificate-disclosure[open]")) return;
+    // Fallback for browsers without named details groups.
+    for (const open of event.currentTarget.querySelectorAll(".certificate-disclosure[open]")) {
+        if (open !== disclosure) open.open = false;
+    }
+    const media = disclosure.querySelector(".certificate-media");
+    if (media.firstElementChild?.tagName === "IMG") return;
+    const image = element("img");
+    image.alt = media.dataset.alt;
+    image.decoding = "async";
+    image.src = media.dataset.image;
+    media.prepend(image);
+}, true);
 
 function renderPortfolio(portfolio, reuseStaticSections = false) {
     const { profile, education, skills, experience, projects, certifications } = portfolio;
