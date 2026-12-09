@@ -2,7 +2,7 @@
     const publicOrigin = "https://mohammedbou-alt.github.io";
     const home = location.pathname === "/" || location.pathname === "/index.html";
     const blog = /^\/blog(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?\/$/.test(location.pathname);
-    const architecture = location.pathname === "/projects/proxmox-infrastructure/";
+    const architecture = ["/projects/proxmox-infrastructure/", "/projects/cisco-packet-tracer/"].includes(location.pathname);
     if (location.origin !== publicOrigin || !(home || blog || architecture) || window.top !== window.self) return;
 
     const beaconUrl = "https://static.cloudflareinsights.com/beacon.min.js";

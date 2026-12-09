@@ -2,6 +2,7 @@
     'use strict';
 
     const root = document.documentElement;
+    const projectName = document.title.split(' | ').at(-1);
     const workspace = document.querySelector('.explorer-workspace');
     const viewport = workspace.querySelector('.map-viewport');
     const tabs = [...workspace.querySelectorAll('[data-tab]')];
@@ -80,7 +81,7 @@
                 node.setAttribute('aria-label', visibleName + ' ' + visibleType + (fullName === visibleName ? '' : ' · ' + fullName));
             }
         }
-        document.title = document.querySelector('h1 [data-language="' + language + '"]').textContent + ' | Proxmox Lab';
+        document.title = document.querySelector('h1 [data-language="' + language + '"]').textContent + ' | ' + projectName;
         languageField.value = language;
         updatePicker();
         syncFullscreen();

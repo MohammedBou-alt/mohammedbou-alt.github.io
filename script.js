@@ -31,7 +31,6 @@ const frenchDictionary = {
     "Latest technical articles": "Derniers articles techniques",
     "Browse the blog": "Consulter le blog",
     "Skip to main content": "Aller au contenu principal",
-    "Pin sidebar": "Épingler la barre latérale",
     "Main navigation": "Navigation principale",
     "Home": "Accueil",
     "About Me": "À propos",
@@ -305,12 +304,12 @@ copyEmailButton.addEventListener("click", async function () {
 copyEmailButton.hidden = false;
 
 // Public preferences are separate from the private editor's saved content.
-const visitorPreferences = { theme: "dark", pinned: false, reducedMotion: false };
+const visitorPreferences = { theme: "dark", reducedMotion: false };
 
 try {
     if (localStorage.getItem("portfolio-public-theme") === "light") visitorPreferences.theme = "light";
-    visitorPreferences.pinned = localStorage.getItem("portfolio-public-pinned") === "true";
     visitorPreferences.reducedMotion = localStorage.getItem("portfolio-public-reducedMotion") === "true";
+    localStorage.removeItem("portfolio-public-pinned");
 } catch {
     // The site also works when storage is unavailable.
 }
@@ -327,7 +326,6 @@ function storeVisitorPreference(name, value) {
 // Collapsible sidebar
 const menuToggle = document.getElementById("menu-toggle");
 const sidebar = document.getElementById("portfolio-sidebar");
-const sidebarPin = document.getElementById("sidebar-pin");
 const sidebarTooltip = document.getElementById("sidebar-tooltip");
 const sidebarRoot = document.documentElement;
 const sidebarMobile = window.matchMedia("(max-width: 48rem)");
@@ -337,7 +335,6 @@ const sidebarSections = sidebarLinks.map(function (link) {
     return document.getElementById(link.dataset.section || link.hash.slice(1));
 });
 
-let sidebarPinned = visitorPreferences.pinned;
 let sidebarHovered = false;
 let sidebarHoverTimer;
 
@@ -346,18 +343,13 @@ function hideSidebarTooltip() {
 }
 
 function renderSidebar() {
-    const expanded = !sidebarMobile.matches && (sidebarPinned || sidebarHovered);
+    const expanded = !sidebarMobile.matches && (sidebarHovered || sidebar.querySelector(":focus-visible") !== null);
     sidebarRoot.dataset.sidebar = expanded ? "expanded" : "collapsed";
-    sidebarPin.setAttribute("aria-pressed", String(sidebarPinned));
     hideSidebarTooltip();
 }
 
-sidebarPin.addEventListener("click", function () {
-    sidebarPinned = !sidebarPinned;
-    renderSidebar();
-
-    storeVisitorPreference("pinned", sidebarPinned);
-});
+sidebar.addEventListener("focusin", renderSidebar);
+sidebar.addEventListener("focusout", () => queueMicrotask(renderSidebar));
 
 sidebar.addEventListener("pointerenter", function (event) {
     if (sidebarMobile.matches || event.pointerType !== "mouse") return;
@@ -391,10 +383,6 @@ sidebar.querySelectorAll(".sidebar-item").forEach(function (item) {
         if (event.pointerType === "mouse") showSidebarTooltip(item);
     });
     item.addEventListener("pointerleave", hideSidebarTooltip);
-    item.addEventListener("focus", function () {
-        showSidebarTooltip(item);
-    });
-    item.addEventListener("blur", hideSidebarTooltip);
 });
 
 sidebar.addEventListener("scroll", hideSidebarTooltip, { passive: true });
@@ -505,7 +493,6 @@ document.body.addEventListener("transitionend", function (event) {
     if (event.target === document.body) scheduleSidebarUpdate();
 });
 
-sidebarPin.hidden = false;
 menuToggle.disabled = false;
 renderSidebar();
 updateSidebarActiveLink();
@@ -928,11 +915,13 @@ function renderProject(item, retainedImage) {
         card.querySelector(".featured-label").hidden = false;
         card.querySelector("summary").textContent = translate("View project");
         card.querySelector("[data-project-repository]").textContent = translate("GitHub documentation");
-        if (featuredProject?.explorer) {
-            const explorer = card.querySelector("[data-project-explorer]");
-            explorer.href = featuredProject.explorer;
-            explorer.hidden = false;
-        }
+    }
+    const architecture = featured ? featuredProject?.explorer :
+        projectArticleLink(item.article) === "/blog/enterprise-network-cisco-packet-tracer/" ? featuredProject?.ciscoExplorer : "";
+    if (architecture) {
+        const explorer = card.querySelector("[data-project-explorer]");
+        explorer.href = architecture;
+        explorer.hidden = false;
     }
     renderProjectCard(card, {
         title: localText(item.title),
@@ -1249,7 +1238,10 @@ function applyPageLanguage(translateContent = true) {
         showContactFeedback(currentContactFeedback, contactFeedback.dataset.state, contactServiceDetails);
     }
 
-    if (publishedPortfolio) renderPortfolio(publishedPortfolio);
+    if (publishedPortfolio) {
+        renderPortfolio(publishedPortfolio);
+        document.dispatchEvent(new Event("portfolio:rendered"));
+    }
     displayTerminal();
 }
 
@@ -1277,31 +1269,6 @@ reduceAnimations.addEventListener("change", () => {
     applyMotionPreference();
 });
 
-function observeHomepageMotion() {
-    if (!("IntersectionObserver" in window)) return;
-    const reveal = new IntersectionObserver((entries, observer) => {
-        for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            entry.target.classList.remove("motion-pending");
-            observer.unobserve(entry.target);
-        }
-    }, { threshold: .04 });
-    const sections = ".bento-content > section:not(#projects, #certifications, #latest-articles)";
-    const cards = ".project-card, .latest-card, .certificate-card, .portfolio-footer";
-    for (const element of document.querySelectorAll(sections + ", " + cards)) {
-        if (element.getBoundingClientRect().top <= innerHeight + 12) continue;
-        element.classList.add("motion-reveal", "motion-pending");
-        reveal.observe(element);
-    }
-    const visibility = new IntersectionObserver(entries => {
-        for (const entry of entries) entry.target.toggleAttribute("data-motion-visible", entry.isIntersecting);
-    });
-    for (const element of document.querySelectorAll(".circuit-motion, .hero-status")) visibility.observe(element);
-    const syncVisibility = () => pageRoot.toggleAttribute("data-motion-paused", document.hidden);
-    document.addEventListener("visibilitychange", syncVisibility);
-    syncVisibility();
-}
-
 const systemReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 if (!visitorPreferences.reducedMotion && !systemReducedMotion.matches && window.scrollY < 80) {
     pageRoot.setAttribute("data-motion-intro", "");
@@ -1320,7 +1287,7 @@ loadPortfolioData().then((portfolio) => {
 }).catch((error) => {
     document.getElementById("portfolio-load-error").hidden = false;
     console.warn("Public portfolio content could not be loaded:", error);
-}).finally(observeHomepageMotion);
+}).finally(() => document.dispatchEvent(new Event("portfolio:rendered")));
 settingsToggle.hidden = false;
 
 // Static absolute web links use the same rule as links created from CMS data.

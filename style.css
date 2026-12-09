@@ -812,14 +812,12 @@ a {
 }
 
 .sidebar-item:hover,
-.sidebar-item[aria-current="location"],
-.sidebar-item[aria-pressed="true"] {
+.sidebar-item[aria-current="location"] {
   background-color: var(--hover-bg);
   color: var(--accent);
 }
 
-.sidebar-item[aria-current="location"],
-.sidebar-item[aria-pressed="true"] {
+.sidebar-item[aria-current="location"] {
   border-color: var(--accent);
 }
 
@@ -901,8 +899,7 @@ a {
     border-bottom: 1px solid var(--border);
   }
 
-  .sidebar-menu:not([hidden])[aria-expanded="false"]+.portfolio-sidebar,
-  .portfolio-sidebar .sidebar-pin {
+  .sidebar-menu:not([hidden])[aria-expanded="false"]+.portfolio-sidebar {
     display: none;
   }
 
@@ -1313,7 +1310,7 @@ body::after { inset: 0 0 auto auto; transform: scaleX(-1); }
   place-items: center;
   width: 2.45rem;
   min-height: 2.45rem;
-  margin: .34rem auto .6rem;
+  margin: .34rem auto .35rem;
   border: 1px solid color-mix(in srgb, var(--teal) 60%, var(--border));
   border-radius: .52rem;
   background: var(--hover-bg);
@@ -1873,13 +1870,13 @@ body main :is(.expertise-grid, .skills-grid, #portfolio-about, .contact-layout) 
   .bento-content > :is(#about, #education) { align-self: stretch; }
   .projects-grid > .project-card:not(.project-featured) {
     display: grid;
-    grid-row: span 7;
+    grid-row: span 8;
     grid-template-rows: subgrid;
     row-gap: 0;
   }
   .projects-grid > .project-card:not(.project-featured) .project-content {
     display: grid;
-    grid-row: span 6;
+    grid-row: span 7;
     grid-template-rows: subgrid;
     align-items: start;
     row-gap: 0;
@@ -1888,8 +1885,9 @@ body main :is(.expertise-grid, .skills-grid, #portfolio-about, .contact-layout) 
   .projects-grid > .project-card:not(.project-featured) h3 { grid-row: 2; }
   .projects-grid > .project-card:not(.project-featured) .project-content > p:not(.project-status, .featured-label) { grid-row: 3; }
   .projects-grid > .project-card:not(.project-featured) .skill-tags { grid-row: 4; }
-  .projects-grid > .project-card:not(.project-featured) .project-links { grid-row: 5; }
-  .projects-grid > .project-card:not(.project-featured) details { grid-row: 6; }
+  .projects-grid > .project-card:not(.project-featured) .project-architecture-link { grid-row: 5; }
+  .projects-grid > .project-card:not(.project-featured) .project-links { grid-row: 6; }
+  .projects-grid > .project-card:not(.project-featured) details { grid-row: 7; margin-block-start: 0; }
 }
 
 .certificate-icon { width: 5.5rem; height: 3.25rem; }
@@ -1974,45 +1972,24 @@ body > .portfolio-footer { display: flex; justify-content: space-between; align-
 .footer-top:focus-visible { outline-offset: 3px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-motion-intro] .hero-copy > :is(h1, .hero-role, .hero-intro, .hero-status, .hero-actions) {
-    animation: hero-arrival .38s cubic-bezier(.2,.65,.35,1) both;
-  }
-  :root[data-motion-intro] .hero-role { animation-delay: .06s; }
-  :root[data-motion-intro] .hero-intro { animation-delay: .12s; }
-  :root[data-motion-intro] .hero-status { animation-delay: .18s; }
-  :root[data-motion-intro] .hero-actions { animation-delay: .24s; }
   :root[data-motion-intro] #typed-role { animation: terminal-type .82s steps(30, end) .22s both; }
-  @keyframes hero-arrival { from { opacity: .75; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes terminal-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
   :root:not([data-reduce-motion]) .circuit-motion { visibility: visible; }
-  .circuit-motion path { animation: circuit-signal 17s linear 1.25s infinite both paused; }
-  .circuit-motion path + path { animation-duration: 22s; animation-delay: 6s; }
   .hero-availability::before { animation: availability-pulse 3.6s ease-in-out infinite paused; }
-  :root:not([data-motion-paused]) .circuit-motion[data-motion-visible] path,
   :root:not([data-motion-paused]) .hero-status[data-motion-visible] .hero-availability::before { animation-play-state: running; }
-  @keyframes circuit-signal {
-    0% { opacity: 0; stroke-dashoffset: 4; }
-    6% { opacity: .55; }
-    35% { opacity: .55; stroke-dashoffset: -88; }
-    40%, 100% { opacity: 0; stroke-dashoffset: -98; }
-  }
   @keyframes availability-pulse {
     0%, 100% { opacity: .85; transform: scale(1); }
     50% { opacity: 1; transform: scale(1.24); }
   }
 
-  .motion-reveal { transition: opacity .34s ease, transform .34s cubic-bezier(.2,.65,.35,1); }
-  :root:not([data-reduce-motion]) .motion-pending:not(:focus-within) { opacity: .72; transform: translateY(7px); }
-  .project-card, .latest-card { transition: opacity .34s ease, transform .34s ease, translate .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .project-card, .latest-card { transition: border-color .18s ease, box-shadow .18s ease; }
   .site-header :is(.hero-button, .hero-social), .latest-read, .footer-top, .footer-top span, #contact-submit {
-    transition: translate .17s ease, color .17s ease, border-color .17s ease, background-color .17s ease;
+    transition: color .17s ease, border-color .17s ease, background-color .17s ease;
   }
   .skill-tags li { transition: border-color .16s ease, color .16s ease, background-color .16s ease; }
   .hero-profile { transition: outline-color .18s ease, box-shadow .18s ease; }
   .certificate-chevron { transition: transform .18s ease; }
-  .certificate-disclosure[open] .certificate-preview { animation: certificate-appear .2s ease-out; }
-  @keyframes certificate-appear { from { opacity: .72; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
   #contact .contact-form :is(input, textarea) { transition: border-color .15s ease, box-shadow .15s ease; }
   .sidebar-item { transition: background-color .17s ease, color .17s ease, box-shadow .17s ease, border-color .17s ease; }
 }
@@ -2027,11 +2004,7 @@ body > .portfolio-footer { display: flex; justify-content: space-between; align-
   .skill-tags li:hover { border-color: var(--teal); color: var(--text); background: var(--hover-bg); }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :root:not([data-reduce-motion]) :is(.project-card, .latest-card):hover { translate: 0 -2px; }
   :root:not([data-reduce-motion]) .footer-top:hover span { translate: 0 -2px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-reduce-motion]) :is(.hero-button, .hero-social, .latest-read, .footer-top):active { translate: 0 1px; }
 }
 #contact .contact-form :is(input, textarea):focus { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal) 22%, transparent); }
 :root[data-reduce-motion] { scroll-behavior: auto; }

@@ -1,8 +1,10 @@
 import { readFile, writeFile, copyFile, mkdir, lstat, unlink } from 'node:fs/promises';
 import path from 'node:path';
+import { bundleBrowser } from './browser-bundles.mjs';
 import {
-    architecturePath, canonical, labels, languages, groups, types, statuses, connectionTypes, views, documentation,
+    canonical, labels, languages, statuses, proxmoxArchitecture,
 } from './architecture-model.mjs';
+import { ciscoEvidence } from './cisco-evidence.mjs';
 
 const e = value => String(value).replace(/[&<>"']/g, ch => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -20,6 +22,9 @@ const boxWidth = 226;
 const boxHeight = 54;
 const laneWidth = 308;
 const paths = {
+    router: 'M2 7h16v9H2z M6 11h8m-6-2-2 2 2 2m4-4 2 2-2 2',
+    switch: 'M2 7h16v8H2z M5 10v2m3-2v2m4-2v2m3-2v2',
+    workstation: 'M3 4h14v10H3z M7 17h6m-3-3v3',
     host: 'M3 4h14v5H3z M3 11h14v5H3z M6 6.5h1m-1 7h1',
     firewall: 'M10 2l6 3v4c0 4-2 6-6 9-4-3-6-5-6-9V5z M7 10l2 2 4-4',
     bridge: 'M3 5h14v10H3z M6 8h2m4 0h2m-8 4h2m4 0h2',
@@ -34,7 +39,7 @@ function svgText(value, x, y, className, limit = 28) {
         '" data-language="' + lang + '"' + (lang === 'fr' ? ' hidden' : '') + '>' + e(short(value[lang], limit)) + (className === 'node-name' ? ' ' : '') + '</text>').join('');
 }
 
-function graph(components, connections, view) {
+function graph(components, connections, view, { views, groups, types, key }) {
     const { lanes, edges, title } = views[view];
     const nodes = new Map();
     const backgrounds = [];
@@ -46,7 +51,7 @@ function graph(components, connections, view) {
             const members = components.filter(item => item[view] && item.group === group);
             if (!members.length) continue;
             const groupHeight = 50 + members.length * 66;
-            backgrounds.push('<g aria-hidden="true"><rect class="group-frame" x="' + (x - 15) + '" y="' + top +
+            backgrounds.push('<g aria-hidden="true" class="network-group-' + group + '"><rect class="group-frame" x="' + (x - 15) + '" y="' + top +
                 '" width="' + (boxWidth + 30) + '" height="' + groupHeight + '" rx="14"/>' +
                 svgText(groups[group], x, top + 26, 'group-name', 32) + '</g>');
             members.forEach((item, index) => nodes.set(item.id, { item, x, y: top + 42 + index * 66, column }));
@@ -63,7 +68,8 @@ function graph(components, connections, view) {
         const count = counts.get(key) ?? 0;
         counts.set(key, count + 1);
         const direction = a.column <= b.column ? 1 : -1;
-        const y1 = a.y + boxHeight / 2 + count * 8;
+        const branch = key === 'cisco' && edge.from === 'switch';
+        const y1 = a.y + boxHeight / 2 + count * 8 + (branch ? Math.max(-17, Math.min(17, (b.y - a.y) * .10)) : 0);
         const y2 = b.y + boxHeight / 2 - count * 8;
         const x1 = a.x + (direction > 0 ? boxWidth : 0);
         const x2 = b.x + (a.column === b.column || direction < 0 ? boxWidth : 0);
@@ -89,9 +95,9 @@ function graph(components, connections, view) {
         '<g class="wires" aria-hidden="true">' + wires.join('') + '</g>' + cards.join('') + '</svg></section>';
 }
 
-function componentDetails(item, components, connections) {
+function componentDetails(item, components, connections, { types, connectionTypes, documentation }) {
     const neighbors = connections.filter(edge => edge.from === item.id || edge.to === item.id);
-    const links = item.documentation.map(url => '<li><a href="' + e(url) + '" target="_blank" rel="noopener noreferrer">' +
+    const links = item.documentation.map(url => '<li><a href="' + e(url) + '"' + (url.startsWith('/') ? '' : ' target="_blank" rel="noopener noreferrer"') + '>' +
         t(documentation[url]) + '</a></li>').join('');
     return '<div class="component-detail" data-details="' + item.id + '"><div class="component-meta">' +
         '<span>' + t(types[item.type]) + '</span><span class="status status-' + item.status + '">' + t(statuses[item.status]) +
@@ -108,23 +114,24 @@ function componentDetails(item, components, connections) {
         '</div>';
 }
 
-function componentIndex(data) {
+function componentIndex(data, architecture) {
+    const { groups } = architecture;
     const components = new Map(data.components.map(item => [item.id, item]));
     return Object.entries(groups).map(([group, name]) => {
         const entries = data.components.filter(item => item.group === group);
         if (!entries.length) return '';
         return '<section class="index-group"><h3>' + t(name) + '</h3>' + entries.map(item =>
             '<details id="component-' + item.id + '" data-component="' + item.id + '"><summary>' + t(item.name) + '</summary>' +
-            componentDetails(item, components, data.connections) + '</details>').join('') + '</section>';
+            componentDetails(item, components, data.connections, architecture) + '</details>').join('') + '</section>';
     }).join('');
 }
 
 const button = (key, en, fr, content) => '<button type="button" data-control="' + key +
     '" aria-label="' + e(en) + '" data-label-fr="' + e(fr) + '" title="' + e(en) + '">' + content + '</button>';
 
-async function existingFolder(output) {
+async function existingFolder(output, architecturePath) {
     const project = path.join(output, 'projects');
-    const route = path.join(project, 'proxmox-infrastructure');
+    const route = path.join(output, architecturePath);
     for (const dir of [output, project, route]) {
         const info = await lstat(dir).catch(error => { if (error.code !== 'ENOENT') throw error; });
         if (!info) break;
@@ -134,15 +141,27 @@ async function existingFolder(output) {
     return null;
 }
 
-export async function writeArchitecture(source, output, data, branding, socialImage) {
-    let folder = await existingFolder(output);
-    const files = ['explorer.css', 'explorer.js'];
+export async function writeExplorerAssets(source, output) {
+    const folder = path.join(output, 'assets/explorer');
+    await mkdir(folder, { recursive: true });
+    await bundleBrowser(source, folder, 'explorer/view3d.jsx', 'view3d.bundle.js');
+    for (const file of ['explorer.css', 'explorer.js', 'load-3d.js']) {
+        await copyFile(path.join(source, 'explorer', file), path.join(folder, file));
+    }
+}
+
+export async function writeArchitecture(source, output, data, branding, socialImage, architecture = proxmoxArchitecture) {
+    const { path: architecturePath, suffix, key, kicker, views, groups, types, connectionTypes, documentation, initial } = architecture;
+    const heading = architecture.title ?? title;
+    const summary = architecture.description ?? description;
+    let folder = await existingFolder(output, architecturePath);
+    const files = ['explorer.css', 'explorer.js', 'load-3d.js'];
     if (!data) {
         if (!folder) return;
         const page = await readFile(path.join(folder, 'index.html'), 'utf8')
             .catch(error => { if (error.code !== 'ENOENT') throw error; });
         if (page?.startsWith(publicationMarker)) {
-            for (const file of ['index.html', ...files]) await unlink(path.join(folder, file))
+            for (const file of ['index.html', ...files, 'view3d.bundle.js', 'scene-data.json']) await unlink(path.join(folder, file))
                 .catch(error => { if (error.code !== 'ENOENT') throw error; });
         }
         return;
@@ -151,18 +170,26 @@ export async function writeArchitecture(source, output, data, branding, socialIm
     await mkdir(folder, { recursive: true });
     const page = await readFile(path.join(source, 'explorer/page.html'), 'utf8');
     const url = canonical + architecturePath;
-    const graphMarkup = Object.keys(views).map(view => graph(data.components, data.connections, view)).join('');
-    const first = data.components.find(item => item.id === 'pfsense' && item.overview) ?? data.components.find(item => item.overview);
+    const graphMarkup = Object.keys(views).map(view => graph(data.components, data.connections, view, architecture)).join('');
+    const first = data.components.find(item => item.id === initial && item.overview) ?? data.components.find(item => item.overview);
     const values = {
-        TITLE: e(title.en),
-        DESCRIPTION: e(description.en),
+        TITLE: e(heading.en),
+        DESCRIPTION: e(summary.en),
+        SUFFIX: e(suffix),
+        ARCHITECTURE: e(key),
+        KICKER: e(kicker),
+        NOTICE: t(architecture.notice ?? labels(
+            'Interactive illustration of the documented lab. Live management and telemetry are outside its scope.',
+            'Illustration interactive du laboratoire documenté. Elle ne permet ni gestion ni télémétrie en direct.')),
+        EVIDENCE: key === 'cisco' ? ciscoEvidence(t, e) : '',
+        LIMITS: key === 'proxmox' ? await readFile(path.join(source, 'explorer/proxmox-limits.html'), 'utf8') : '',
         CANONICAL: e(url),
         SOCIAL_IMAGE: e(socialImage),
-        SCHEMA: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: title.en, url,
-            description: description.en, inLanguage: languages, isPartOf: { '@type': 'WebSite', url: canonical + '/' } })
+        SCHEMA: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: heading.en, url,
+            description: summary.en, inLanguage: languages, isPartOf: { '@type': 'WebSite', url: canonical + '/' } })
             .replaceAll('<', '\\u003c'),
         BRAND: (branding.logo ? '<img src="' + e(branding.logo) + '" alt="" width="44" height="44">' : '') + e(branding.name),
-        HEADING: t(title), INTRO: t(description),
+        HEADING: t(heading), INTRO: t(summary),
         VIEWS: Object.entries(views).map(([key, view]) => '<button type="button" data-tab="' + key +
             '" aria-pressed="' + (key === 'overview') + '">' + t(view.title) + '</button>').join(''),
         VIEW_DESCRIPTIONS: Object.entries(views).map(([key, view]) => '<span data-view-description="' + key + '"' +
@@ -177,13 +204,13 @@ export async function writeArchitecture(source, output, data, branding, socialIm
             button('reset', 'Reset view', 'Réinitialiser la vue', line('Reset', 'Réinitialiser')) +
             button('fullscreen', 'Fullscreen', 'Plein écran', line('Fullscreen', 'Plein écran')),
         COMPONENT_ID: first.id, COMPONENT_NAME: t(first.name),
-        INITIAL_DETAIL: componentDetails(first, new Map(data.components.map(item => [item.id, item])), data.connections),
-        INDEX: componentIndex(data),
+        INITIAL_DETAIL: componentDetails(first, new Map(data.components.map(item => [item.id, item])), data.connections, architecture),
+        INDEX: componentIndex(data, architecture),
     };
     const html = page.replace(/@@([A-Z_]+)@@/g, (_, key) => {
         if (!Object.hasOwn(values, key)) throw new Error('Unknown architecture template field: ' + key);
         return values[key];
     });
     await writeFile(path.join(folder, 'index.html'), publicationMarker + '\n' + html);
-    for (const file of files) await copyFile(path.join(source, 'explorer', file), path.join(folder, file));
+    await writeFile(path.join(folder, 'scene-data.json'), JSON.stringify({ ...data, key, initial, groups, types, statuses, connectionTypes, documentation }));
 }

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>@@TITLE@@ | Proxmox Lab</title>
+    <title>@@TITLE@@ | @@SUFFIX@@</title>
     <meta name="description" content="@@DESCRIPTION@@">
     <link rel="canonical" href="@@CANONICAL@@">
     <meta property="og:type" content="website">
@@ -17,10 +17,11 @@
     <link rel="icon" href="/assets/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/projects/proxmox-infrastructure/explorer.css">
-    <script src="/projects/proxmox-infrastructure/explorer.js" defer></script>
+    <link rel="stylesheet" href="/assets/explorer/explorer.css">
+    <script src="/assets/explorer/explorer.js" defer></script>
+    <script type="module" src="/assets/explorer/load-3d.js"></script>
 </head>
-<body class="explorer-page">
+<body class="explorer-page" data-architecture="@@ARCHITECTURE@@">
     <a class="skip-link" href="#main-content">
         <span lang="en" data-language="en">Skip to main content</span><span lang="fr" data-language="fr" hidden>Aller au contenu principal</span>
     </a>
@@ -45,13 +46,10 @@
     </header>
     <main id="main-content" class="explorer-main" tabindex="-1">
         <section class="explorer-intro">
-            <p class="explorer-kicker">Proxmox VE <span aria-hidden="true">/</span> <span lang="en" data-language="en">Lab project</span><span lang="fr" data-language="fr" hidden>Projet de laboratoire</span></p>
+            <p class="explorer-kicker">@@KICKER@@ <span aria-hidden="true">/</span> <span lang="en" data-language="en">Lab project</span><span lang="fr" data-language="fr" hidden>Projet de laboratoire</span></p>
             <h1>@@HEADING@@</h1>
             <p class="explorer-deck">@@INTRO@@</p>
-            <p class="explorer-notice">
-                <span lang="en" data-language="en">Interactive illustration of the documented lab. Live management and telemetry are outside its scope.</span>
-                <span lang="fr" data-language="fr" hidden>Illustration interactive du laboratoire documenté. Elle ne permet ni gestion ni télémétrie en direct.</span>
-            </p>
+            <p class="explorer-notice">@@NOTICE@@</p>
         </section>
         <section class="explorer-workspace" aria-labelledby="topology-title">
             <div class="workspace-heading">
@@ -60,6 +58,9 @@
                     <p>@@VIEW_DESCRIPTIONS@@</p>
                 </div>
                 <div class="view-switcher" role="group" aria-label="Architecture views" data-label-fr="Vues de l’architecture" data-interactive hidden>@@VIEWS@@</div>
+                <button type="button" class="world3d-toggle" data-3d-toggle aria-pressed="false" aria-controls="optional-3d" hidden>
+                    <span lang="en" data-language="en">3D view</span><span lang="fr" data-language="fr" hidden>Vue 3D</span>
+                </button>
             </div>
             <div class="workspace-grid">
                 <div class="map-area">
@@ -88,16 +89,12 @@
                     <div id="inspector-content">@@INITIAL_DETAIL@@</div>
                 </aside>
             </div>
+            <div id="optional-3d" hidden></div>
+@@EVIDENCE@@
+            <p class="world3d-message" data-3d-feedback role="status"></p>
             <p class="explorer-sr" id="explorer-announcement" role="status" aria-live="polite"></p>
         </section>
-        <section class="explorer-limits" aria-labelledby="limits-title">
-            <h2 id="limits-title"><span lang="en" data-language="en">Verification limits</span><span lang="fr" data-language="fr" hidden>Limites de la vérification</span></h2>
-            <ul>
-                <li><span lang="en" data-language="en">DC01 is a separate physical server. Its current USB Ethernet connection through vmbr2 and its gateway still need confirmation.</span><span lang="fr" data-language="fr" hidden>DC01 est un serveur physique indépendant. Sa liaison USB Ethernet actuelle via vmbr2 et sa passerelle restent à confirmer.</span></li>
-                <li><span lang="en" data-language="en">Full network isolation has yet to be audited. The Docker LXC also attaches to the untagged LAN and separately filtered upstream network.</span><span lang="fr" data-language="fr" hidden>L’isolation complète du réseau reste à auditer. Le LXC Docker est également relié au LAN non étiqueté et au réseau amont, filtré séparément.</span></li>
-                <li><span lang="en" data-language="en">FreePBX is planned. VoIP calls have yet to be validated.</span><span lang="fr" data-language="fr" hidden>FreePBX est prévu. Les appels VoIP restent à valider.</span></li>
-            </ul>
-        </section>
+@@LIMITS@@
         <section class="explorer-index" aria-labelledby="index-title">
             <h2 id="index-title"><span lang="en" data-language="en">Component index</span><span lang="fr" data-language="fr" hidden>Index des composants</span></h2>
             <p><span lang="en" data-language="en">Browse each component’s role, configuration, connections and source documentation.</span><span lang="fr" data-language="fr" hidden>Consultez le rôle, la configuration, les connexions et la documentation de chaque composant.</span></p>

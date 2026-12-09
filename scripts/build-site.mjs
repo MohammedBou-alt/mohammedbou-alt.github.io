@@ -4,7 +4,10 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { opensInNewTab, prepareBlog, summaryInfo } from './build-blog.mjs';
 import { architecturePath, readArchitecture } from './architecture-model.mjs';
-import { writeArchitecture } from './build-architecture.mjs';
+import { writeArchitecture, writeExplorerAssets } from './build-architecture.mjs';
+import { ciscoArchitecture, ciscoArticlePath, ciscoArticleSlug, ciscoPath } from './cisco-architecture.mjs';
+import { ciscoEvidenceAssets } from './cisco-evidence.mjs';
+import { bundleBrowser } from './browser-bundles.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.resolve(process.argv[2] ?? root);
@@ -139,6 +142,7 @@ function project(item) {
     const position = shots.findIndex(shot => media(shot.image) === cover);
     const featured = repository === featuredRepository;
     const article = projectArticleLink(item.article) || (featured && infrastructureArticle ? '/blog/' + infrastructureArticle.slug + '/' : '');
+    const architecture = featured ? explorerRoute : article === ciscoArticlePath ? ciscoRoute : '';
     const shot = position >= 0 ? shots[position] : logoCover ? { image: logoCover, title: { en: "Portfolio logo" } } : cover ? { image: cover } : shots[0];
     const imageSet = imagePreviews[media(shot?.image)];
     const responsive = imageSet?.srcset ? ' srcset="' + escape(imageSet.srcset) + '" sizes="' + escape(imageSet.sizes) + '"' : '';
@@ -152,7 +156,7 @@ function project(item) {
         (featured ? '<p class="featured-label">Featured infrastructure project</p>' : '') +
         (english(item.status) ? '<p class="project-status" data-status-color="' + escape(text(item.statusColor)) + '">' + escape(english(item.status)) + '</p>' : '') + tag('h3', english(item.title)) +
         tag('p', english(item.description)) + list(item.technologies, 'skill-tags') +
-        (featured && explorerRoute ? '<a class="hero-button project-architecture-link" href="' + explorerRoute + '">Explore Interactive Architecture</a>' : '') +
+        (architecture ? '<a data-project-explorer class="hero-button project-architecture-link" href="' + architecture + '">Explore Interactive Architecture</a>' : '') +
         '<div class="project-links">' + link(repository, featured ? 'GitHub documentation' : 'GitHub repository') + link(demo, 'Live demo') +
         (linkedin ? '<a class="project-linkedin" href="' + escape(linkedin) + '"' + linkNavigation(linkedin) + '>' + linkedinIcon + '<span>View LinkedIn post</span></a>' : '') +
         link(article, 'Read the technical article') + '</div>' +
@@ -241,9 +245,11 @@ const cv = media(profile.cv, true);
 const blog = await prepareBlog(source, profile, media);
 const topology = await readArchitecture(source);
 const explorerRoute = topology ? architecturePath : '';
+const cisco = await readArchitecture(source, ciscoArchitecture);
+const ciscoRoute = cisco ? ciscoPath : '';
 const featuredRepository = 'https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab';
 const infrastructureArticle = blog.articles.find(article => article.slug === 'network-segmentation-pfsense-vlans');
-const portfolioAssets = new Set([portrait, personalLogo, cv, ...projects.flatMap(project =>
+const portfolioAssets = new Set([portrait, personalLogo, cv, ...(cisco ? ciscoEvidenceAssets : []), ...projects.flatMap(project =>
     [media(project.cover), ...(Array.isArray(project.screenshots) ? project.screenshots.map(shot => media(shot?.image)) : [])]),
     ...certificates.flatMap(item => [item.image, item.pdf, item.issuerLogo]),
     ...items(education).map(item => media(item.logo)), ...items(work).map(item => media(item.logo))]);
@@ -365,7 +371,7 @@ let html = await readFile(path.join(source, 'index.html'), 'utf8');
 const linkedinIcon = html.match(/<a[^>]*data-project-linkedin[^>]*>\s*(<svg[\s\S]*?<\/svg>)/)?.[1] ?? '';
 html = html.replace('<body>', '<body data-static-portfolio>');
 html = html.replace('data-featured-project>', 'data-featured-project data-article="' +
-    (infrastructureArticle ? '/blog/' + infrastructureArticle.slug + '/' : '') + '" data-explorer="' + explorerRoute +
+    (infrastructureArticle ? '/blog/' + infrastructureArticle.slug + '/' : '') + '" data-explorer="' + explorerRoute + '" data-cisco-explorer="' + ciscoRoute +
     '" data-image-previews="' + escape(JSON.stringify(imagePreviews)) + '">');
 function replaceBlock(label, value) {
     const pattern = new RegExp('<!-- ' + label + ':start -->[\\s\\S]*?<!-- ' + label + ':end -->');
@@ -475,8 +481,16 @@ for (const [icon, optimized] of [['favicon.png', 'personal-favicon.png'], ['appl
     verifyMedia(sourceIcon, image);
     await writeFile(path.join(output, 'assets', icon), image);
 }
+await copyFile(path.join(source, 'motion/load.js'), path.join(output, 'motion-loader.js'));
+await bundleBrowser(source, output, 'motion/home.js', 'motion.bundle.js');
 await writeFile(path.join(output, 'index.html'), html);
 const brandLogo = personalLogo ? '/' + previewFor(personalLogo) : '';
+if (topology || cisco) await writeExplorerAssets(source, output);
 await writeArchitecture(source, output, topology, { name, logo: brandLogo }, canonical + (brandLogo.slice(1) || 'assets/favicon.png'));
-await blog.write(output, file => '/' + previewFor(file).replace(/^\//, ''), { brandLogo, explorerRoute });
+await writeArchitecture(source, output, cisco, { name, logo: brandLogo }, canonical + ciscoEvidenceAssets[0], ciscoArchitecture);
+const explorerRoutes = {
+    ...(explorerRoute ? { 'network-segmentation-pfsense-vlans': explorerRoute } : {}),
+    ...(ciscoRoute ? { [ciscoArticleSlug]: ciscoRoute } : {}),
+};
+await blog.write(output, file => '/' + previewFor(file).replace(/^\//, ''), { brandLogo, explorerRoutes });
 console.log('Built public portfolio in ' + output);
