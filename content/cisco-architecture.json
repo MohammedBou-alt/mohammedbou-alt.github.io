@@ -1,0 +1,236 @@
+{
+  "enabled": true,
+  "components": [
+    {
+      "id": "router",
+      "group": "core",
+      "type": "router",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": true,
+      "name": {
+        "en": "Router1 · Cisco 2811",
+        "fr": "Router1 · Cisco 2811"
+      },
+      "technology": "Cisco 2811",
+      "role": {
+        "en": "Routes traffic between the three VLANs using Router-on-a-Stick.",
+        "fr": "Route le trafic entre les trois VLAN via Router-on-a-Stick."
+      },
+      "configuration": {
+        "en": "Fa0/0 connects to switch Fa0/1 over IEEE 802.1Q. The router holds the two documented extended ACLs; their interface placement was not established by the captures.",
+        "fr": "Fa0/0 est reliée à Fa0/1 du commutateur via IEEE 802.1Q. Les captures montrent deux ACL étendues sur le routeur et ne documentent pas leur application aux interfaces."
+      },
+      "documentation": [
+        "/blog/enterprise-network-cisco-packet-tracer/"
+      ]
+    },
+    {
+      "id": "switch",
+      "group": "core",
+      "type": "switch",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": true,
+      "name": {
+        "en": "Cisco switch",
+        "fr": "Commutateur Cisco"
+      },
+      "technology": "Cisco IOS",
+      "role": {
+        "en": "Separates the IT, HR and server networks at Layer 2.",
+        "fr": "Sépare les réseaux IT, RH et serveur en couche 2."
+      },
+      "configuration": {
+        "en": "Fa0/1 is the trunk. Fa0/5 and Fa0/6 serve ITGROUP, Fa0/3 and Fa0/4 serve HR, and Fa0/2 serves SERVER.",
+        "fr": "Fa0/1 est le trunk. Fa0/5 et Fa0/6 desservent ITGROUP, Fa0/3 et Fa0/4 desservent HR, et Fa0/2 dessert SERVER."
+      },
+      "documentation": [
+        "/blog/enterprise-network-cisco-packet-tracer/"
+      ]
+    },
+    {
+      "id": "pc0",
+      "group": "it",
+      "type": "workstation",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": true,
+      "name": {
+        "en": "PC0",
+        "fr": "PC0"
+      },
+      "technology": "Packet Tracer PC-PT",
+      "role": {
+        "en": "IT workstation in VLAN 10 (ITGROUP).",
+        "fr": "Poste informatique du VLAN 10 (ITGROUP)."
+      },
+      "configuration": {
+        "en": "Fa0 connects to switch Fa0/6. The captured DHCP lease lists 192.168.20.22, mask 255.255.255.0, gateway 192.168.20.1, and DNS server 192.168.30.10.",
+        "fr": "Fa0 est reliée à Fa0/6. Le bail DHCP capturé indique 192.168.20.22, le masque 255.255.255.0, la passerelle 192.168.20.1 et le DNS 192.168.30.10."
+      },
+      "documentation": [
+        "/blog/enterprise-network-cisco-packet-tracer/"
+      ]
+    },
+    {
+      "id": "pc1",
+      "group": "it",
+      "type": "workstation",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": false,
+      "name": {
+        "en": "PC1",
+        "fr": "PC1"
+      },
+      "technology": "Packet Tracer PC-PT",
+      "role": {
+        "en": "IT workstation in VLAN 10 (ITGROUP).",
+        "fr": "Poste informatique du VLAN 10 (ITGROUP)."
+      },
+      "configuration": {
+        "en": "Fa0 connects to switch Fa0/5.",
+        "fr": "Fa0 est reliée au port Fa0/5 du commutateur."
+      },
+      "documentation": [
+        "/blog/enterprise-network-cisco-packet-tracer/"
+      ]
+    },
+    {
+      "id": "pc2",
+      "group": "hr",
+      "type": "workstation",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": false,
+      "name": {
+        "en": "PC2",
+        "fr": "PC2"
+      },
+      "technology": "Packet Tracer PC-PT",
+      "role": {
+        "en": "HR workstation in VLAN 20 (HR).",
+        "fr": "Poste RH du VLAN 20 (HR)."
+      },
+      "configuration": {
+        "en": "Fa0 connects to switch Fa0/4.",
+        "fr": "Fa0 est reliée au port Fa0/4 du commutateur."
+      },
+      "documentation": [
+        "/blog/enterprise-network-cisco-packet-tracer/"
+      ]
+    },
+    {
+      "id": "pc3",
+      "group": "hr",
+      "type": "workstation",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": false,
+      "name": {
+        "en": "PC3",
+        "fr": "PC3"
+      },
+      "technology": "Packet Tracer PC-PT",
+      "role": {
+        "en": "HR workstation in VLAN 20 (HR).",
+        "fr": "Poste RH du VLAN 20 (HR)."
+      },
+      "configuration": {
+        "en": "Fa0 connects to switch Fa0/3.",
+        "fr": "Fa0 est reliée au port Fa0/3 du commutateur."
+      },
+      "documentation": [
+        "/blog/enterprise-network-cisco-packet-tracer/"
+      ]
+    },
+    {
+      "id": "server",
+      "group": "server",
+      "type": "host",
+      "status": "configured",
+      "overview": true,
+      "network": true,
+      "services": true,
+      "name": {
+        "en": "Server0 · Central server",
+        "fr": "Server0 · Serveur central"
+      },
+      "technology": "Packet Tracer Server-PT",
+      "role": {
+        "en": "Provides centralized DHCP, DNS and HTTP services in VLAN 30 (SERVER).",
+        "fr": "Fournit les services centralisés DHCP, DNS et HTTP dans le VLAN 30 (SERVER)."
+      },
+      "configuration": {
+        "en": "The server is at 192.168.30.10. Its Fa0 connects to switch Fa0/2. The DNS A record maps www.company.local to 192.168.30.10.",
+        "fr": "Le serveur utilise 192.168.30.10. Son port Fa0 est relié à Fa0/2. L’enregistrement DNS A associe www.company.local à 192.168.30.10."
+      },
+      "documentation": [
+        "/blog/enterprise-network-cisco-packet-tracer/"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "router",
+      "to": "switch",
+      "type": "tagged",
+      "label": {
+        "en": "IEEE 802.1Q trunk · router Fa0/0 ↔ switch Fa0/1",
+        "fr": "Trunk IEEE 802.1Q · routeur Fa0/0 ↔ commutateur Fa0/1"
+      }
+    },
+    {
+      "from": "switch",
+      "to": "pc0",
+      "type": "attachment",
+      "label": {
+        "en": "VLAN 10 access · switch Fa0/6 ↔ device Fa0",
+        "fr": "Accès VLAN 10 · commutateur Fa0/6 ↔ appareil Fa0"
+      }
+    },
+    {
+      "from": "switch",
+      "to": "pc1",
+      "type": "attachment",
+      "label": {
+        "en": "VLAN 10 access · switch Fa0/5 ↔ device Fa0",
+        "fr": "Accès VLAN 10 · commutateur Fa0/5 ↔ appareil Fa0"
+      }
+    },
+    {
+      "from": "switch",
+      "to": "pc2",
+      "type": "attachment",
+      "label": {
+        "en": "VLAN 20 access · switch Fa0/4 ↔ device Fa0",
+        "fr": "Accès VLAN 20 · commutateur Fa0/4 ↔ appareil Fa0"
+      }
+    },
+    {
+      "from": "switch",
+      "to": "pc3",
+      "type": "attachment",
+      "label": {
+        "en": "VLAN 20 access · switch Fa0/3 ↔ device Fa0",
+        "fr": "Accès VLAN 20 · commutateur Fa0/3 ↔ appareil Fa0"
+      }
+    },
+    {
+      "from": "switch",
+      "to": "server",
+      "type": "attachment",
+      "label": {
+        "en": "VLAN 30 access · switch Fa0/2 ↔ device Fa0",
+        "fr": "Accès VLAN 30 · commutateur Fa0/2 ↔ appareil Fa0"
+      }
+    }
+  ]
+}

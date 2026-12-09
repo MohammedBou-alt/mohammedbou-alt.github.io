@@ -90,17 +90,17 @@ function record(value, keys, field) {
         Object.keys(value).some(key => !keys.includes(key))) fail(field, 'unexpected or non-object fields');
 }
 
-function cleanText(value, maximum, field) {
+function cleanText(value, maximum, field, simulatedIdentifiers) {
     if (typeof value !== 'string' || !value.trim() || value.length > maximum)
         fail(field, 'expected nonempty text up to ' + maximum + ' characters');
-    if (markup.test(value) || address.test(value))
+    if (markup.test(value) || address.test(simulatedIdentifiers ? value.replace(simulatedIdentifiers, '') : value))
         fail(field, 'use plain public text without markup, addresses, domains or credential assignments');
     return value.trim();
 }
 
-function bilingual(value, maximum, field) {
+function bilingual(value, maximum, field, simulatedIdentifiers) {
     record(value, languages, field);
-    return Object.fromEntries(languages.map(lang => [lang, cleanText(value[lang], maximum, field + '.' + lang)]));
+    return Object.fromEntries(languages.map(lang => [lang, cleanText(value[lang], maximum, field + '.' + lang, simulatedIdentifiers)]));
 }
 
 function option(value, allowed, field) {
@@ -113,10 +113,16 @@ function list(value, limit, field) {
     return value;
 }
 
-export async function readArchitecture(source) {
+export const proxmoxArchitecture = {
+    file: 'content/architecture.json', path: architecturePath, key: 'proxmox', initial: 'pfsense',
+    suffix: 'Proxmox Lab', kicker: 'Proxmox VE', groups, types, connectionTypes, views, documentation,
+};
+
+export async function readArchitecture(source, architecture = proxmoxArchitecture) {
+    const { file, groups, types, connectionTypes, views, documentation, simulatedIdentifiers } = architecture;
     let raw;
     try {
-        raw = await readFile(path.join(source, 'content/architecture.json'), 'utf8');
+        raw = await readFile(path.join(source, file), 'utf8');
     } catch (error) {
         if (error.code === 'ENOENT') return null;
         throw error;
@@ -146,7 +152,7 @@ export async function readArchitecture(source) {
         return { id: item.id, group: option(item.group, groups, field + '.group'),
             type: option(item.type, types, field + '.type'), status: option(item.status, statuses, field + '.status'),
             name: bilingual(item.name, 68, field + '.name'), technology: cleanText(item.technology, 100, field + '.technology'),
-            role: bilingual(item.role, 240, field + '.role'), configuration: bilingual(item.configuration, 800, field + '.configuration'),
+            role: bilingual(item.role, 240, field + '.role'), configuration: bilingual(item.configuration, 800, field + '.configuration', simulatedIdentifiers),
             documentation: docs, ...groupsByView };
     });
     if (!Object.keys(views).every(view => components.some(item => item[view]))) fail('components', 'every view needs at least one component');

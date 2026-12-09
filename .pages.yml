@@ -803,3 +803,119 @@ content:
       label: Documented connection label
       component: required_line
       description: Up to 180 characters in each language.
+
+- name: cisco_architecture
+  label: Cisco Packet Tracer Architecture Explorer
+  type: file
+  path: content/cisco-architecture.json
+  format: json
+  fields:
+  - name: enabled
+    label: Show the architecture explorer
+    type: boolean
+    default: false
+    description: Only enter details documented in the public Packet Tracer simulation. Keep credentials and real infrastructure information out of this file.
+  - name: components
+    label: Components
+    type: object
+    list:
+      min: 1
+      max: 36
+      collapsible:
+        collapsed: true
+        summary: '{id}'
+    fields:
+    - name: id
+      label: Unique component ID
+      type: string
+      required: true
+      description: Lowercase letters, numbers and hyphens. Update affected connection endpoints if you rename an ID.
+      pattern:
+        regex: '^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$'
+        message: Start with a lowercase letter and use only lowercase letters, numbers or hyphens.
+    - name: name
+      label: Component name
+      component: required_line
+      description: Up to 68 characters in each language.
+    - name: technology
+      label: Technology
+      type: string
+      required: true
+      options:
+        maxlength: 100
+    - name: role
+      label: Infrastructure role
+      component: required_text
+      description: Up to 240 characters in each language.
+    - name: configuration
+      label: Documented configuration
+      component: required_text
+      description: Up to 800 plain-text characters in each language. Only the documented simulation addresses and DNS name are accepted. Exclude credentials and real infrastructure details.
+    - name: group
+      label: Diagram group
+      type: select
+      required: true
+      options:
+        values: [core, it, hr, server]
+    - name: type
+      label: Component type
+      type: select
+      required: true
+      options:
+        values: [router, switch, workstation, host]
+    - name: status
+      label: Implementation status
+      type: select
+      required: true
+      options:
+        values: [configured, planned, unverified]
+    - name: overview
+      label: Show in Network topology
+      type: boolean
+      default: false
+    - name: network
+      label: Show in VLANs and policies
+      type: boolean
+      default: false
+    - name: services
+      label: Show in Services and validation
+      type: boolean
+      default: false
+    - name: documentation
+      label: Source documentation
+      type: select
+      required: false
+      options:
+        multiple: true
+        max: 6
+        values:
+        - value: /blog/enterprise-network-cisco-packet-tracer/
+          label: Original Cisco Packet Tracer article
+  - name: connections
+    label: Connections
+    type: object
+    list:
+      max: 96
+      collapsible:
+        collapsed: true
+        summary: '{from} → {to}'
+    required: false
+    fields:
+    - name: from
+      label: From component ID
+      type: string
+      required: true
+    - name: to
+      label: To component ID
+      type: string
+      required: true
+    - name: type
+      label: Connection type
+      type: select
+      required: true
+      options:
+        values: [attachment, tagged]
+    - name: label
+      label: Documented connection label
+      component: required_line
+      description: Up to 180 characters in each language.

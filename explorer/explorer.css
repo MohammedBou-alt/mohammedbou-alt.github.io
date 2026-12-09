@@ -205,3 +205,160 @@
 }
 body:has(.explorer-workspace[data-fullscreen]) { overflow: hidden; }
 .explorer-workspace[data-fullscreen] .map-view svg { height: clamp(20rem, 72vh, 60rem); }
+
+
+/* Optional 3D architecture view */
+.world3d {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(16rem, 24vw, 21rem);
+    border-top: 1px solid var(--border);
+    background: var(--header-bg);
+}
+.world3d:focus { outline: 2px solid var(--accent); outline-offset: -3px; }
+.world3d:fullscreen { overflow: auto; }
+.world3d-map, .world3d-info { min-width: 0; padding: clamp(.75rem, 2vw, 1.3rem); }
+.world3d-info { border-inline-start: 1px solid var(--border); overflow-wrap: anywhere; }
+.world3d-heading { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: .7rem; }
+.world3d-heading label { display: grid; gap: .2rem; font-size: .86rem; min-width: 0; max-width: 100%; }
+.world3d-heading select { width: 100%; }
+.world3d-tools { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: .75rem; }
+.world3d :is(button, select), .world3d-toggle {
+    min-height: 2.75rem;
+    border: 1px solid var(--input-border);
+    border-radius: .45rem;
+    background: var(--panel-bg);
+    padding: .3rem .68rem;
+    font-size: .9rem;
+}
+.world3d :is(button, select):focus-visible, .world3d-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.world3d-toggle { color: var(--accent) !important; font-weight: 700 !important; }
+.world3d-toggle[aria-pressed="true"] { border-color: var(--accent); }
+.world3d-canvas {
+    position: relative;
+    height: clamp(27rem, 62vh, 43rem);
+    border: 1px solid var(--map-border);
+    border-radius: .6rem;
+    overflow: hidden;
+    background: var(--map-bg);
+}
+.world3d:fullscreen .world3d-canvas { height: max(27rem, 70vh); }
+.world3d-canvas canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.world3d-canvas canvas:active { cursor: grabbing; }
+.world3d-label, .world3d-group {
+    position: absolute;
+    inset: 0 auto auto 0;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: nowrap;
+    max-width: 9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: .12rem .35rem;
+    border: 1px solid var(--map-border);
+    border-radius: .25rem;
+    font: 650 clamp(.66rem, 1.25vw, .79rem)/1.32 system-ui, sans-serif;
+    color: var(--text);
+    background: var(--map-card);
+}
+.world3d-group {
+    max-width: min(13.5rem, 46%);
+    border: none;
+    padding: .14rem .34rem;
+    color: var(--muted-text);
+    background: var(--map-bg);
+    font-size: .68rem;
+    font-weight: 750;
+    letter-spacing: .018em;
+}
+.world3d-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem 1rem;
+    padding: 0;
+    margin: .7rem 0 0;
+    list-style: none;
+    font-size: .8rem;
+    color: var(--muted-text);
+}
+.world3d-legend li { display: flex; align-items: center; gap: .35rem; }
+.world3d-legend i { width: 1.35rem; border-top: 2px solid var(--wire-attachment); }
+.world3d-legend [data-wire-kind="hosting"] { border-top: 2px dashed var(--wire-dependency); }
+.world3d-legend [data-wire-kind="logical"] { border-top: 2px dotted var(--wire-tagged); }
+.world3d-legend [data-wire-kind="planned"] { border-top: 2px dashed var(--wire-planned); }
+.world3d-label.planned { border-color: var(--wire-planned); border-style: dashed; }
+.world3d-label.selected { z-index: 2; border-color: var(--accent); font-weight: 800; }
+.world3d-help, .world3d-message { color: var(--muted-text); font-size: .87rem; }
+.world3d-message { padding-inline: 1rem; }
+.world3d-message:empty { margin: 0; }
+.world3d-info h4 { margin: 1.05rem 0 .5rem; }
+.world3d-info dt { font-weight: 720; }
+.world3d-info dd { margin: .3rem 0; }
+.world3d-links { display: grid; gap: .45rem; list-style: none; margin: 0; padding: 0; }
+.world3d-links li { display: grid; gap: .2rem; }
+.world3d-links button { justify-self: start; text-align: start; }
+.world3d-links small { color: var(--muted-text); }
+@media (max-width: 54rem) {
+    .world3d { grid-template-columns: minmax(0, 1fr); }
+    .world3d-info { border-inline-start: 0; border-top: 1px solid var(--border); }
+    .world3d-info dd { max-width: 68ch; }
+}
+@media (max-width: 38rem) {
+    .world3d-canvas { height: clamp(23rem, 48vh, 27rem); }
+}
+
+/* Cisco simulation evidence and VLAN groups */
+[data-architecture="cisco"] .network-group-it { --vlan-color: #2ab99e; }
+[data-architecture="cisco"] .network-group-hr { --vlan-color: #a683e2; }
+[data-architecture="cisco"] .network-group-server { --vlan-color: #db9c4e; }
+[data-architecture="cisco"] :is(.network-group-it, .network-group-hr, .network-group-server) .group-frame {
+    fill: color-mix(in srgb, var(--vlan-color) 18%, var(--map-group));
+    stroke: var(--vlan-color);
+}
+[data-architecture="cisco"] .component-picker:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem .85rem;
+}
+[data-architecture="cisco"] .component-picker select {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 2.75rem;
+    padding: .25rem .55rem;
+    color: var(--text);
+    background: var(--panel-bg);
+    border: 1px solid var(--input-border);
+    border-radius: .45rem;
+}
+.world3d-legend [data-wire-kind="tagged"] { border-top-color: var(--wire-tagged); }
+.cisco-evidence { border-top: 1px solid var(--border); padding: clamp(.9rem, 2.5vw, 1.55rem); }
+.cisco-evidence p { max-width: 78ch; }
+.cisco-evidence pre {
+    max-width: 100%;
+    overflow: auto;
+    padding: .75rem;
+    background: var(--map-bg);
+    border: 1px solid var(--border);
+    border-radius: .4rem;
+    font-size: .82rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.cisco-evidence h4 { margin-bottom: .35rem; }
+.cisco-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .8rem 1rem; }
+.cisco-figures figure { margin: 0; min-width: 0; }
+.cisco-figures a { display: grid; gap: .35rem; color: var(--accent); overflow-wrap: anywhere; font-size: .88rem; }
+.cisco-figures img { display: block; width: 100%; height: auto; border-radius: .35rem; border: 1px solid var(--map-border); }
+.cisco-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .6rem; }
+.cisco-results > div { background: var(--map-bg); border: 1px solid var(--border); padding: .55rem .7rem; border-radius: .4rem; }
+.cisco-results dt { font-weight: 700; }
+.cisco-results dd { margin: .1rem 0 0; color: var(--muted-text); }
+
+[data-architecture="cisco"] .node-name { font-size: 14px; }
+[data-architecture="cisco"] .node-type { font-size: 12px; }
+@media (min-width: 54.01rem) {
+    [data-architecture="cisco"] .map-view svg { height: clamp(19rem, 32vw, 26rem); }
+    [data-architecture="cisco"] .explorer-workspace:fullscreen .map-view svg,
+    [data-architecture="cisco"] .explorer-workspace[data-fullscreen] .map-view svg { height: min(75vh, 55rem); }
+}

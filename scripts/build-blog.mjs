@@ -259,8 +259,9 @@ function articlePage(profile, article, articles) {
                     '<li data-level="' + item.level + '"><a href="#' + item.id + '">' + esc(item.label) + '</a></li>').join('') + '</ol></nav>' : '';
             const more = related.length ? '<section class="blog-related"><h2>' + (fr ? 'Articles connexes' : 'Related articles') + '</h2><ul>' +
                 related.map(item => '<li><a href="/blog/' + item.slug + '/">' + esc(item.title[lang]) + '</a></li>').join('') + '</ul></section>' : '';
-            const explorer = profile.explorerRoute && article.slug === 'network-segmentation-pfsense-vlans'
-                ? '<p class="blog-architecture-link"><a class="hero-button project-architecture-link" href="' + esc(profile.explorerRoute) + '">' +
+            const explorerRoute = profile.explorerRoutes[article.slug];
+            const explorer = explorerRoute
+                ? '<p class="blog-architecture-link"><a class="hero-button project-architecture-link" href="' + esc(explorerRoute) + '">' +
                     (fr ? 'Explorer l’architecture interactive' : 'Explore Interactive Architecture') + '</a></p>' : '';
             return '<article class="blog-article" lang="' + lang + '" data-blog-lang="' + lang + '"' + (fr ? ' hidden' : '') + '>' +
                 '<header class="blog-article-header">' + summaryInfo(article, lang) +
@@ -338,8 +339,8 @@ export async function prepareBlog(source, profile, media) {
     return {
         usedMedia,
         articles,
-        async write(output, listingCover = file => file, { brandLogo = '', explorerRoute = '' } = {}) {
-            const brandedProfile = { ...profile, brandLogo, explorerRoute };
+        async write(output, listingCover = file => file, { brandLogo = '', explorerRoutes = {} } = {}) {
+            const brandedProfile = { ...profile, brandLogo, explorerRoutes };
             const blog = path.join(output, 'blog');
             await mkdir(blog, { recursive: true });
             if (!(await lstat(blog)).isDirectory()) throw Error('Invalid generated blog directory');
@@ -354,7 +355,7 @@ export async function prepareBlog(source, profile, media) {
             }
             const entries = [
                 { path: '/' }, { path: '/blog/' },
-                ...(explorerRoute ? [{ path: explorerRoute }] : []),
+                ...Object.values(explorerRoutes).map(path => ({ path })),
                 ...articles.map(article => ({ path: '/blog/' + article.slug + '/', lastmod: article.updated || article.published })),
             ];
             const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

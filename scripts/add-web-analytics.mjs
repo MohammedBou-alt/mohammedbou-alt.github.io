@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { blogSlug } from './build-blog.mjs';
 import { architecturePath } from './architecture-model.mjs';
+import { ciscoPath } from './cisco-architecture.mjs';
 
 const defaultOutput = fileURLToPath(new URL('../dist/', import.meta.url));
 const output = path.resolve(process.argv[2] ?? defaultOutput);
@@ -10,9 +11,11 @@ const blog = path.join(output, 'blog');
 const articles = (await readdir(blog, { withFileTypes: true })).filter(entry => entry.isDirectory() && blogSlug.test(entry.name));
 const pages = [path.join(output, 'index.html'), path.join(blog, 'index.html'),
     ...articles.map(entry => path.join(blog, entry.name, 'index.html'))];
-const explorer = path.join(output, architecturePath, 'index.html');
-const explorerFile = await lstat(explorer).catch(error => { if (error.code !== 'ENOENT') throw error; });
-if (explorerFile?.isFile()) pages.push(explorer);
+for (const route of [architecturePath, ciscoPath]) {
+    const explorer = path.join(output, route, 'index.html');
+    const explorerFile = await lstat(explorer).catch(error => { if (error.code !== 'ENOENT') throw error; });
+    if (explorerFile?.isFile()) pages.push(explorer);
+}
 const loaderPath = '/assets/cloudflare-web-analytics.js';
 const loaderTag = '<script src="' + loaderPath + '" defer></script>';
 const cspTag = /(<meta http-equiv="Content-Security-Policy" content=")([^"]+)(">)/;
