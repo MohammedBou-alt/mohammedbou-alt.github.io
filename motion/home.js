@@ -1,4 +1,4 @@
-﻿import { gsap } from 'gsap';
+import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -97,6 +97,8 @@ function start(rebuild = false) {
             const item = event.target.closest(buttons);
             if (item && !event.repeat && ['Enter', ' '].includes(event.key)) press(item);
         }, options);
+        document.addEventListener('portfolio:nav-active', () => animateNavigation(false), options);
+        document.addEventListener('portfolio:menu-open', () => animateNavigation(true), options);
         document.addEventListener('toggle', event => {
             const disclosure = event.target;
             if (!disclosure.matches('.certificate-disclosure[open]')) return;
@@ -122,6 +124,18 @@ function start(rebuild = false) {
     context.add('press', element => {
         gsap.fromTo(element, { translate: '0 1px' }, { translate: '0 0px', duration: 0.15, overwrite: 'auto', clearProps: 'translate' });
     });
+    context.add('animateNavigation', opened => {
+        if (opened) {
+            gsap.fromTo('#topbar-panel', { opacity: 0.86, y: -5 },
+                { opacity: 1, y: 0, duration: 0.21, ease: 'power2.out', overwrite: 'auto', ...clean });
+            return;
+        }
+        const active = document.querySelector('.topbar-links [aria-current="location"]');
+        const marker = active?.closest('.topbar-more')?.querySelector('summary') ?? active;
+        if (marker) gsap.fromTo(marker, { '--nav-underline': 0 },
+            { '--nav-underline': 1, duration: 0.24, ease: 'power2.out', overwrite: 'auto', clearProps: '--nav-underline' });
+    });
+    function animateNavigation(opened) { context?.animateNavigation?.(opened); }
     function animateReveal(...args) { context?.animateReveal?.(...args); }
     function nudge(...args) { context?.nudge?.(...args); }
     function press(...args) { context?.press?.(...args); }

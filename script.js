@@ -32,6 +32,9 @@ const frenchDictionary = {
     "Browse the blog": "Consulter le blog",
     "Skip to main content": "Aller au contenu principal",
     "Main navigation": "Navigation principale",
+    "More": "Plus",
+    "Language": "Langue",
+    "About": "À propos",
     "Home": "Accueil",
     "About Me": "À propos",
     "Education": "Formation",
@@ -323,179 +326,114 @@ function storeVisitorPreference(name, value) {
     }
 }
 
-// Collapsible sidebar
+// Sticky homepage navigation
+const navigation = document.getElementById("portfolio-navigation");
 const menuToggle = document.getElementById("menu-toggle");
-const sidebar = document.getElementById("portfolio-sidebar");
-const sidebarTooltip = document.getElementById("sidebar-tooltip");
-const sidebarRoot = document.documentElement;
-const sidebarMobile = window.matchMedia("(max-width: 48rem)");
+const navMore = navigation.querySelector(".topbar-more");
+const navPanel = document.getElementById("topbar-panel");
+const compactNav = matchMedia("(max-width: 78rem)");
+const navLinks = [...navigation.querySelectorAll("nav a")];
+const navSections = navLinks.map(link => document.getElementById(link.dataset.section || link.hash.slice(1)));
+let navFrame = 0;
+let activeNav = navLinks[0];
 
-const sidebarLinks = Array.from(sidebar.querySelectorAll('nav a[href^="#"], nav a[data-section]'));
-const sidebarSections = sidebarLinks.map(function (link) {
-    return document.getElementById(link.dataset.section || link.hash.slice(1));
-});
-
-let sidebarHovered = false;
-let sidebarHoverTimer;
-
-function hideSidebarTooltip() {
-    sidebarTooltip.hidden = true;
+function isNavigationOpen() {
+    return compactNav.matches && menuToggle.getAttribute("aria-expanded") === "true";
 }
 
-function renderSidebar() {
-    const expanded = !sidebarMobile.matches && (sidebarHovered || sidebar.querySelector(":focus-visible") !== null);
-    sidebarRoot.dataset.sidebar = expanded ? "expanded" : "collapsed";
-    hideSidebarTooltip();
+function setNavigationOpen(open) {
+    const changed = isNavigationOpen() !== open;
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.querySelector("span").textContent = translate(open ? "Close menu" : "Menu");
+    if (!open) navMore.open = false;
+    if (changed && open) document.dispatchEvent(new Event("portfolio:menu-open"));
 }
 
-sidebar.addEventListener("focusin", renderSidebar);
-sidebar.addEventListener("focusout", () => queueMicrotask(renderSidebar));
+menuToggle.addEventListener("click", () => setNavigationOpen(!isNavigationOpen()));
 
-sidebar.addEventListener("pointerenter", function (event) {
-    if (sidebarMobile.matches || event.pointerType !== "mouse") return;
-
-    // Leave a moment to read the tooltip before the labels appear.
-    sidebarHoverTimer = setTimeout(function () {
-        sidebarHovered = true;
-        renderSidebar();
-    }, 450);
-});
-
-sidebar.addEventListener("pointerleave", function () {
-    clearTimeout(sidebarHoverTimer);
-    sidebarHovered = false;
-    renderSidebar();
-});
-
-function showSidebarTooltip(item) {
-    if (sidebarMobile.matches || sidebarRoot.dataset.sidebar === "expanded") return;
-
-    const itemBox = item.getBoundingClientRect();
-    sidebarTooltip.textContent = item.getAttribute("aria-label") ||
-        item.querySelector(".sidebar-label").textContent;
-    sidebarTooltip.style.left = (sidebar.getBoundingClientRect().right + 8) + "px";
-    sidebarTooltip.style.top = (itemBox.top + itemBox.height / 2) + "px";
-    sidebarTooltip.hidden = false;
-}
-
-sidebar.querySelectorAll(".sidebar-item").forEach(function (item) {
-    item.addEventListener("pointerenter", function (event) {
-        if (event.pointerType === "mouse") showSidebarTooltip(item);
-    });
-    item.addEventListener("pointerleave", hideSidebarTooltip);
-});
-
-sidebar.addEventListener("scroll", hideSidebarTooltip, { passive: true });
-
-function setSidebarMenuOpen(isOpen) {
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.textContent = translate(isOpen ? "Close menu" : "Menu");
-    updateSidebarActiveLink();
-}
-
-function isSidebarMenuOpen() {
-    return sidebarMobile.matches &&
-        menuToggle.getAttribute("aria-expanded") === "true";
-}
-
-menuToggle.addEventListener("click", function () {
-    setSidebarMenuOpen(!isSidebarMenuOpen());
-});
-
-document.addEventListener("keydown", function (event) {
+document.addEventListener("keydown", event => {
     if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
-
-    hideSidebarTooltip();
-    if (isSidebarMenuOpen()) {
-        setSidebarMenuOpen(false);
+    if (navMore.open && navMore.contains(document.activeElement)) {
+        navMore.open = false;
+        navMore.querySelector("summary").focus();
+    } else if (isNavigationOpen()) {
+        setNavigationOpen(false);
         menuToggle.focus();
     }
 });
 
-document.addEventListener("click", function (event) {
-    if (
-        isSidebarMenuOpen() &&
-        !sidebar.contains(event.target) &&
-        !menuToggle.contains(event.target)
-    ) {
-        const focusWasInside = sidebar.contains(document.activeElement);
-        setSidebarMenuOpen(false);
-        if (focusWasInside) menuToggle.focus();
+document.addEventListener("click", event => {
+    if (!navMore.contains(event.target)) navMore.open = false;
+    if (!navigation.contains(event.target) && isNavigationOpen()) {
+        const restoreFocus = navPanel.contains(document.activeElement);
+        setNavigationOpen(false);
+        if (restoreFocus) menuToggle.focus();
     }
 });
 
-sidebarLinks.forEach(function (link, index) {
-    link.addEventListener("click", function () {
-        if (isSidebarMenuOpen()) setSidebarMenuOpen(false);
+navigation.addEventListener("focusout", event => {
+    if (event.relatedTarget && !navMore.contains(event.relatedTarget)) navMore.open = false;
+    if (event.relatedTarget && !navigation.contains(event.relatedTarget) && isNavigationOpen()) setNavigationOpen(false);
+});
 
+for (const link of navigation.querySelectorAll("a[href^='#'], nav a")) {
+    link.addEventListener("click", () => {
+        setNavigationOpen(false);
         if (!link.hash) return;
-        const section = sidebarSections[index];
+        const section = document.getElementById(link.hash.slice(1));
         if (!section) return;
         section.tabIndex = -1;
         section.focus({ preventScroll: true });
     });
-});
+}
 
-let activeSidebarIndex = -1;
-let sidebarFrame = 0;
-
-function updateSidebarActiveLink() {
-    sidebarFrame = 0;
-    const readingLine = Math.min(window.innerHeight * 0.25, 160);
-    let activeIndex = 0;
-    let activeTop = -Infinity;
-    let anchoredIndex = -1;
-    const selectedHash = window.location.hash;
-
-    sidebarSections.forEach(function (section, index) {
+function updateNavigation() {
+    navFrame = 0;
+    const readingLine = Math.max(navigation.getBoundingClientRect().bottom + 25, Math.min(innerHeight * .25, 160));
+    let current = navLinks[0];
+    let closest = -Infinity;
+    let anchor;
+    navSections.forEach((section, index) => {
         if (!section) return;
         const top = section.getBoundingClientRect().top;
-        const isAnchor = selectedHash === "#" + section.id;
-        if (isAnchor && Math.abs(top) < 2) anchoredIndex = index;
-        if (top <= readingLine && (top > activeTop || (top === activeTop && isAnchor))) {
-            activeIndex = index;
-            activeTop = top;
+        const isAnchor = location.hash === "#" + section.id;
+        if (isAnchor && Math.abs(top - parseFloat(getComputedStyle(section).scrollMarginBlockStart)) < 3) anchor = navLinks[index];
+        if (top <= readingLine && (top > closest || (top === closest && isAnchor))) {
+            current = navLinks[index];
+            closest = top;
         }
     });
-
-    const atBottom = window.scrollY > 0 &&
-        window.scrollY + window.innerHeight >= sidebarRoot.scrollHeight - 2;
-
-    if (anchoredIndex !== -1) activeIndex = anchoredIndex;
-    else if (atBottom) activeIndex = sidebarLinks.length - 1;
-
-    if (activeIndex === activeSidebarIndex) return;
-    activeSidebarIndex = activeIndex;
-    sidebarLinks.forEach(function (link, index) {
-        if (index === activeIndex) {
-            link.setAttribute("aria-current", "location");
-        } else {
-            link.removeAttribute("aria-current");
-        }
-    });
+    if (anchor) current = anchor;
+    else if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2)
+        current = navLinks.find(link => link.hash === "#contact");
+    if (current === activeNav) return;
+    activeNav.removeAttribute("aria-current");
+    current.setAttribute("aria-current", "location");
+    activeNav = current;
+    document.dispatchEvent(new Event("portfolio:nav-active"));
 }
 
-sidebarMobile.addEventListener("change", function () {
-    clearTimeout(sidebarHoverTimer);
-    sidebarHovered = false;
-    setSidebarMenuOpen(false);
-    renderSidebar();
-});
-
-function scheduleSidebarUpdate() {
-    if (!sidebarFrame) sidebarFrame = requestAnimationFrame(updateSidebarActiveLink);
+function scheduleNavigation() {
+    if (!navFrame) navFrame = requestAnimationFrame(updateNavigation);
 }
 
-window.addEventListener("scroll", scheduleSidebarUpdate, { passive: true });
-window.addEventListener("resize", scheduleSidebarUpdate);
-window.addEventListener("hashchange", scheduleSidebarUpdate);
-document.body.addEventListener("transitionend", function (event) {
-    if (event.target === document.body) scheduleSidebarUpdate();
+compactNav.addEventListener("change", () => {
+    const needsMenu = compactNav.matches && navPanel.contains(document.activeElement);
+    const needsLink = !compactNav.matches && document.activeElement === menuToggle;
+    setNavigationOpen(false);
+    if (needsMenu) menuToggle.focus();
+    if (needsLink) navLinks[0].focus();
+    scheduleNavigation();
 });
 
-menuToggle.disabled = false;
-renderSidebar();
-updateSidebarActiveLink();
+window.addEventListener("scroll", scheduleNavigation, { passive: true });
+window.addEventListener("resize", scheduleNavigation);
+window.addEventListener("hashchange", scheduleNavigation);
+document.addEventListener("portfolio:rendered", scheduleNavigation);
+navigation.dataset.enhanced = "";
+menuToggle.hidden = false;
+setNavigationOpen(false);
+updateNavigation();
 
 // Light and dark theme
 const themeToggle = document.getElementById("theme-toggle");
@@ -504,8 +442,8 @@ const visitorTheme = document.getElementById("visitor-theme");
 function applyTheme(theme) {
     pageRoot.dataset.theme = theme;
     visitorTheme.value = theme;
-    themeToggle.querySelector(".sidebar-label").textContent = translate(theme === "light"
-        ? "Switch to dark mode" : "Switch to light mode");
+    themeToggle.setAttribute("aria-label", translate(theme === "light"
+        ? "Switch to dark mode" : "Switch to light mode"));
 }
 applyTheme(visitorPreferences.theme);
 
@@ -673,7 +611,7 @@ function renderProjectCard(card, project, retainedImage) {
     mount.append(gallery);
 }
 
-const cvDownload = document.getElementById("download-cv");
+const cvDownloads = [document.getElementById("download-cv"), document.getElementById("nav-download-cv")];
 
 const contentSections = ["education", "skills", "experience", "projects", "certifications"];
 const certificateIconTemplate = document.getElementById("certificate-icon-template");
@@ -1150,9 +1088,11 @@ function renderPortfolio(portfolio, reuseStaticSections = false) {
     } else {
         existingImage?.remove();
     }
-    cvDownload.hidden = !profile.cv;
-    if (profile.cv) cvDownload.href = profile.cv;
-    else cvDownload.removeAttribute("href");
+    for (const link of cvDownloads) {
+        link.hidden = !profile.cv;
+        if (profile.cv) link.href = profile.cv;
+        else link.removeAttribute("href");
+    }
 }
 
 // Pages CMS stores paths under /assets. Resolve them relative to this site.
@@ -1204,8 +1144,7 @@ const settingsFeedback = document.getElementById("settings-feedback");
 const closeSettings = document.getElementById("close-settings");
 
 settingsToggle.addEventListener("click", function () {
-    if (isSidebarMenuOpen()) setSidebarMenuOpen(false);
-    hideSidebarTooltip();
+    if (isNavigationOpen()) setNavigationOpen(false);
     settingsFeedback.textContent = "";
     settingsDialog.showModal();
 });
@@ -1213,14 +1152,17 @@ settingsToggle.addEventListener("click", function () {
 closeSettings.addEventListener("click", () => settingsDialog.close());
 
 settingsDialog.addEventListener("close", function () {
-    if (sidebarMobile.matches) menuToggle.focus();
+    (compactNav.matches ? menuToggle : settingsToggle).focus();
 });
 
 const languageSelect = document.getElementById("portfolio-language-select");
+const navigationLanguage = document.getElementById("navigation-language");
+navigationLanguage.hidden = false;
 
 function applyPageLanguage(translateContent = true) {
     document.documentElement.lang = pageLanguage;
     languageSelect.value = pageLanguage;
+    navigationLanguage.value = pageLanguage;
     contactForm.elements.namedItem("name").placeholder = translate("Your name");
     contactForm.elements.namedItem("email").placeholder = translate("Your email");
     if (translateContent) translateTree(document.body);
@@ -1230,9 +1172,8 @@ function applyPageLanguage(translateContent = true) {
     for (const image of document.querySelectorAll("[data-cover-alt-fr]")) {
         image.alt = pageLanguage === "fr" ? image.dataset.coverAltFr : image.dataset.coverAltEn;
     }
-    setSidebarMenuOpen(isSidebarMenuOpen());
+    setNavigationOpen(isNavigationOpen());
     applyTheme(pageRoot.dataset.theme);
-    hideSidebarTooltip();
     contactSubmit.textContent = translate(contactSending ? "Sending…" : contactButtonLabel);
     if (currentContactFeedback) {
         showContactFeedback(currentContactFeedback, contactFeedback.dataset.state, contactServiceDetails);
@@ -1245,8 +1186,8 @@ function applyPageLanguage(translateContent = true) {
     displayTerminal();
 }
 
-languageSelect.addEventListener("change", function () {
-    pageLanguage = languageSelect.value === "fr" ? "fr" : "en";
+function changeLanguage(event) {
+    pageLanguage = event.currentTarget.value === "fr" ? "fr" : "en";
     applyPageLanguage();
 
     try {
@@ -1255,7 +1196,10 @@ languageSelect.addEventListener("change", function () {
     } catch {
         settingsFeedback.textContent = translate("The language was changed for this visit. Browser storage is unavailable.");
     }
-});
+}
+
+languageSelect.addEventListener("change", changeLanguage);
+navigationLanguage.addEventListener("change", changeLanguage);
 
 const reduceAnimations = document.getElementById("reduce-animations");
 function applyMotionPreference() {

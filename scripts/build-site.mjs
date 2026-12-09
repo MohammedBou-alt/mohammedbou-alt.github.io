@@ -443,7 +443,7 @@ if (certificates.length) {
 }
 if (text(profile.contact?.email)) html = html.replace('id="email-placeholder">', 'id="email-placeholder" hidden>');
 if (english(profile.homepage.availability)) html = html.replace('id="hero-availability" hidden', 'id="hero-availability"');
-if (cv) html = html.replace(/(id="download-cv"[^>]+) hidden>/, (_all, opening) => opening + ' href="' + escape(cv) + '">');
+if (cv) html = html.replace(/(id="(?:nav-)?download-cv"[^>]+) hidden>/g, (_all, opening) => opening + ' href="' + escape(cv) + '">');
 for (const [service, url] of Object.entries({ github, linkedin: linkedIn })) {
     if (!url) continue;
     const link = new RegExp('(id="(?:public|hero|footer)-' + service + '"[^>]*?) hidden>', 'g');
