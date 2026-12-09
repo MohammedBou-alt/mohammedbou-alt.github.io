@@ -1,5 +1,6 @@
 // English source strings and their French translations.
 const frenchDictionary = {
+    "Reduce animations": "Réduire les animations",
     "Your name": "Votre nom",
     "Your email": "Votre adresse e-mail",
     "Languages": "Langues",
@@ -304,11 +305,12 @@ copyEmailButton.addEventListener("click", async function () {
 copyEmailButton.hidden = false;
 
 // Public preferences are separate from the private editor's saved content.
-const visitorPreferences = { theme: "dark", pinned: false };
+const visitorPreferences = { theme: "dark", pinned: false, reducedMotion: false };
 
 try {
     if (localStorage.getItem("portfolio-public-theme") === "light") visitorPreferences.theme = "light";
     visitorPreferences.pinned = localStorage.getItem("portfolio-public-pinned") === "true";
+    visitorPreferences.reducedMotion = localStorage.getItem("portfolio-public-reducedMotion") === "true";
 } catch {
     // The site also works when storage is unavailable.
 }
@@ -1263,6 +1265,52 @@ languageSelect.addEventListener("change", function () {
     }
 });
 
+const reduceAnimations = document.getElementById("reduce-animations");
+function applyMotionPreference() {
+    reduceAnimations.checked = visitorPreferences.reducedMotion;
+    pageRoot.toggleAttribute("data-reduce-motion", visitorPreferences.reducedMotion);
+    if (visitorPreferences.reducedMotion) pageRoot.removeAttribute("data-motion-intro");
+}
+applyMotionPreference();
+reduceAnimations.addEventListener("change", () => {
+    storeVisitorPreference("reducedMotion", reduceAnimations.checked);
+    applyMotionPreference();
+});
+
+function observeHomepageMotion() {
+    if (!("IntersectionObserver" in window)) return;
+    const reveal = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.remove("motion-pending");
+            observer.unobserve(entry.target);
+        }
+    }, { threshold: .04 });
+    const sections = ".bento-content > section:not(#projects, #certifications, #latest-articles)";
+    const cards = ".project-card, .latest-card, .certificate-card, .portfolio-footer";
+    for (const element of document.querySelectorAll(sections + ", " + cards)) {
+        if (element.getBoundingClientRect().top <= innerHeight + 12) continue;
+        element.classList.add("motion-reveal", "motion-pending");
+        reveal.observe(element);
+    }
+    const visibility = new IntersectionObserver(entries => {
+        for (const entry of entries) entry.target.toggleAttribute("data-motion-visible", entry.isIntersecting);
+    });
+    for (const element of document.querySelectorAll(".circuit-motion, .hero-status")) visibility.observe(element);
+    const syncVisibility = () => pageRoot.toggleAttribute("data-motion-paused", document.hidden);
+    document.addEventListener("visibilitychange", syncVisibility);
+    syncVisibility();
+}
+
+const systemReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+if (!visitorPreferences.reducedMotion && !systemReducedMotion.matches && window.scrollY < 80) {
+    pageRoot.setAttribute("data-motion-intro", "");
+    typedRole.addEventListener("animationend", () => pageRoot.removeAttribute("data-motion-intro"), { once: true });
+}
+systemReducedMotion.addEventListener("change", event => {
+    if (event.matches) pageRoot.removeAttribute("data-motion-intro");
+});
+
 applyPageLanguage(pageLanguage === "fr");
 loadPortfolioData().then((portfolio) => {
     publishedPortfolio = portfolio;
@@ -1272,7 +1320,7 @@ loadPortfolioData().then((portfolio) => {
 }).catch((error) => {
     document.getElementById("portfolio-load-error").hidden = false;
     console.warn("Public portfolio content could not be loaded:", error);
-});
+}).finally(observeHomepageMotion);
 settingsToggle.hidden = false;
 
 // Static absolute web links use the same rule as links created from CMS data.
