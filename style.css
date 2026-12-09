@@ -859,6 +859,13 @@ a {
   .topbar:not([data-enhanced]) .topbar-more { grid-column: 1 / -1; }
 }
 
+/* Keep the compact bar at its final height while the deferred script loads. */
+@media (max-width: 78rem) and (scripting: enabled) {
+  .topbar:not([data-enhanced]) { position: sticky; }
+  .topbar:not([data-enhanced]) .topbar-inner { align-items: center; padding-block: 0; }
+  .topbar:not([data-enhanced]) .topbar-panel { display: none; }
+}
+
 
 
 /* ========================================
