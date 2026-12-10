@@ -132,10 +132,10 @@
       "fr": "Site portfolio personnel"
     },
     "status": {
-      "en": "Live — continuously improving",
-      "fr": "En ligne — en amélioration continue"
+      "en": "Completed",
+      "fr": "Terminé"
     },
-    "statusColor": "teal",
+    "statusColor": "green",
     "description": {
       "en": "A responsive website showcasing my technical skills, experience, and infrastructure projects.",
       "fr": "Un site adapté à différentes tailles d’écran pour présenter mes compétences, mon parcours et mes projets d’infrastructure."
