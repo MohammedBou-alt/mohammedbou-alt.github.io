@@ -64,7 +64,7 @@ export const views = {
 };
 
 const docsRoot = 'https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/';
-const docsRevision = '9761ff8cd2b4f6719551ab387818f00f9148d3ba';
+const docsRevision = 'a5ecb9eb1a51b4218a2ceb3c0d6fdf10cf1f6fbc';
 const docFiles = {
     'architecture/network-architecture.md': labels('Logical network architecture', 'Architecture logique du réseau'),
     'architecture/network-addressing.md': labels('Lab network and addressing notes', 'Réseaux et adressage du laboratoire'),

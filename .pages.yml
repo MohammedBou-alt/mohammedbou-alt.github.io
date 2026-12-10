@@ -761,19 +761,19 @@ content:
         multiple: true
         max: 6
         values:
-        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-architecture.md
+        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/a5ecb9eb1a51b4218a2ceb3c0d6fdf10cf1f6fbc/architecture/network-architecture.md
           label: architecture/network-architecture.md
-        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/architecture/network-addressing.md
+        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/a5ecb9eb1a51b4218a2ceb3c0d6fdf10cf1f6fbc/architecture/network-addressing.md
           label: architecture/network-addressing.md
-        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/proxmox/network-bridges.md
+        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/a5ecb9eb1a51b4218a2ceb3c0d6fdf10cf1f6fbc/proxmox/network-bridges.md
           label: proxmox/network-bridges.md
-        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/interface-assignments.md
+        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/a5ecb9eb1a51b4218a2ceb3c0d6fdf10cf1f6fbc/pfsense/interface-assignments.md
           label: pfsense/interface-assignments.md
-        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/vlan-configuration.md
+        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/a5ecb9eb1a51b4218a2ceb3c0d6fdf10cf1f6fbc/pfsense/vlan-configuration.md
           label: pfsense/vlan-configuration.md
-        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/pfsense/firewall-rules.md
+        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/a5ecb9eb1a51b4218a2ceb3c0d6fdf10cf1f6fbc/pfsense/firewall-rules.md
           label: pfsense/firewall-rules.md
-        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/9761ff8cd2b4f6719551ab387818f00f9148d3ba/active-directory/dhcp-relay.md
+        - value: https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab/blob/a5ecb9eb1a51b4218a2ceb3c0d6fdf10cf1f6fbc/active-directory/dhcp-relay.md
           label: active-directory/dhcp-relay.md
   - name: connections
     label: Connections
