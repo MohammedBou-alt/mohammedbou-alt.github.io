@@ -264,14 +264,10 @@ const previewSources = {
     "48d4e8ad93b3a7111724a199cba4474ece39d8b50cbd34b923c2de37df445898",
     { small: "profile-280.webp", width: 280, large: 336, original: 400, sizes: "(max-width: 28rem) calc(100vw - 3.65rem), 400px" }
   ],
-  "assets/blog/network-architecture.jpeg": [
-    "network-architecture.webp",
-    "b3b7e5030a2ba1a7da0ed6b5f7960e7f5431b787eb5e08abd9f923fd4eca1ed4",
-    { small: "network-architecture-small.webp", thumbnail: "network-architecture-thumb.webp", width: 640, large: 960, sizes: "(max-width: 59rem) calc(100vw - 4rem), (max-width: 82rem) 55vw, 44rem" }
-  ],
-  "assets/blog/architecture-reseau-proxmox-en-neon.png": [
-    "pfsense-article.webp",
-    "c84c55760e2152882d15ec1dc64346c81b0f54ba4fa7c3969d21396e3abcffff"
+  "assets/blog/proxmox-lab-overview.webp": [
+    "proxmox-lab-overview-960.webp",
+    "403436041c630a57b8085ec7148a3bbff77c80057b30e0bb42ea220b701f1f9f",
+    { small: "proxmox-lab-overview-640.webp", thumbnail: "proxmox-lab-overview-thumb.webp", width: 640, large: 960, original: 1280, sizes: "(max-width: 59rem) calc(100vw - 4rem), (max-width: 82rem) 55vw, 44rem" }
   ],
   "assets/projects/portfolio/screenshot-01.webp": [
     "portfolio-project.webp",

@@ -5,13 +5,13 @@
       "fr": "Infrastructure informatique sous Proxmox"
     },
     "status": {
-      "en": "VoIP extension in progress",
-      "fr": "Extension VoIP en cours"
+      "en": "Core infrastructure implemented",
+      "fr": "Infrastructure principale mise en place"
     },
-    "statusColor": "amber",
+    "statusColor": "green",
     "description": {
-      "en": "A virtualized infrastructure lab with segmented networks, directory services, and self-hosted tools.",
-      "fr": "Un environnement de test virtualisé avec des réseaux segmentés, des services d’annuaire et des outils auto-hébergés."
+      "en": "A virtualized infrastructure lab built with segmented networks, directory services, and self-hosted tools.",
+      "fr": "Un laboratoire virtualisé mis en place avec des réseaux segmentés, des services d’annuaire et des outils auto-hébergés."
     },
     "technologies": [
       {
@@ -53,20 +53,16 @@
         "fr": "Pi-hole, Homepage et Beszel pour le filtrage DNS, l’accès aux services et la supervision."
       },
       {
-        "en": "Remote access through Tailscale.",
-        "fr": "Accès à distance via Tailscale."
-      },
-      {
-        "en": "FreePBX and VoIP infrastructure as an ongoing extension.",
-        "fr": "Extension en cours avec FreePBX et une infrastructure VoIP."
+        "en": "Remote access was configured with Tailscale during lab testing.",
+        "fr": "L’accès à distance a été configuré avec Tailscale lors des essais du laboratoire."
       }
     ],
     "repository": "https://github.com/MohammedBou-alt/virtualized-it-infrastructure-lab",
-    "cover": "/assets/blog/network-architecture.jpeg",
+    "cover": "/assets/blog/proxmox-lab-overview.webp",
     "usePersonalLogo": false,
     "screenshots": [
       {
-        "image": "/assets/blog/network-architecture.jpeg",
+        "image": "/assets/blog/proxmox-lab-overview.webp",
         "title": {
           "en": "Lab network architecture",
           "fr": "Architecture réseau du laboratoire"
