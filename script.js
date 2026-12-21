@@ -61,6 +61,7 @@ const frenchDictionary = {
     "Technical Expertise": "Domaines d’expertise",
     "Screenshot placeholder": "Aucune capture d’écran",
     "GitHub repository": "Dépôt GitHub",
+    "View source release": "Voir le code de la version publiée",
     "Live demo": "Démo en ligne",
     "View Details": "Voir les détails",
     "Certifications will be listed here when available.": "Les certifications seront affichées ici lorsqu’elles seront disponibles.",
@@ -501,7 +502,7 @@ function renderProjectCard(card, project, retainedImage) {
     status.textContent = project.status;
     status.dataset.statusColor = project.statusColor;
     status.hidden = !project.status;
-    for (const field of ["repository", "demo", "linkedin", "article"]) {
+    for (const field of ["repository", "demo", "linkedin", "article", "release"]) {
         const link = card.querySelector("[data-project-" + field + "]");
         if (project[field]) {
             setPortfolioLink(link, project[field]);
@@ -520,7 +521,7 @@ function renderProjectCard(card, project, retainedImage) {
     const stage = gallery.querySelector(".gallery-stage");
     if (retainedImage) stage.replaceChildren(retainedImage);
     const stageImage = stage.querySelector("img");
-    if (!retainedImage && card.classList.contains("project-featured")) {
+    if (!retainedImage && project.repository === featuredRepository) {
         stageImage.loading = "eager";
         stageImage.fetchPriority = "high";
     }
@@ -848,9 +849,17 @@ function renderProject(item, retainedImage) {
         slides.unshift({ file: item.logoCover, title: { en: "Portfolio logo", fr: "Logo du portfolio" } });
     }
     const cover = slides.findIndex((shot) => shot.file === (item.logoCover || item.cover));
-    if (featured) {
+    if (typeof item.slug === "string" && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(item.slug)) {
+        card.id = "project-" + item.slug;
+    }
+    const featuredLabel = localText(item.featuredLabel);
+    if (featured || featuredLabel) {
         card.classList.add("project-featured");
-        card.querySelector(".featured-label").hidden = false;
+        const label = card.querySelector(".featured-label");
+        if (featuredLabel) label.textContent = featuredLabel;
+        label.hidden = false;
+    }
+    if (featured) {
         card.querySelector("summary").textContent = translate("View project");
         card.querySelector("[data-project-repository]").textContent = translate("GitHub documentation");
     }
@@ -868,6 +877,7 @@ function renderProject(item, retainedImage) {
         statusColor: typeof item.statusColor === "string" ? item.statusColor : "",
         repository: httpsLink(item.repository),
         demo: httpsLink(item.demo),
+        release: httpsLink(item.release),
         linkedin: linkedinPost(item.linkedin),
         article: projectArticleLink(item.article) || (featured ? featuredProject?.article : ""),
         cover: Math.max(0, cover),
@@ -1034,7 +1044,7 @@ function renderPortfolio(portfolio, reuseStaticSections = false) {
     certificateCount.textContent = translate(certifications.length === 1 ? "{count} certificate" : "{count} certificates", { count: certifications.length });
     certificateCount.hidden = certifications.length === 0;
     document.getElementById("portfolio-certifications").hidden = certifications.length === 0;
-    const featuredImage = reuseStaticSections ? document.querySelector(".project-featured .static-gallery img") : undefined;
+    const featuredImage = reuseStaticSections ? document.querySelector('.project-featured .static-gallery img[fetchpriority="high"]') : undefined;
     renderSection("projects", projects, item => renderProject(item, featuredImage));
 
     const contact = profile.contact || {};

@@ -720,9 +720,11 @@ a {
 
 /* Homepage navigation */
 .portfolio-home { --topbar-height: 4.5rem; }
-.portfolio-home :is(#main-content, #home, main section[id]) {
+.portfolio-home :is(#main-content, #home, main section[id], .project-card[id]) {
   scroll-margin-block-start: calc(var(--topbar-height) + 1rem);
 }
+/* Keep the anchor offset when clipping gallery images below the sticky header. */
+.portfolio-home .project-card[id] { overflow: clip; }
 .topbar {
   position: sticky;
   inset-block-start: 0;

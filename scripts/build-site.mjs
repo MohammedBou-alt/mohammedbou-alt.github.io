@@ -133,6 +133,7 @@ function previewFor(file) {
 function project(item) {
     const repository = https(item.repository);
     const demo = https(item.demo);
+    const release = https(item.release);
     const linkedin = linkedinPost(item.linkedin);
     const link = (url, label) => url ? '<a href="' + escape(url) + '"' + linkNavigation(url) + '>' + label + '</a>' : '';
     const details = list(item.details);
@@ -152,15 +153,19 @@ function project(item) {
             ' alt="' + escape(shotTitle + ' — ' + english(item.title)) + '" width="640" height="360" ' + (featured ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async"></div>' +
             '<figcaption class="gallery-caption">' + tag('strong', shotTitle) + tag('p', english(shot.description)) + '</figcaption></figure>'
         : '<div class="project-preview"><span>Screenshot placeholder</span></div>';
-    return preview + '<div class="project-content">' +
-        (featured ? '<p class="featured-label">Featured infrastructure project</p>' : '') +
+    const label = english(item.featuredLabel) || (featured ? 'Featured infrastructure project' : '');
+    const id = /^[a-z0-9]+(-[a-z0-9]+)*$/.test(text(item.slug)) ? ' id="project-' + escape(text(item.slug)) + '"' : '';
+    return '<article class="project-card' + (label ? ' project-featured' : '') + '"' + id + '>' +
+        preview + '<div class="project-content">' +
+        (label ? '<p class="featured-label">' + escape(label) + '</p>' : '') +
         (english(item.status) ? '<p class="project-status" data-status-color="' + escape(text(item.statusColor)) + '">' + escape(english(item.status)) + '</p>' : '') + tag('h3', english(item.title)) +
         tag('p', english(item.description)) + list(item.technologies, 'skill-tags') +
         (architecture ? '<a data-project-explorer class="hero-button project-architecture-link" href="' + architecture + '">Explore Interactive Architecture</a>' : '') +
+        (release ? '<a class="hero-button project-architecture-link" href="' + escape(release) + '"' + linkNavigation(release) + '>View source release</a>' : '') +
         '<div class="project-links">' + link(repository, featured ? 'GitHub documentation' : 'GitHub repository') + link(demo, 'Live demo') +
         (linkedin ? '<a class="project-linkedin" href="' + escape(linkedin) + '"' + linkNavigation(linkedin) + '>' + linkedinIcon + '<span>View LinkedIn post</span></a>' : '') +
         link(article, 'Read the technical article') + '</div>' +
-        (details ? '<details><summary>' + (featured ? 'View project' : 'View Details') + '</summary>' + details + '</details>' : '') + '</div>';
+        (details ? '<details><summary>' + (featured ? 'View project' : 'View Details') + '</summary>' + details + '</details>' : '') + '</div></article>';
 }
 
 const read = async file => JSON.parse(await readFile(path.join(source, file), 'utf8'));
@@ -428,7 +433,7 @@ fill('skills', items(skills).map(item => {
 const learningIcons = new Map(Array.from(html.matchAll(/<template data-learning-icon="([a-z-]+)">([\s\S]*?)<\/template>/g),
     ([, key, icon]) => [key, icon]));
 fill('experience', timeline(work, experience));
-fill('projects', items(projects).map(item => '<article class="project-card' + (https(item.repository) === featuredRepository ? ' project-featured' : '') + '">' + project(item) + '</article>').join(''));
+fill('projects', items(projects).map(project).join(''));
 const certificateIcon = html.match(/<template id="certificate-icon-template">([\s\S]*?)<\/template>/)?.[1] ?? '';
 fill('certifications', certificates.map(certificate).join(''));
 if (certificates.length) {

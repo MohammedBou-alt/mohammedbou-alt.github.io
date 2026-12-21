@@ -419,6 +419,27 @@ content:
     component: required_text
     list: true
     required: false
+  - name: slug
+    label: Project link identifier
+    type: string
+    required: false
+    description: Use a unique identifier such as itassist for the link ending in project-itassist.
+    pattern:
+      regex: ^[a-z0-9]+(-[a-z0-9]+)*$
+      message: Use lowercase letters, numbers and single hyphens.
+  - name: featuredLabel
+    label: Featured project heading
+    component: optional_line
+    description: Add a short heading to display this project at full width.
+  - name: release
+    label: Source release URL
+    type: string
+    required: false
+    pattern:
+      regex: ^https://[^\s]+$
+      message: Enter a complete HTTPS URL.
+    options:
+      maxlength: 512
   - name: repository
     label: Repository URL
     type: string

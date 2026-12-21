@@ -72,6 +72,103 @@
   },
   {
     "title": {
+      "en": "ITAssist · Windows diagnostics",
+      "fr": "ITAssist · Diagnostic Windows"
+    },
+    "slug": "itassist",
+    "featuredLabel": {
+      "en": "IT support automation",
+      "fr": "Automatisation du support informatique"
+    },
+    "status": {
+      "en": "v1.0.2 released · MIT license",
+      "fr": "Version 1.0.2 publiée · Licence MIT"
+    },
+    "statusColor": "green",
+    "description": {
+      "en": "I built ITAssist to bring common Windows helpdesk checks into one dashboard. A read-only scan flags issues and suggests what to check next.",
+      "fr": "J’ai développé ITAssist pour regrouper les contrôles courants du support Windows dans un tableau de bord. Une analyse en lecture seule signale les anomalies et propose des vérifications."
+    },
+    "technologies": [
+      {
+        "en": "PowerShell 5.1",
+        "fr": "PowerShell 5.1"
+      },
+      {
+        "en": "WPF",
+        "fr": "WPF"
+      },
+      {
+        "en": "C#",
+        "fr": "C#"
+      },
+      {
+        "en": "Windows 11",
+        "fr": "Windows 11"
+      }
+    ],
+    "details": [
+      {
+        "en": "Tracked CPU and memory usage over 60 seconds and listed the busiest processes.",
+        "fr": "Suivi du processeur et de la mémoire sur 60 secondes avec affichage des processus les plus gourmands."
+      },
+      {
+        "en": "On my laptop, Windows showed 100% charge while the battery retained only 49.9% of its original capacity. ITAssist displays both readings.",
+        "fr": "Sur mon PC, Windows indiquait une charge de 100 % alors que la batterie ne conservait que 49,9 % de sa capacité initiale. ITAssist affiche les deux valeurs."
+      },
+      {
+        "en": "Added checks for storage, network settings, audio and printers. Each repair requires a preview and separate confirmation.",
+        "fr": "Ajout de contrôles du stockage, des paramètres réseau, de l’audio et des imprimantes. Chaque réparation nécessite un aperçu et une confirmation distincte."
+      },
+      {
+        "en": "Created local HTML reports and a filtered ZIP export for sharing one scan with a technician.",
+        "fr": "Création de rapports HTML locaux et d’une archive ZIP filtrée pour partager une analyse avec un technicien."
+      }
+    ],
+    "repository": "https://github.com/MohammedBou-alt/ITAssist",
+    "release": "https://github.com/MohammedBou-alt/ITAssist/releases/tag/v1.0.2",
+    "cover": "/assets/projects/itassist/01-dashboard.webp",
+    "usePersonalLogo": false,
+    "screenshots": [
+      {
+        "image": "/assets/projects/itassist/01-dashboard.webp",
+        "title": {
+          "en": "Live CPU and memory usage",
+          "fr": "Processeur et mémoire en temps réel"
+        }
+      },
+      {
+        "image": "/assets/projects/itassist/02-smart-diagnostics.webp",
+        "title": {
+          "en": "Diagnostic findings and next steps",
+          "fr": "Résultats et vérifications recommandées"
+        }
+      },
+      {
+        "image": "/assets/projects/itassist/03-system-battery.webp",
+        "title": {
+          "en": "Battery health and original capacity",
+          "fr": "État de la batterie et capacité initiale"
+        }
+      },
+      {
+        "image": "/assets/projects/itassist/04-repair-center.webp",
+        "title": {
+          "en": "Repair options and previews",
+          "fr": "Options de réparation et aperçu des actions"
+        }
+      },
+      {
+        "image": "/assets/projects/itassist/05-report-export.webp",
+        "title": {
+          "en": "Filtered and original report exports",
+          "fr": "Export du rapport filtré ou original"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
       "en": "Enterprise Network Simulation",
       "fr": "Simulation d’un réseau d’entreprise"
     },
